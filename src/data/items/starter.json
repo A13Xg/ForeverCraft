@@ -3,9 +3,7 @@
     "id": "earth",
     "name": "Earth",
     "emoji": "🌍",
-    "tags": [
-      "element"
-    ],
+    "tags": ["element"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -14,9 +12,7 @@
     "id": "fire",
     "name": "Fire",
     "emoji": "🔥",
-    "tags": [
-      "element"
-    ],
+    "tags": ["element"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -25,9 +21,7 @@
     "id": "water",
     "name": "Water",
     "emoji": "💧",
-    "tags": [
-      "element"
-    ],
+    "tags": ["element"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -36,9 +30,7 @@
     "id": "air",
     "name": "Air",
     "emoji": "💨",
-    "tags": [
-      "element"
-    ],
+    "tags": ["element"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -47,9 +39,7 @@
     "id": "dust",
     "name": "Dust",
     "emoji": "🌫️",
-    "tags": [
-      "material"
-    ],
+    "tags": ["material"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -58,13 +48,8 @@
     "id": "steam",
     "name": "Steam",
     "emoji": "♨️",
-    "tags": [
-      "gas"
-    ],
-    "aliases": [
-      "Vapour",
-      "Vapor"
-    ],
+    "tags": ["gas"],
+    "aliases": ["Vapour", "Vapor"],
     "origin": "authored",
     "introduced": "0.0.00"
   },
@@ -72,9 +57,7 @@
     "id": "mud",
     "name": "Mud",
     "emoji": "🟫",
-    "tags": [
-      "material"
-    ],
+    "tags": ["material"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
