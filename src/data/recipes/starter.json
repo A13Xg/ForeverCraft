@@ -1,0 +1,32 @@
+[
+  {
+    "id": "r-0001",
+    "inputs": [
+      "air",
+      "earth"
+    ],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0002",
+    "inputs": [
+      "fire",
+      "water"
+    ],
+    "output": "steam",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0003",
+    "inputs": [
+      "earth",
+      "water"
+    ],
+    "output": "mud",
+    "origin": "authored",
+    "reviewed": true
+  }
+]
