@@ -126,7 +126,7 @@ Rules:
 6. Only combinations that exist are stored. The full set of possible pairs is never stored.
 7. A recipe always makes exactly one item id, so `a + b` gives `c`.
 8. A recipe's `origin` is `authored` (generated recipes are parked, see `docs/later/`).
-9. Items tagged `source` are base resources that never run out.
+9. Starter items are counted like any other item in the slice. The `source` tag is not used yet.
 
 ---
 
@@ -145,11 +145,13 @@ Rules:
 
 ## 7. Functional requirements (Phase 1 scope)
 
-- **FR-1** The inventory shows the items the player holds, by name. No counts in the slice.
-- **FR-2** The player drags one item onto another. If a recipe matches, the inputs are consumed and the output is added.
-- **FR-3** If no recipe matches, the drop is rejected visibly (item snaps back) and no items are consumed.
-- **FR-4** Starting inventory is defined in data, not code.
-- **FR-5** The game state survives a page reload (via `platform.save/load`).
+- **FR-1 Dock.** The dock lists the items the player holds, with counts. It is the only inventory.
+- **FR-2 Place from dock.** Dragging an item from the dock onto the workspace places a copy there. The dock count does not change.
+- **FR-3 Craft.** Dropping one workspace item onto another combines them when a recipe matches and the dock has enough of each input. Then one of each input is used up from the dock counts, both workspace copies are removed, the output is placed on the workspace, and the output's dock count goes up by one. If both inputs are the same item, the count must be at least 2. Nothing is used up until a craft succeeds.
+- **FR-4 Failure.** If no recipe matches, or the dock count of an input is too low, the dragged item snaps back and nothing is used up. The target shows a red border that lasts 1 second and pulses on and off every 300 ms. No other flash is used.
+- **FR-5 Persistence.** Dock counts, workspace items and their positions, and the pan position survive a reload.
+- **FR-6 Starting dock.** Starting counts are defined in data (`src/data/start.json`): Earth, Fire, Water, and Air at 10 each.
+- **FR-7 Workspace.** A large workspace that the player can pan. It holds at most 100 items. A drop that would go over 100 snaps back, as in FR-4.
 - **Item metadata:** items may carry optional fields `aliases` (alternative names, used for search and display only) and `introduced` (the build that first created the item). Optional fields do not change the save schema. Readers ignore unknown fields.
 
 ---

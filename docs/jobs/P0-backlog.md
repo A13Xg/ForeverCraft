@@ -53,7 +53,7 @@ Parked tasks (desktop, AI, progression) are in `docs/later/P0-backlog_FULL.md`.
 ## P0.4 — Client shell and local save
 
 - [ ] **P0-13 Client shell page**
-  1. `src/client/index.html`, `main.js`, `css/`. Renders the starting inventory from data (names only).
+  1. `src/client/index.html`, `main.js`, `css/`. Renders the dock from data (names and counts).
   2. Uses only `src/core` and `platform.js`. No Node imports.
   3. Acceptance: `npm start` shows the inventory in a browser.
   4. Depends on: P0-06, P0-12.
@@ -68,8 +68,8 @@ Parked tasks (desktop, AI, progression) are in `docs/later/P0-backlog_FULL.md`.
 ## P1.1 — Drag-and-drop combine
 
 - [ ] **P1-01 Drag one item onto another**
-  1. Matching recipe: consume both inputs, add the output to the workspace (FR-2).
-  2. No match: the item snaps back visibly and nothing is consumed (FR-3).
+  1. Placing from the dock leaves the count unchanged (FR-2). A matching recipe with enough counts uses one of each input and adds the output to the workspace and the dock (FR-3).
+  2. No match, or too few counts: the item snaps back and the target flashes red for 1 s, pulsing every 300 ms. Nothing is used up (FR-4).
   3. Acceptance: browser smoke test QS-5 passes in Chromium.
   4. Depends on: P0-13, P0-20.
 
@@ -88,6 +88,6 @@ Parked tasks (desktop, AI, progression) are in `docs/later/P0-backlog_FULL.md`.
 ## P1.3 — Starter content
 
 - [ ] **P1-03 Starter batch**
-  1. Expand `starter.json` files to about 10 items and 10 recipes.
+  1. Items: Earth, Fire, Water, Air (starters), Dust, Steam, Mud. Recipes: Earth + Air = Dust, Fire + Water = Steam, Earth + Water = Mud. Starting counts 10 each in `src/data/start.json`.
   2. Acceptance: data validator passes, and the QS-2 data tests pass.
   3. Depends on: P0-10, P0-11.

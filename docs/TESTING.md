@@ -18,10 +18,10 @@ Fixtures live in `test/fixtures/`.
 Runs on every push and on pull requests. Target: under 3 minutes on CI.
 
 1. **QS-1 Lint and format.** `npm run lint` and `npm run format:check` pass.
-2. **QS-2 Core unit tests.** Covers `combine` (order-independent), `pairKey`, inventory immutability, unknown pairs return `null` or `unknown`, and invalid data throws at load (duplicate ids, missing reference).
+2. **QS-2 Core unit tests.** Covers `combine` (order-independent), `pairKey`, a craft uses one of each input and adds the output, a craft with too few counts fails and uses nothing, inventory immutability, unknown pairs return `null` or `unknown`, and invalid data throws at load (duplicate ids, missing reference).
 3. **QS-3 Save round trip.** A fixture save loads, saves, and loads again to an equal object. Invalid JSON and an unknown schema each fall back to a new game.
 4. **QS-4 Static server boots.** `scripts/serve.js` starts, `GET /` returns 200, a path outside `src/client` and `src/data` returns 404, and `index.html` contains the CSP meta tag.
-5. **QS-5 Browser smoke (Chromium).** The page loads, the starting inventory renders, one valid drag produces its result, one invalid drag snaps back, and after a reload the inventory and workspace are unchanged.
+5. **QS-5 Browser smoke (Chromium).** The page loads, the starting dock renders with counts, placing from the dock leaves the count unchanged, one valid craft produces its result and lowers the input counts by one, one invalid drag snaps back and shows the red flash, and after a reload the inventory and workspace are unchanged.
 
 Pass rule: all five pass. Any failure blocks the push.
 

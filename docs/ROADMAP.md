@@ -16,9 +16,9 @@ Status values: **Active** · **Planned** · **Done**.
 2. **P0.2 Local static server** — `scripts/serve.js` (no dependencies) serves the client, the CSP meta tag is in `index.html`, and a smoke test checks it. Status: Planned.
 3. **P0.3 Core engine slice** — item and recipe loading with validation, `combine`, `pairKey`, inventory functions. Status: Planned.
 4. **P0.4 Client shell and local save** — renders the starting inventory from data, `localStorage` adapter in `platform.js`. Status: Planned.
-5. **P1.1 Drag-and-drop combine** — FR-2 and FR-3: consume inputs on a match, snap back on no match. Status: Planned.
-6. **P1.2 Save and reload** — FR-5: inventory and workspace survive a reload, saved as plain JSON with a schema number. Status: Planned.
-7. **P1.3 Starter content** — about 10 items and 10 recipes in data, with the validator passing. Status: Planned.
+5. **P1.1 Drag-and-drop combine** — FR-2 to FR-4: place from the dock without using counts, craft on a match (uses one of each input), snap back on no match. Status: Planned.
+6. **P1.2 Save and reload** — FR-5: dock counts, workspace, and pan position survive a reload, saved as plain JSON with a schema number. Status: Planned.
+7. **P1.3 Starter content** — 4 starters (Earth, Fire, Water, Air), 3 results (Dust, Steam, Mud), and 3 recipes, in data, with the validator passing. Status: Planned.
 
 Exit criteria: `npm start` serves the page, a drag combines two items and a reload keeps the result, `npm test` passes, and CI is green on `main`.
 
