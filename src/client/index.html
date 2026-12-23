@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Element Sandbox</title>
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/game.css" />
+  </head>
+  <body>
+    <div id="game-root">
+      <main id="workspace" aria-label="Crafting workspace" tabindex="0">
+        <div class="hud">
+          <span id="capacity-notice" class="capacity" hidden>Workspace full</span>
+          <div class="counter"><span id="workspace-counter">0 / 100</span></div>
+        </div>
+        <div id="canvas-layer"></div>
+      </main>
+      <footer id="dock" aria-label="Element dock">
+        <div id="dock-tray" role="list" aria-label="Elements you hold"></div>
+        <p class="hint">Elements are reusable. Counts change when crafting.</p>
+      </footer>
+    </div>
+    <div id="live-announcer" aria-live="polite" class="sr-only"></div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

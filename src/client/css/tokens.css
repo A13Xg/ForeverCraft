@@ -1,0 +1,40 @@
+/* Design tokens: dark variant of "Clean & Modern" (Google Stitch export, docs/design/). */
+:root {
+  color-scheme: dark;
+  --surface: #031427;
+  --surface-container-lowest: #000f21;
+  --surface-container-low: #0b1c30;
+  --surface-container: #102034;
+  --surface-container-high: #1b2b3f;
+  --surface-container-highest: #26364a;
+  --on-surface: #d3e4fe;
+  --on-surface-variant: #c3c6d7;
+  --outline: #8d90a0;
+  --outline-variant: #434655;
+  --primary: #b4c5ff;
+  --on-primary: #002a78;
+  --primary-container: #2563eb;
+  --secondary-container: #33467e;
+  --on-secondary-container: #a4b6f5;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+
+  --font-display: "Wix Madefor Display", "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --ease-pickup: cubic-bezier(0.2, 0, 0, 1);
+  --ease-merge: cubic-bezier(0.2, 0, 0, 1);
+}

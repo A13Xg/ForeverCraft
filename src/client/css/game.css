@@ -1,0 +1,309 @@
+/* Slice screen: workspace (pannable) above the element dock. Styles from the Stitch "Clean & Modern" dark screen. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+#game-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 640px;
+}
+
+/* ---- Workspace ---- */
+#workspace {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  cursor: grab;
+  background-color: var(--surface);
+  background-image: radial-gradient(circle, rgb(195 198 215 / 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  outline: none;
+}
+
+#workspace.is-panning {
+  cursor: grabbing;
+}
+
+#canvas-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.hud {
+  position: absolute;
+  top: var(--gutter-lg);
+  right: var(--gutter-lg);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
+.counter {
+  padding: var(--gutter-xs) var(--gutter-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  background: rgb(11 28 48 / 0.95);
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.capacity {
+  padding: var(--gutter-xs) var(--gutter-sm);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+}
+
+/* ---- Tiles (shared by workspace, dock, and drag ghost) ---- */
+.tile {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gutter-xs);
+  padding: var(--gutter-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  cursor: grab;
+  transition:
+    border-color 100ms var(--ease-pickup),
+    box-shadow 100ms var(--ease-pickup);
+}
+
+.tile:hover {
+  border-color: var(--primary);
+}
+
+.tile:focus-visible,
+.dock-tile:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tile.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(180 197 255 / 0.3);
+}
+
+.tile.is-dragging {
+  box-shadow:
+    0 18px 36px -8px rgb(0 0 0 / 0.55),
+    0 4px 12px -2px rgb(0 0 0 / 0.35);
+  transform: scale(1.05);
+  z-index: 30;
+}
+
+.tile.is-drop-target {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.tile .emoji {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.tile .name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* Failed drop: red outline. Pulses every 300 ms for 1 s when motion is allowed. */
+.tile.is-failing {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile.is-failing {
+    animation: fail-pulse 300ms steps(1, end) infinite;
+  }
+}
+
+@keyframes fail-pulse {
+  0%,
+  49% {
+    outline-color: var(--error);
+  }
+  50%,
+  100% {
+    outline-color: transparent;
+  }
+}
+
+/* First discovery: short bloom and a label. */
+@media (prefers-reduced-motion: no-preference) {
+  .tile.is-new {
+    animation: discovery-bloom 380ms ease-out;
+  }
+}
+
+@keyframes discovery-bloom {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.label {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px var(--gutter-sm);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.label-new {
+  background: var(--primary);
+  color: var(--on-primary);
+  text-transform: uppercase;
+}
+
+.label-fail {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border: 1px solid var(--error);
+  font-family: var(--font-mono);
+}
+
+/* ---- Dock ---- */
+#dock {
+  position: relative;
+  z-index: 30;
+  height: 200px;
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gutter-sm);
+  padding: var(--gutter-md) var(--gutter-xl);
+  background: var(--surface-container-low);
+  border-top: 1px solid var(--outline-variant);
+}
+
+#dock-tray {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-md);
+  overflow-x: auto;
+  padding: var(--gutter-xs) 0;
+}
+
+.dock-tile {
+  position: relative;
+  flex: 0 0 auto;
+  cursor: grab;
+}
+
+.dock-tile[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.dock-count {
+  position: absolute;
+  top: var(--gutter-xs);
+  right: var(--gutter-xs);
+  padding: 2px var(--gutter-xs);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---- Drag ghost ---- */
+.ghost {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  transform: scale(1.05);
+  box-shadow:
+    0 18px 36px -8px rgb(0 0 0 / 0.55),
+    0 4px 12px -2px rgb(0 0 0 / 0.35);
+  border-color: var(--primary);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Reduced motion: keep the static red outline on failure, drop pulses and blooms. */
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .tile.is-dragging {
+    transition: none;
+    transform: none;
+  }
+}
