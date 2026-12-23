@@ -92,6 +92,7 @@ ForeverCraft/
 │   ├── e2e/                 # Playwright browser smoke tests
 │   └── fixtures/            # sample save
 ├── package.json
+├── playwright.config.js
 ├── eslint.config.js
 ├── .prettierrc
 ├── .gitignore
@@ -159,7 +160,7 @@ Rules:
 ## 8. Non-functional requirements
 
 1. **Determinism:** the same action list produces the same state.
-2. **Security (web):** `index.html` sets a Content-Security-Policy meta tag that blocks inline scripts and remote origins. The local server serves only `src/client` and `src/data`, and the deployed `_headers` file repeats the policy (ADR 0006).
+2. **Security (web):** `index.html` sets a Content-Security-Policy meta tag that blocks inline scripts and remote origins. The local server serves only `src/client`, `src/core` (at `/core`), and `src/data` (at `/data`), and sends the same policy as a header. The deployed `_headers` file repeats it (ADR 0006).
 3. **Performance:** drag feedback under 16 ms per frame with the starter content.
 4. **Browsers:** the latest two versions of Chrome and Firefox.
 

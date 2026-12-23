@@ -9,12 +9,19 @@
     "node": ">=22"
   },
   "scripts": {
+    "start": "node scripts/serve.js",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:core": "node --test test/core/*.test.js",
+    "test:server": "node --test test/server/*.test.js",
+    "test:e2e": "playwright test",
+    "test:quick": "npm run lint && npm run format:check && npm run test:core && npm run test:server && npm run test:e2e",
+    "test": "npm run test:quick"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
     "prettier": "^3.10.3"

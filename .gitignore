@@ -6,3 +6,5 @@ data/
 *.log
 .env
 build-info.js
+test-results/
+playwright-report/

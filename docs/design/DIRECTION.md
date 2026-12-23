@@ -17,5 +17,6 @@ Direction **B, clean and modern**, in its **dark-mode** variant. This is the vis
 
 ## Still open
 
-- Exact colour values, font, and tile size. Take these from the chosen Stitch screen, then record them here as design tokens before P1.1 styling.
-- The Stitch output itself. Paste or attach it, and I'll map it to CSS.
+- Built from the Stitch export (`docs/design/stitch_element_crafting_sandbox_ui.zip`). Tokens are in `src/client/css/tokens.css`; the three fonts are self-hosted in `src/client/css/fonts/`.
+- Not carried over from the prototype: the state-preview toolbar, the light variant, and the Lava, Rain, Smoke, Ash, and Brick recipes (outside the slice).
+- The export's `components/` folder is referenced in its design note but was not in the zip. Components were built from the screen HTML instead.
