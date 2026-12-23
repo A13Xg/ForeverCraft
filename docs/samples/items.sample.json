@@ -1,0 +1,11 @@
+[
+  { "id": "fire",         "name": "Fire",       "emoji": "🔥", "tags": ["element", "source"], "aliases": [],          "origin": "authored", "introduced": "0.0.00" },
+  { "id": "water",        "name": "Water",      "emoji": "💧", "tags": ["element", "source"],          "aliases": [],          "origin": "authored", "introduced": "0.0.00" },
+  { "id": "rock",         "name": "Rock",       "emoji": "🪨", "tags": ["material", "stone", "source"], "aliases": ["Boulder"], "origin": "authored", "introduced": "0.0.00" },
+  { "id": "stone",        "name": "Stone",      "emoji": "🧱", "tags": ["material", "stone"], "aliases": ["Rock"],    "origin": "authored", "introduced": "0.0.00" },
+  { "id": "guitar",       "name": "Guitar",     "emoji": "🎸", "tags": ["instrument"],        "aliases": [],          "origin": "authored", "introduced": "0.0.00" },
+  { "id": "wheel",        "name": "Wheel",      "emoji": "🛞", "tags": ["tool"],              "aliases": [],          "origin": "authored", "introduced": "0.0.00" },
+  { "id": "lava",         "name": "Lava",       "emoji": "🌋", "tags": ["material", "molten"], "aliases": [],         "origin": "authored", "introduced": "0.0.00" },
+  { "id": "rock_and_roll","name": "Rock&Roll",  "emoji": "🎶", "tags": ["genre", "music"],    "aliases": [],          "origin": "authored", "introduced": "0.0.00" },
+  { "id": "steam",        "name": "Steam",      "emoji": "♨️", "tags": ["gas"],               "aliases": ["Vapour", "Vapor"], "origin": "authored", "introduced": "0.0.00" }
+]
