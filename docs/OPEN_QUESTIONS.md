@@ -4,10 +4,10 @@ Answer inline under each item. Short answers are fine. "Skip" or "later" works t
 
 ## Needed before Phase 1 (crafting loop)
 
-1. **Game design document.** What the player does, the win or end state (if any), progression, and what a save contains. The twist (D-1) is the biggest gap.
+1. **Game design document.** What the player does, the win or end state (if any), progression, and what a save contains.
 
-   1. What is the twist?
-   2. Answer: To be determined- moreso going to be better AI usage/integration and maybe some statistics, achievements, hints, etc.
+   1. What sets the game apart?
+   2. Answer: More so going to be better AI usage/integration and maybe some statistics, achievements, hints, etc.
 2. **Save format and versioning.** Save file shape, a schema version number, and how old saves are migrated.
 
    1. Any preference, or should I propose one?

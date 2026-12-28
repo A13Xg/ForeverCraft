@@ -1,8 +1,1 @@
-{
-  "inventory": {
-    "earth": 10,
-    "fire": 10,
-    "water": 10,
-    "air": 10
-  }
-}
+{ "items": ["earth", "fire", "water", "air"] }

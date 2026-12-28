@@ -1,5 +1,5 @@
 {
-  "name": "forecraft",
+  "name": "forevercraft",
   "version": "0.0.0",
   "private": true,
   "description": "A drag-and-drop crafting game.",
@@ -14,9 +14,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:core": "node --test test/core/*.test.js",
+    "test:client": "node --test test/client/*.test.js",
     "test:server": "node --test test/server/*.test.js",
     "test:e2e": "playwright test",
-    "test:quick": "npm run lint && npm run format:check && npm run test:core && npm run test:server && npm run test:e2e",
+    "test:quick": "npm run lint && npm run format:check && npm run test:core && npm run test:client && npm run test:server && npm run test:e2e",
     "test": "npm run test:quick"
   },
   "devDependencies": {

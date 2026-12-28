@@ -9,21 +9,24 @@ export function combine(book, inputIds) {
 }
 
 // Plans a craft against the dock. Nothing is changed unless the craft succeeds.
-// A craft uses one of each input from the dock, so the same id twice needs a count of 2.
-// Returns { ok: true, output, isNew, dock } or { ok: false, reason }.
+// rules comes from rulesFor (modes.js). Unlimited items are never used up. A limited item is used
+// once per input, so the same id twice needs a count of 2.
+// Returns { ok: true, output, isNew, dock }, { ok: false, reason: "no-recipe" }, or
+// { ok: false, reason: "insufficient", short: id }.
 // isNew is true when the output has never been in the dock (its key is absent).
-export function craft(book, dock, inputIds) {
+export function craft(book, dock, inputIds, rules) {
   const found = combine(book, inputIds);
   if (!found) return { ok: false, reason: "no-recipe" };
-  const [a, b] = inputIds;
-  const needA = inputIds.filter((id) => id === a).length;
-  const needB = a === b ? 0 : 1;
-  if ((dock[a] ?? 0) < needA || (a !== b && (dock[b] ?? 0) < needB)) {
-    return { ok: false, reason: "insufficient" };
+  const { output } = found;
+  let next = dock;
+  for (const id of inputIds) {
+    if (rules.isUnlimited(id)) continue;
+    if ((next[id] ?? 0) < 1) return { ok: false, reason: "insufficient", short: id };
+    next = removeItem(next, id, 1);
   }
-  const isNew = !(found.output in dock);
-  let next = removeItem(dock, a, needA);
-  if (a !== b) next = removeItem(next, b, 1);
-  next = addItem(next, found.output, 1);
-  return { ok: true, output: found.output, isNew, dock: next };
+  const isNew = !Object.hasOwn(dock, output);
+  // An unlimited item only needs its key, which marks it as discovered.
+  if (!rules.isUnlimited(output)) next = addItem(next, output, rules.yieldOf(output));
+  else if (isNew) next = addItem(next, output, 1);
+  return { ok: true, output, isNew, dock: next };
 }

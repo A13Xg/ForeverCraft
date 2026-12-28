@@ -34,10 +34,11 @@ Do not write one for routine choices, such as naming a variable.
 | 0004 | Depth is derived once from the two input items | Proposed | 2026-12-23 |
 | 0005 | Game modes and XP-funded upgrades | Proposed | 2026-12-23 |
 | 0006 | Hosting on Cloudflare (free tier) | Proposed | 2026-12-23 |
+| 0007 | Normal and Hardcore modes | Accepted | 2026-12-28 |
 
 ## Planned initial records
 
-These choices are already made in the specs. Each would get a short ADR, numbered from 0007:
+These choices are already made in the specs. Each would get a short ADR, numbered from 0008:
 
 1. Plain JavaScript with ES modules, no TypeScript yet (revisit at P3.6).
 2. Static client with a zero-dependency local server for the slice, Electron for desktop later, one shared client.

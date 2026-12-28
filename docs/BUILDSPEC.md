@@ -1,6 +1,6 @@
 # ForeverCraft — Build Specification
 
-Version: 0.1 (draft) · Owner: project lead · Last updated: 2026-12-22
+Version: 0.1 (draft) · Owner: project lead · Last updated: 2026-12-28
 
 ForeverCraft is a drag-and-drop crafting game. The **first vertical slice** ships as one target: a static web game with no server.
 Features outside the slice (desktop app, AI combinations, progression, save encryption) are specified in `docs/later/BUILDSPEC_FULL.md` and are not built yet.
@@ -22,8 +22,8 @@ Features outside the slice (desktop app, AI combinations, progression, save encr
 1. Desktop app (Electron), multiplayer, accounts, cloud saves.
 2. AI-generated combinations, the registry, rate limits.
 3. Save encryption, export and import, save migrations, connection lights, version popup.
-4. Game modes, depth, copies, XP, and upgrades.
-5. The twist, art, keyboard drawer, localization, mobile.
+4. XP and upgrades.
+5. Art, the full keyboard drawer, localization, mobile.
 
 ---
 
@@ -34,7 +34,7 @@ Features outside the slice (desktop app, AI combinations, progression, save encr
 | Runtime        | Node.js 22 LTS or newer                     | Pin in `package.json` `engines` (`>=22`).                    |
 | Language       | JavaScript (ES2022+), ES modules            | No TypeScript (D-4).                                         |
 | Static server  | Node `node:http` (no dependency)            | `scripts/serve.js` serves `src/client` and `src/data` for `npm start`. |
-| Client UI      | Plain DOM + HTML5 drag-and-drop             | No framework.                                                |
+| Client UI      | Plain DOM + Pointer Events for dragging     | No framework.                                                |
 | Unit tests     | Node built-in test runner (`node --test`)   | No test framework dependency.                                |
 | Browser tests  | Playwright (Chromium)                       | Browser smoke tests only in the slice.                       |
 | Lint / format  | ESLint (flat config) + Prettier             | Added in P0.1.                                               |
@@ -74,6 +74,7 @@ ForeverCraft/
 │   │   ├── recipes.js
 │   │   ├── inventory.js
 │   │   ├── combine.js
+│   │   ├── modes.js         # depth and the Normal and Hardcore rules
 │   │   └── resolver.js      # pairKey, resolveAuthored
 │   ├── data/
 │   │   ├── items/starter.json     # split by category when content grows (ADR 0001)
@@ -82,12 +83,14 @@ ForeverCraft/
 │       ├── index.html
 │       ├── main.js
 │       ├── platform.js
-│       ├── ui/              # rendering and drag-and-drop
+│       ├── state.js          # game state, save parsing
+│       ├── ui/              # game.js, dock.js, discoveries.js, tile.js
 │       └── css/
 ├── scripts/
 │   └── serve.js             # node:http static server for npm start
 ├── test/
 │   ├── core/                # unit tests for src/core
+│   ├── client/              # save parsing tests
 │   ├── server/              # static server smoke tests
 │   ├── e2e/                 # Playwright browser smoke tests
 │   └── fixtures/            # sample save
@@ -114,7 +117,7 @@ Item record:
 Recipe record:
 
 ```json
-{ "id": "r-0002", "inputs": ["guitar", "rock"], "output": "rock_and_roll", "origin": "authored", "reviewed": true }
+{ "id": "r-0002", "inputs": ["guitar", "rock"], "output": "rock-and-roll", "origin": "authored", "reviewed": true }
 ```
 
 Rules:
@@ -127,7 +130,7 @@ Rules:
 6. Only combinations that exist are stored. The full set of possible pairs is never stored.
 7. A recipe always makes exactly one item id, so `a + b` gives `c`.
 8. A recipe's `origin` is `authored` (generated recipes are parked, see `docs/later/`).
-9. Starter items are counted like any other item in the slice. The `source` tag is not used yet.
+9. Items tagged `source` are the base elements, at depth 0. Any other item's depth is one more than the deeper input of its first recipe (ADR 0004). Loading fails if an item cannot be made from sources.
 
 ---
 
@@ -139,6 +142,9 @@ Rules:
 | ------------------------------------------- | ------------------------------------------ |
 | `loadItems(json)` / `loadRecipes(json)` | Validated, indexed data; throws on invalid |
 | `combine(recipeBook, inputIds)`           | `{ output: id } \| null`         |
+| `craft(recipeBook, dock, inputIds, rules)` | `{ ok: true, output, isNew, dock }` or `{ ok: false, reason }` |
+| `computeDepths(items, recipeBook)`        | Map of item id to depth; throws if an item is unreachable |
+| `rulesFor(mode, depths)`                  | `{ isUnlimited(id), yieldOf(id) }` |
 | `addItem(inventory, id, count)`           | New inventory                              |
 | `removeItem(inventory, id, count)`        | New inventory; throws if insufficient      |
 
@@ -146,13 +152,20 @@ Rules:
 
 ## 7. Functional requirements (Phase 1 scope)
 
-- **FR-1 Dock.** The dock lists the items the player holds, with counts. It is the only inventory.
+- **FR-1 Dock.** The dock lists every item the player has found. A count shows only on items that are limited. It is the only inventory.
 - **FR-2 Place from dock.** Dragging an item from the dock onto the workspace places a copy there. The dock count does not change.
-- **FR-3 Craft.** Dropping one workspace item onto another combines them when a recipe matches and the dock has enough of each input. Then one of each input is used up from the dock counts, both workspace copies are removed, the output is placed on the workspace, and the output's dock count goes up by one. If both inputs are the same item, the count must be at least 2. Nothing is used up until a craft succeeds.
-- **FR-4 Failure.** If no recipe matches, or the dock count of an input is too low, the dragged item snaps back and nothing is used up. The target shows a red border that lasts 1 second and pulses on and off every 300 ms. No other flash is used.
+- **FR-3 Craft.** Dropping one item onto a workspace item combines them when a recipe matches and the dock has enough of each limited input. Then one of each limited input is used up, both workspace copies are removed, and the output is placed on the workspace and added to the dock. If both inputs are the same limited item, the count must be at least 2. Nothing is used up until a craft succeeds.
+- **FR-4 Failure.** If no recipe matches, or the dock count of an input is too low, the dragged item snaps back and nothing is used up. The label says which: "Can't combine", or "Not enough" with the item name. The target shows a red border that lasts 1 second and pulses on and off every 300 ms. No other flash is used.
 - **FR-5 Persistence.** Dock counts, workspace items and their positions, and the pan position survive a reload.
-- **FR-6 Starting dock.** Starting counts are defined in data (`src/data/start.json`): Earth, Fire, Water, and Air at 10 each.
+- **FR-6 Starting dock.** Starting items are defined in data (`src/data/start.json`): Earth, Fire, Water, and Air. They are unlimited in both modes.
 - **FR-7 Workspace.** A large workspace that the player can pan. It holds at most 100 items. A drop that would go over 100 snaps back, as in FR-4.
+- **FR-8 Place by click.** Clicking a dock item, or pressing Enter in the search box, places a copy in the free spot nearest the centre of the view.
+- **FR-9 Put away.** Dropping a workspace item on the dock, or pressing Delete on it, removes that copy. "Clear" removes them all. Counts never change, because workspace items are copies.
+- **FR-10 Search and sort.** The dock filters by name, alias, and tag, and sorts by discovery order, name, or count. Typing anywhere starts a search. This is the first part of D-6.
+- **FR-11 Discoveries.** A dialog lists every item. Found items show the recipes whose inputs are also found. The rest show as "Not found yet".
+- **FR-12 New game.** The player picks a mode and confirms. Counts, discoveries, and the workspace are reset. The mode is fixed for that game.
+- **FR-13 End state.** A banner appears when every item is found. A game cannot run dry, because the base elements are unlimited.
+- **FR-14 Modes** (ADR 0007). **Normal:** every item is unlimited, with no counts. **Hardcore:** depth 0 is unlimited. Everything else is counted, and each craft yields `max(1, 11 − depth)` copies: 10 at depth 1, 9 at depth 2, and 1 from depth 10.
 - **Item metadata:** items may carry optional fields `aliases` (alternative names, used for search and display only) and `introduced` (the build that first created the item). Optional fields do not change the save schema. Readers ignore unknown fields.
 
 ---
@@ -170,7 +183,7 @@ Rules:
 
 1. **Branches:** `main` is always runnable. Work on `feat/…`, `fix/…`, `chore/…` branches. Merge by PR.
 2. **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
-3. **Tests:** every change to `src/core` ships with a test. Run `npm run test:quick` before a push and `npm run test:full` before a PR.
+3. **Tests:** every change to `src/core` ships with a test. Run `npm run test:quick` before a push.
 4. **Lint and format:** `npm run lint` and `npm run format:check` must pass.
 5. **Docs:** when a decision changes, update BUILDSPEC first, then code.
 
@@ -179,9 +192,11 @@ Rules:
 | Script                 | Does                                          |
 | ---------------------- | --------------------------------------------- |
 | `npm start`            | Start the static server on `PORT` (default 3000) |
-| `npm test`             | Same as `npm run test:quick` then `npm run test:core` |
+| `npm test`             | Same as `npm run test:quick`                  |
 | `npm run test:quick`   | Smoke suite (QS tests), run on every push     |
 | `npm run test:core`    | Core unit tests                               |
+| `npm run test:client`  | Save parsing tests                            |
+| `npm run test:server`  | Static server tests                           |
 | `npm run test:e2e`     | Browser end-to-end smoke tests                |
 | `npm run lint`         | ESLint                                        |
 | `npm run format:check` | Prettier check                                |
@@ -216,13 +231,12 @@ Build label: `MAJOR.MINOR.PATCH` plus a save-format letter, for example `1.2.34a
 
 | ID   | Question                                                                                                | Default if not decided                                                                                                                                                                                                                                                                                                                                                                                         | Needed by |
 | ---- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| D-1  | What is the "twist"? (mechanic that sets ForeverCraft apart)                                            | Placeholder; Phase 0 uses plain crafting                                                                                                                                                                                                                                                                                                                                                                       | Phase 3   |
 | D-2  | Save strategy on desktop: user data folder JSON, or SQLite?                                             | JSON files (as long as it still doesnt drastically reduce performance at 100k items/combinations)                                                                                                                                                                                                                                                                                                              | Phase 2   |
 | D-3  | Art style and asset pipeline (sprites, icons, sound)                                                    | Placeholder shapes and emoji.                                                                                                                                                                                                                                                                                                                                                                                  | Phase 3   |
 | D-4  | Adopt TypeScript before the content grows?                                                              | JavaScript, with JSDoc types                                                                                                                                                                                                                                                                                                                                                                                   | Phase 3   |
 | D-5  | Multiplayer model: host-authoritative server or peer-to-peer?                                           | Deferred                                                                                                                                                                                                                                                                                                                                                                                                       | Phase 6   |
 | D-6  | Target keyboard-only play in MVP, or later?                                                             | Keyboard search + mouse drag on workspace.<br />Mouse only play available as well.<br />Essentially hidden drawer, showing short row of recently used items, keyboard always starts searching. Automatically opens drawer and filters as you type. Sorting options available in the drawer/tray. Items have a section for alias/tags that will also be used here to help search. Keyboard only play deferred. | Phase 3   |
-| D-7  | Project license                                                                                         | Not set; decide before first public release                                                                                                                                                                                                                                                                                                                                                                    | Phase 6   |
+| D-7  | Project license                                                                                         | LICENSE is all rights reserved for now; confirm before first public release                                                                                                                                                                                                                                                                                                                                                                    | Phase 6   |
 | D-8  | Which AI model and provider judges new combinations?                                                    | `NullJudge` (rejects everything) until chosen; check current provider docs at implementation time                                                                                                                                                                                                                                                                                                            | Phase 4 |
 | D-9  | Registry storage for generated items: SQLite or JSON file?                                              | SQLite (atomic unique inserts need a database)                                                                                                                                                                                                                                                                                                                                                                 | Phase 4 |
 | D-10 | Desktop and offline: does generation run via an embedded host, a hosted service, or not at all offline? | Authored and cached results only when offline; hosted service when online                                                                                                                                                                                                                                                                                                                                      | Phase 4 |
@@ -230,7 +244,8 @@ Build label: `MAJOR.MINOR.PATCH` plus a save-format letter, for example `1.2.34a
 | D-12 | Starting count beyond depth 1: formula and floor. | Decided: `max(1, 11 − depth)`, so depth 1 is 10, depth 9 is 2, and depth 10 onward is 1 (the threshold) | Phase 3 |
 | D-13 | Is XP shared across the two modes, or kept per mode?                | Decided: per mode                     | Phase 5 |
 | D-14 | Should XP per action grow over time, as well as upgrade cost?       | Decided: no. XP depends on depth only. | Phase 5 |
+| D-15 | Are the base elements finite or unlimited? | Decided 2026-12-28: everything is unlimited in Normal; depth 0 is unlimited in Hardcore and limits start at 10 at depth 1 (ADR 0007). | Done |
 
 ---
 
-*Parked: generative combinations (§12), game modes, depth, and XP (§13). See `docs/later/BUILDSPEC_FULL.md`.*
+*Parked: generative combinations (§12), XP and upgrades (§13). See `docs/later/BUILDSPEC_FULL.md`.*

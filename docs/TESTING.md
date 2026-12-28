@@ -1,6 +1,6 @@
 # ForeverCraft — Testing Strategy (slice)
 
-Version: 2 (slice) · Last updated: 2026-12-23 · Full strategy: `docs/later/TESTING_FULL.md`
+Version: 2 (slice) · Last updated: 2026-12-28 · Full strategy: `docs/later/TESTING_FULL.md`
 
 The slice has one suite, the **quick** suite. It proves the build starts, the core rules work, and one browser path works. Tests are named with an ID prefix so the suite can select them.
 
@@ -18,10 +18,10 @@ Fixtures live in `test/fixtures/`.
 Runs on every push and on pull requests. Target: under 3 minutes on CI.
 
 1. **QS-1 Lint and format.** `npm run lint` and `npm run format:check` pass.
-2. **QS-2 Core unit tests.** Covers `combine` (order-independent), `pairKey`, a craft uses one of each input and adds the output, a craft with too few counts fails and uses nothing, inventory immutability, unknown pairs return `null` or `unknown`, and invalid data throws at load (duplicate ids, missing reference).
+2. **QS-2 Core unit tests.** Covers `combine` (order-independent), `pairKey`, a craft uses one of each input and adds the output, a craft with too few counts fails and uses nothing, inventory immutability, unknown pairs return `null` or `unknown`, invalid data throws at load (duplicate ids, missing reference), and every item can be reached from the sources, and the Normal and Hardcore count rules hold.
 3. **QS-3 Save round trip.** A fixture save loads, saves, and loads again to an equal object. Invalid JSON and an unknown schema each fall back to a new game.
 4. **QS-4 Static server boots.** `scripts/serve.js` starts, `GET /` returns 200, a path outside `src/client` and `src/data` returns 404, and `index.html` contains the CSP meta tag.
-5. **QS-5 Browser smoke (Chromium).** The page loads, the starting dock renders with counts, placing from the dock leaves the count unchanged, one valid craft produces its result and lowers the input counts by one, one invalid drag snaps back and shows the red flash, and after a reload the inventory and workspace are unchanged.
+5. **QS-5 Browser smoke (Chromium).** The page loads, the starting dock renders, placing from the dock leaves the count unchanged, one valid craft produces its result, a Hardcore craft lowers the counts of limited inputs, one invalid drag snaps back and shows the red flash, and after a reload the inventory and workspace are unchanged. Also covers click to place, put away, search, sort, Discoveries, new game, and keyboard play.
 
 Pass rule: all five pass. Any failure blocks the push.
 
@@ -30,6 +30,8 @@ Pass rule: all five pass. Any failure blocks the push.
 | Script                | Runs                                 |
 | --------------------- | ------------------------------------ |
 | `npm run test:core`   | Unit tests in `test/core/`           |
+| `npm run test:client` | Save tests in `test/client/` (QS-3) |
+| `npm run test:server` | Server tests in `test/server/` (QS-4) |
 | `npm run test:quick`  | QS-1 to QS-5                         |
 | `npm run test:e2e`    | Playwright browser tests (QS-5)      |
 | `npm test`            | `test:quick`                         |

@@ -58,19 +58,17 @@ Exit criteria: FR-6 holds, and a save made in one target loads in the other.
 
 ---
 
-## Phase 3 — The twist and content
+## Phase 3 — Content
 
-Goal: what makes ForeverCraft distinct is in the game.
+Goal: there is enough content to be worth exploring.
 
-1. **P3.1 Twist design** — decide D-1 and write it into BUILDSPEC §1 and §7. Status: **Blocked** (waiting on the twist).
-2. **P3.2 Twist implementation** — in `src/core`, with tests. Status: Blocked (P3.1).
 3. **P3.3 Content expansion** — 50+ items and a recipe graph worth exploring. Status: Planned.
 4. **P3.4 Art pipeline** — D-3, applied to item icons. Status: Planned.
 5. **P3.5 Keyboard search and drawer** — D-6: a keyboard-first item drawer with search, sorting, and tags, alongside mouse play. Status: Planned.
 6. **P3.6 TypeScript decision** — D-4. Adopt and migrate, or record that JavaScript stays. Status: Planned.
 7. **P3.7 Realism mode** — owned counts, consumption from the inventory and workspace, and return on removal (BUILDSPEC §13.4). Depth and starting counts (§13.1, §13.2). Status: Planned.
 
-Exit criteria: the twist is implemented and tested, and keyboard-only play works end to end.
+Exit criteria: keyboard-only play works end to end.
 
 ---
 

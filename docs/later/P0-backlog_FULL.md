@@ -125,7 +125,7 @@ Spec: BUILDSPEC §12. These tasks add no AI. They make the AI step a drop-in lat
 
 ## Open questions blocking Phase 0
 
-None. Phase 0 uses defaults from BUILDSPEC §11. The twist (D-1) is not needed until Phase 3.
+None. Phase 0 uses defaults from BUILDSPEC §11.
 
 ## Up next (Phase 1 preview, not started)
 

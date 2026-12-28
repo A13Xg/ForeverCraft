@@ -1,13 +1,13 @@
 # ForeverCraft — Glossary
 
-Version: 1 (starter) · Last updated: 2026-12-23
+Version: 1 (starter) · Last updated: 2026-12-28
 
 This file gives each term one meaning, so the docs, code, and reviews use the same words. It is a reference, not a plan. When a term's meaning changes, update this file first.
 
 ## Items and recipes
 
 - **Item:** something a player can hold and combine. Identified by its id.
-- **Id:** the immutable identifier of an item, for example `rock_and_roll`. All lookups use ids.
+- **Id:** the immutable identifier of an item, for example `rock-and-roll`. All lookups use ids.
 - **Name:** the display text of an item. Names are not unique and are never used for lookup.
 - **Alias:** an alternative name for an item. Used for search and display only.
 - **Tag:** a category label on an item, for example `material` or `instrument`. Used for search, filters, and judge context. Tags never create recipes.
@@ -48,13 +48,13 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 
 - **Source:** a base resource tagged `source`. Unlimited in both modes, with no count.
 - **Depth:** a frozen number for each item. Base resources are 0. Any other item is the greater of its two inputs' depths, plus 1.
-- **Base yield:** the copies a craft yields in Realism, and the starting count on first discovery. Authored items get `max(1, 11 − depth)`. AI-generated items get 1.
-- **Count:** the copies a player holds of an item in Realism mode.
+- **Base yield:** the copies a craft yields in Hardcore, and the starting count on first discovery. Authored items get `max(1, 11 − depth)`. AI-generated items get 1.
+- **Count:** the copies a player holds of an item in Hardcore mode.
 - **Bonus copy:** an upgrade effect that adds one copy to every craft it applies to. The recipe still makes one item type.
 - **Threshold:** depth 10. Items at or above it have a base yield of 1.
 - **Single-yield craft:** a craft whose base yield is 1. Covers every item at or above the threshold, and every AI-generated item.
-- **Standard mode:** discovered items are always available from the drawer, with no counts.
-- **Realism mode:** owned items are counted, and crafting consumes them.
+- **Normal mode:** every discovered item is unlimited, with no counts. Older docs call it Standard.
+- **Hardcore mode:** depth 0 is unlimited. Everything else is counted, and crafting consumes it. Older docs call it Realism.
 - **XP:** the currency earned for crafts and discoveries, and spent on upgrades. Scaled from one unit, U = 10.
 - **Upgrade:** a purchase, paid for in XP, that changes later crafts. Each mode has its own tree.
 

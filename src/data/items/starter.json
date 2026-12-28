@@ -3,7 +3,7 @@
     "id": "earth",
     "name": "Earth",
     "emoji": "🌍",
-    "tags": ["element"],
+    "tags": ["element", "source"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -12,7 +12,7 @@
     "id": "fire",
     "name": "Fire",
     "emoji": "🔥",
-    "tags": ["element"],
+    "tags": ["element", "source"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -21,7 +21,7 @@
     "id": "water",
     "name": "Water",
     "emoji": "💧",
-    "tags": ["element"],
+    "tags": ["element", "source"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -30,7 +30,7 @@
     "id": "air",
     "name": "Air",
     "emoji": "💨",
-    "tags": ["element"],
+    "tags": ["element", "source"],
     "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
@@ -59,6 +59,96 @@
     "emoji": "🟫",
     "tags": ["material"],
     "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lava",
+    "name": "Lava",
+    "emoji": "🌋",
+    "tags": ["material", "hot"],
+    "aliases": ["Magma"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rain",
+    "name": "Rain",
+    "emoji": "🌧️",
+    "tags": ["weather"],
+    "aliases": ["Shower"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "stone",
+    "name": "Stone",
+    "emoji": "🪨",
+    "tags": ["material"],
+    "aliases": ["Rock"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cloud",
+    "name": "Cloud",
+    "emoji": "☁️",
+    "tags": ["weather"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "brick",
+    "name": "Brick",
+    "emoji": "🧱",
+    "tags": ["material", "building"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "plant",
+    "name": "Plant",
+    "emoji": "🌱",
+    "tags": ["life"],
+    "aliases": ["Sprout"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sand",
+    "name": "Sand",
+    "emoji": "🏖️",
+    "tags": ["material"],
+    "aliases": ["Beach"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "glass",
+    "name": "Glass",
+    "emoji": "🪟",
+    "tags": ["material", "building"],
+    "aliases": ["Window"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "flower",
+    "name": "Flower",
+    "emoji": "🌸",
+    "tags": ["life"],
+    "aliases": ["Blossom"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "house",
+    "name": "House",
+    "emoji": "🏠",
+    "tags": ["building"],
+    "aliases": ["Home"],
     "origin": "authored",
     "introduced": "0.0.00"
   }

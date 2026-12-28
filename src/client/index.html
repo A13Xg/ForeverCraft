@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"
     />
-    <title>Element Sandbox</title>
+    <title>ForeverCraft</title>
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/game.css" />
@@ -15,17 +15,103 @@
   <body>
     <div id="game-root">
       <main id="workspace" aria-label="Crafting workspace" tabindex="0">
-        <div class="hud">
-          <span id="capacity-notice" class="capacity" hidden>Workspace full</span>
-          <div class="counter"><span id="workspace-counter">0 / 100</span></div>
-        </div>
         <div id="canvas-layer"></div>
+        <p id="empty-hint" class="empty-hint" hidden>
+          <strong>Drag an element here</strong>
+          Then drop another on top to see what they make.
+        </p>
+        <header class="hud hud-left">
+          <h1 class="brand">ForeverCraft</h1>
+          <span id="mode-label" class="mode-label" hidden>Hardcore</span>
+          <button id="discoveries-button" class="button" type="button">
+            Discoveries <span id="discoveries-count" class="mono"></span>
+          </button>
+        </header>
+        <div class="hud hud-right">
+          <span id="save-notice" class="notice" role="status" hidden>
+            Progress can't be saved in this browser
+          </span>
+          <span id="capacity-notice" class="notice" hidden>Workspace full</span>
+          <button id="recentre-button" class="button" type="button">Recentre</button>
+          <button id="clear-button" class="button" type="button">Clear</button>
+          <button id="new-game-button" class="button" type="button">New game</button>
+          <div class="counter" title="Items on the workspace">
+            <span id="workspace-counter">0 / 100</span>
+          </div>
+        </div>
+        <div id="banner" class="banner" hidden>
+          <span id="banner-text"></span>
+          <button id="banner-new-game" class="button button-primary" type="button">New game</button>
+          <button id="banner-dismiss" class="button" type="button">Dismiss</button>
+        </div>
+        <p id="start-error" class="empty-hint" role="alert" hidden>
+          <strong>The game could not start</strong>
+          Reload the page to try again.
+        </p>
       </main>
       <footer id="dock" aria-label="Element dock">
-        <div id="dock-tray" role="list" aria-label="Elements you hold"></div>
-        <p class="hint">Elements are reusable. Counts change when crafting.</p>
+        <div class="dock-bar">
+          <input
+            id="dock-search"
+            class="field"
+            type="search"
+            placeholder="Type to search"
+            aria-label="Search elements by name or tag"
+            autocomplete="off"
+          />
+          <label class="sort">
+            Sort
+            <select id="dock-sort" class="field">
+              <option value="found">Oldest first</option>
+              <option value="newest">Newest first</option>
+              <option value="name">Name</option>
+              <option value="count">Most held</option>
+            </select>
+          </label>
+          <p id="dock-hint" class="hint"></p>
+        </div>
+        <div id="dock-tray" role="group" aria-label="Elements you hold"></div>
+        <p id="dock-empty" class="dock-empty" hidden>No elements match your search.</p>
+        <p class="put-away" aria-hidden="true">Drop here to put away</p>
       </footer>
     </div>
+
+    <dialog id="discoveries-dialog" class="dialog dialog-wide" aria-labelledby="discoveries-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="discoveries-title">Discoveries</h2>
+        <span id="discoveries-summary" class="hint"></span>
+        <button class="button" type="submit">Close</button>
+      </form>
+      <ul id="discoveries-list" class="cards"></ul>
+    </dialog>
+
+    <dialog id="new-game-dialog" class="dialog" aria-labelledby="new-game-title">
+      <form id="new-game-form" method="dialog">
+        <h2 id="new-game-title">Start a new game?</h2>
+        <p>Your current discoveries and workspace will be erased.</p>
+        <fieldset class="modes">
+          <legend>Mode</legend>
+          <label class="mode">
+            <input type="radio" name="mode" value="normal" checked />
+            <span><strong>Normal</strong> Everything you find is unlimited.</span>
+          </label>
+          <label class="mode">
+            <input type="radio" name="mode" value="hardcore" />
+            <span>
+              <strong>Hardcore</strong> Only the starting elements are unlimited. Everything else is
+              counted, and deeper finds give fewer copies.
+            </span>
+          </label>
+        </fieldset>
+        <div class="dialog-actions">
+          <button class="button" type="submit" value="cancel">Cancel</button>
+          <button class="button button-primary" type="submit" value="confirm">
+            Start new game
+          </button>
+        </div>
+      </form>
+    </dialog>
+
     <div id="live-announcer" aria-live="polite" class="sr-only"></div>
     <script type="module" src="main.js"></script>
   </body>

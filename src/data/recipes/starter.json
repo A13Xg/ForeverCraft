@@ -19,5 +19,89 @@
     "output": "mud",
     "origin": "authored",
     "reviewed": true
+  },
+  {
+    "id": "r-0004",
+    "inputs": ["earth", "fire"],
+    "output": "lava",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0005",
+    "inputs": ["air", "water"],
+    "output": "rain",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0006",
+    "inputs": ["air", "lava"],
+    "output": "stone",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0007",
+    "inputs": ["air", "steam"],
+    "output": "cloud",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0008",
+    "inputs": ["fire", "mud"],
+    "output": "brick",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0009",
+    "inputs": ["earth", "rain"],
+    "output": "plant",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0010",
+    "inputs": ["stone", "water"],
+    "output": "sand",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0011",
+    "inputs": ["fire", "sand"],
+    "output": "glass",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0012",
+    "inputs": ["plant", "water"],
+    "output": "flower",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0013",
+    "inputs": ["brick", "brick"],
+    "output": "house",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0014",
+    "inputs": ["cloud", "water"],
+    "output": "rain",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0015",
+    "inputs": ["dust", "water"],
+    "output": "mud",
+    "origin": "authored",
+    "reviewed": true
   }
 ]

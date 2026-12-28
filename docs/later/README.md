@@ -1,8 +1,10 @@
 # Parked specs
 
-These documents describe work that is **not** in the first vertical slice. Nothing here is built yet. They are kept so no decision is lost.
+These documents describe work that is **not** in the first vertical slice. Almost nothing here is built yet. They are kept so no decision is lost.
 
 The slice is defined in `docs/ROADMAP.md`. Its specs are `docs/BUILDSPEC.md`, `docs/SAVE_FORMAT.md`, and `docs/TESTING.md`.
+
+Two names changed after these were written: Standard mode is now **Normal**, and Realism is now **Hardcore** (ADR 0007). Both modes are built; see BUILDSPEC FR-14.
 
 | File | Full version of |
 | ---- | --------------- |

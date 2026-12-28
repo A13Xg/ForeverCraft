@@ -1,6 +1,6 @@
 # 0005. Game modes and XP-funded upgrades
 
-Status: Proposed
+Status: Proposed; decision 1 (modes) and the mode names are superseded by 0007
 Date: 2026-12-23
 Supersedes: none
 

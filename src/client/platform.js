@@ -23,7 +23,18 @@ export const platform = {
       return raw === null ? null : JSON.parse(raw);
     } catch (err) {
       console.warn("load failed; starting a new game", err);
+      this.setAside(key);
       return null;
+    }
+  },
+
+  // Copies an unusable value to `<key>.rejected`, so the next save does not destroy it.
+  setAside(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw !== null) localStorage.setItem(`${key}.rejected`, raw);
+    } catch (err) {
+      console.warn("could not set the old save aside", err);
     }
   },
 };

@@ -1,6 +1,6 @@
 # ForeverCraft — Save Format (slice)
 
-Version: 1 (slice) · Last updated: 2026-12-23 · Full spec: `docs/later/SAVE_FORMAT_FULL.md`
+Version: 1 (slice) · Last updated: 2026-12-28 · Full spec: `docs/later/SAVE_FORMAT_FULL.md`
 
 ## 1. Scope
 
@@ -17,13 +17,15 @@ The slice saves the player's state in the browser only. The save is plain JSON i
 ```json
 {
   "schema": 1,
+  "mode": "hardcore",
   "saved": "2026-12-23T10:42:10Z",
-  "inventory": { "earth": 9, "fire": 10, "water": 10, "air": 9 },
+  "inventory": { "earth": 1, "fire": 1, "water": 1, "air": 1, "mud": 9 },
   "workspace": {
     "items": [
       { "uid": "i1", "item": "earth", "x": 120.5, "y": 88.0 },
       { "uid": "i2", "item": "air", "x": 240.0, "y": 90.0 }
-    ]
+    ],
+    "view": { "x": 0, "y": 0 }
   }
 }
 ```
@@ -31,23 +33,27 @@ The slice saves the player's state in the browser only. The save is plain JSON i
 Field notes:
 
 1. `schema` is the compatibility check. Only an integer, starting at 1.
-2. `inventory` is the dock: item ids mapped to counts. Counts go down only when a craft uses them (BUILDSPEC FR-3).
-3. `workspace.items` holds placed items. `uid` is unique within one save. Positions are in workspace units, not pixels.
-4. Item ids must match `^[a-z0-9][a-z0-9-]{0,63}$`.
+2. `mode` is `normal` or `hardcore`. Optional; a save without it loads as `normal`.
+3. `inventory` is the dock: item ids mapped to counts. The count of an unlimited item is ignored; its key only marks it as discovered.
+4. `workspace.items` holds placed items. `uid` is unique within one save. Positions are in workspace units, not pixels.
+5. `workspace.view` is the pan position. Optional; defaults to 0, 0.
+6. An item is discovered when its id is a key in `inventory`, even at count 0.
+7. Item ids must match `^[a-z0-9][a-z0-9-]{0,63}$`.
 
 ## 4. Load rules
 
 1. No save present: start a new game from the starter data (BUILDSPEC FR-6).
 2. `schema` equals 1: load.
-3. Any other `schema`, or invalid JSON: start a new game and log a warning. The bad value is left in storage untouched, so it can be inspected. No migration in the slice.
+3. Any other `schema`, or invalid JSON: start a new game and log a warning. The bad value is copied to `fc.save.rejected` first, because the next save overwrites `fc.save`. No migration in the slice.
 4. An item id with no definition in the starter data: drop that item and log a warning.
 
 ## 5. Write rule
 
-Save on every change to inventory or workspace. A failed write is logged and does not block play.
+Save on every change to inventory or workspace. A failed write is logged, shows a notice on screen, and does not block play.
 
 ## 6. Test plan (slice)
 
 1. **Round trip (QS-3).** A fixture save loads, saves again, and loads to an equal object.
-2. **Bad input.** Invalid JSON and an unknown schema each fall back to a new game (unit tests).
-3. Fixture: `test/fixtures/saves/schema-1.json`.
+2. **Bad input.** Invalid JSON and an unknown schema each fall back to a new game (unit and browser tests).
+3. **Unknown items.** They are dropped and the rest of the save is kept.
+4. Fixture: `test/fixtures/saves/schema-1.json`.
