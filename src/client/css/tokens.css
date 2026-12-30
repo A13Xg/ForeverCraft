@@ -2,7 +2,6 @@
 :root {
   color-scheme: dark;
   --surface: #031427;
-  --surface-container-lowest: #000f21;
   --surface-container-low: #0b1c30;
   --surface-container: #102034;
   --surface-container-high: #1b2b3f;
@@ -13,9 +12,6 @@
   --outline-variant: #434655;
   --primary: #b4c5ff;
   --on-primary: #002a78;
-  --primary-container: #2563eb;
-  --secondary-container: #33467e;
-  --on-secondary-container: #a4b6f5;
   --error: #ffb4ab;
   --error-container: #93000a;
   --on-error-container: #ffdad6;
@@ -29,7 +25,6 @@
   --gutter-sm: 8px;
   --gutter-md: 16px;
   --gutter-lg: 24px;
-  --gutter-xl: 32px;
 
   --font-display: "Wix Madefor Display", "Instrument Sans", system-ui, sans-serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
@@ -37,4 +32,5 @@
 
   --ease-pickup: cubic-bezier(0.2, 0, 0, 1);
   --ease-merge: cubic-bezier(0.2, 0, 0, 1);
+  --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
 }

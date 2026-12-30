@@ -19,7 +19,7 @@ Do not write one for routine choices, such as naming a variable.
 ## Rules
 
 1. **One decision per file.** Name the file `NNNN-short-title.md`, numbered in order: `0001-plain-javascript.md`.
-2. **ADRs are not rewritten.** If a decision changes, write a new ADR that supersedes the old one. Update the old one's status line to "Superseded by NNNN". Only the status line changes.
+2. **ADRs are not rewritten.** If a decision changes, write a new ADR that supersedes the old one. Update the old one's status line to "Superseded by NNNN". Only the status line changes, apart from fixing a link to a file that moved.
 3. **Status** is one of: Proposed, Accepted, Superseded by NNNN, Rejected.
 4. **Keep each ADR under one page.** If it needs more, the detail belongs in a spec.
 5. **Link, don't copy.** Point to BUILDSPEC or SAVE_FORMAT for detail.
@@ -35,10 +35,13 @@ Do not write one for routine choices, such as naming a variable.
 | 0005 | Game modes and XP-funded upgrades | Proposed | 2026-12-23 |
 | 0006 | Hosting on Cloudflare (free tier) | Proposed | 2026-12-23 |
 | 0007 | Normal and Hardcore modes | Accepted | 2026-12-28 |
+| 0008 | Workspace copies hold counts in Hardcore | Proposed | 2026-12-30 |
+| 0009 | Reviewing new content in an admin menu | Proposed | 2026-12-30 |
+| 0010 | Sweeping for missing recipes, and settling clashes | Proposed | 2026-12-30 |
 
 ## Planned initial records
 
-These choices are already made in the specs. Each would get a short ADR, numbered from 0008:
+These choices are already made in the specs. Each would get a short ADR, numbered from 0011:
 
 1. Plain JavaScript with ES modules, no TypeScript yet (revisit at P3.6).
 2. Static client with a zero-dependency local server for the slice, Electron for desktop later, one shared client.

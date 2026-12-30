@@ -1,15 +1,16 @@
 // The game screen: workspace tiles, drag and drop, panning, keyboard play, and feedback.
-import { craft } from "/core/combine.js";
-import { rulesFor } from "/core/modes.js";
+import { craft } from "../core/combine.js";
+import { countFree, rulesFor } from "../core/modes.js";
 import { CAP, SAVE_KEY, toSave } from "../state.js";
 import { platform } from "../platform.js";
 import { mountDock } from "./dock.js";
 import { mountDiscoveries } from "./discoveries.js";
-import { setTileContent, trackPointer } from "./tile.js";
+import { animate, setTileContent, trackPointer } from "./tile.js";
 
 const TILE = 112;
 const HALF = TILE / 2;
 const NUDGE = 24;
+const SPARKS = 10;
 const CLICK_SLOP = 4; // px of movement that still counts as a click
 
 export function mountGame({ state, book, items, depths, announce, newState }) {
@@ -31,6 +32,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
 
   const name = (id) => items.get(id).name;
   const getRules = () => rulesFor(state.mode, depths);
+  const freeCount = (id) => countFree(state.dock, state.board, id, getRules());
   const save = () => {
     $("save-notice").hidden = platform.save(SAVE_KEY, toSave(state));
   };
@@ -46,7 +48,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   const dock = mountDock({
     state,
     items,
-    getRules,
+    getCount: freeCount,
     getSelectedId: () => (selection?.kind === "dock" ? selection.id : null),
     onPointerDown: onDockPointerDown,
     onKeyDown: onDockKey,
@@ -74,6 +76,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     setTileContent(el, items.get(t.item));
     placeTile(el, t);
     el.addEventListener("pointerdown", (e) => onBoardPointerDown(e, el));
+    el.addEventListener("dblclick", () => duplicate(el));
     el.addEventListener("keydown", (e) => onBoardKey(e, el));
     return el;
   }
@@ -91,6 +94,12 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     capNotice.hidden = state.board.length < CAP;
     emptyHint.hidden = state.board.length > 0;
     clearButton.disabled = state.board.length === 0;
+  }
+
+  // Placed copies count against the dock in Hardcore, so both change together.
+  function renderPlaced() {
+    renderBoard();
+    dock.render();
   }
 
   function renderBanner() {
@@ -153,13 +162,17 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     };
   }
 
-  // The free spot nearest the centre of the view, on a grid of tile-sized cells.
-  function freeSpot() {
+  // The free spot in view nearest to a tile, or to the centre, on a grid of tile-sized cells.
+  function freeSpot(near) {
     const r = workspace.getBoundingClientRect();
-    const centre = worldFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    const middle = worldFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    const centre = near ?? middle;
     const step = TILE + 16;
-    const cols = Math.max(0, Math.floor((r.width / 2 - HALF) / step));
-    const rows = Math.max(0, Math.floor((r.height / 2 - HALF) / step));
+    const cols = Math.ceil(r.width / step);
+    const rows = Math.ceil(r.height / step);
+    const isInView = ({ dx, dy }) =>
+      Math.abs(centre.x + dx - middle.x) <= r.width / 2 - HALF &&
+      Math.abs(centre.y + dy - middle.y) <= r.height / 2 - HALF;
     const spots = [];
     for (let i = -cols; i <= cols; i++) {
       for (let j = -rows; j <= rows; j++) spots.push({ dx: i * step, dy: j * step });
@@ -169,7 +182,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
       state.board.every(
         (t) => Math.abs(t.x - centre.x - dx) >= TILE || Math.abs(t.y - centre.y - dy) >= TILE,
       );
-    const { dx, dy } = spots.find(isFree) ?? spots[0];
+    const { dx, dy } = spots.find((s) => isInView(s) && isFree(s)) ?? { dx: NUDGE, dy: NUDGE };
     return { x: centre.x + dx, y: centre.y + dy };
   }
 
@@ -190,6 +203,45 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     flashTimers.set(el, timer);
   }
 
+  // Sparks fly out from the middle of a tile.
+  function burst({ x, y }, isNew) {
+    const reach = isNew ? 104 : 72;
+    for (let i = 0; i < SPARKS; i++) {
+      const spark = document.createElement("span");
+      spark.className = isNew ? "spark spark-new" : "spark";
+      spark.style.left = `${x + HALF}px`;
+      spark.style.top = `${y + HALF}px`;
+      canvas.append(spark);
+      const angle = (i / SPARKS) * 2 * Math.PI;
+      const far = reach * (i % 2 ? 0.8 : 1);
+      const end = `${Math.cos(angle) * far}px ${Math.sin(angle) * far}px`;
+      animate(
+        spark,
+        { translate: ["0 0", end], scale: [1, 0], opacity: [1, 0] },
+        { duration: isNew ? 620 : 380, easing: "cubic-bezier(0.1, 0.7, 0.3, 1)" },
+        () => spark.remove(),
+      );
+    }
+  }
+
+  // Shrinks a copy of a tile that is about to be removed. The copy is only decoration.
+  function shrinkAway(el) {
+    const copy = el.cloneNode(true);
+    copy.className = "tile leaving";
+    copy.removeAttribute("tabindex");
+    copy.removeAttribute("role");
+    copy.setAttribute("aria-hidden", "true");
+    copy.style.left = el.style.left;
+    copy.style.top = el.style.top;
+    canvas.append(copy);
+    animate(
+      copy,
+      { transform: ["scale(1)", "scale(0.6)"], opacity: [1, 0] },
+      { duration: 160, easing: "ease-in" },
+      () => copy.remove(),
+    );
+  }
+
   function showCapacity() {
     capNotice.classList.remove("is-nudged");
     void capNotice.offsetWidth; // restart the animation
@@ -203,7 +255,10 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   // Returns true on success. On failure the target flashes and nothing changes.
   function tryCraft(aId, target, { sourceUid, keyboard = false } = {}) {
     const bId = target.dataset.item;
-    const result = craft(book, state.dock, [aId, bId], getRules());
+    const result =
+      sourceUid || freeCount(aId) > 0
+        ? craft(book, state.dock, [aId, bId], getRules())
+        : { ok: false, reason: "insufficient", short: aId };
     if (!result.ok) {
       const isShort = result.reason === "insufficient";
       const label = isShort ? `✕ Not enough ${name(result.short)}` : "✕ Can't combine";
@@ -225,6 +280,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     );
     renderAll();
     const el = boardEl(placed.uid);
+    burst(placed, result.isNew);
     if (result.isNew) {
       flash(el, "is-new", "label-new", "✨ New discovery", 1800);
       dock.reveal(result.output);
@@ -241,8 +297,14 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
       showCapacity();
       return false;
     }
-    state.board.push({ uid: uid(), item: id, x, y });
-    renderBoard();
+    if (freeCount(id) < 1) {
+      announce(`No more ${name(id)}.`);
+      return false;
+    }
+    const placed = { uid: uid(), item: id, x, y };
+    state.board.push(placed);
+    renderPlaced();
+    boardEl(placed.uid).classList.add("is-placed");
     save();
     return true;
   }
@@ -251,20 +313,22 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     if (placeFromDock(id, freeSpot())) announce(`${name(id)} placed on the workspace.`);
   }
 
-  // Workspace tiles are copies, so putting one away never changes a count.
+  // Putting a copy away frees it to be placed again.
   function removeFromBoard(u) {
     const { item } = boardItem(u);
+    shrinkAway(boardEl(u));
     state.board = state.board.filter((t) => t.uid !== u);
-    if (selection?.uid === u) select(null);
-    renderBoard();
+    if (selection?.uid === u) selection = null;
+    renderPlaced();
     announce(`${name(item)} put away.`);
     save();
   }
 
   function clearBoard() {
+    for (const el of canvas.querySelectorAll(".ws-tile")) shrinkAway(el);
     state.board = [];
-    select(null);
-    renderBoard();
+    selection = null;
+    renderPlaced();
     announce("Workspace cleared.");
     save();
     workspace.focus();
@@ -290,7 +354,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     Object.assign(state, newState(newGameForm.elements.mode.value));
     selection = null;
     bannerDismissed = false;
-    dock.clearSearch();
+    dock.close();
     renderAll();
     save();
     announce("New game started.");
@@ -302,6 +366,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     if (e.button !== 0) return;
     e.stopPropagation();
     e.preventDefault();
+    if (isCopyKey(e)) return copyFromBoard(e, el, el.dataset.item);
     el.focus({ preventScroll: true });
     select(null);
     const t = boardItem(el.dataset.uid);
@@ -329,6 +394,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
         el.classList.remove("is-dragging");
         dockEl.classList.remove("is-over");
         hover(null);
+        if (!boardItem(t.uid)) return; // put away with the keyboard during the drag
         const moved = t.x !== origin.x || t.y !== origin.y;
         if (cancelled) return snapBack();
         if (!moved) return;
@@ -347,6 +413,34 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     if (el.getAttribute("aria-disabled") === "true") return;
     select(null);
     const id = el.dataset.item;
+    dragNew(e, id, { onClick: () => placeInView(id) });
+  }
+
+  const isCopyKey = (e) => e.ctrlKey || e.metaKey; // Ctrl, or Cmd on a Mac
+
+  // Says so on the tile when there is nothing left to copy.
+  function canCopy(el, id) {
+    if (freeCount(id) > 0) return true;
+    flash(el, "is-failing", "label-fail", `✕ No more ${name(id)}`, 1000);
+    announce(`No more ${name(id)} to copy.`);
+    return false;
+  }
+
+  function duplicate(el) {
+    const { item, x, y } = boardItem(el.dataset.uid);
+    if (canCopy(el, item) && placeFromDock(item, freeSpot({ x, y }))) {
+      announce(`${name(item)} copied.`);
+    }
+  }
+
+  // Ctrl+drag leaves the tile where it is and drags another copy from the dock's count.
+  function copyFromBoard(e, el, id) {
+    if (!canCopy(el, id)) return;
+    dragNew(e, id, { isCopy: true });
+  }
+
+  // Drags a new tile out of the dock's count. Nothing is placed until it is dropped.
+  function dragNew(e, id, { onClick, isCopy = false }) {
     const hover = createHover();
     let ghost = null;
 
@@ -355,19 +449,20 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
         if (!ghost) {
           if (Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) <= CLICK_SLOP) return;
           ghost = document.createElement("div");
-          ghost.className = "tile ghost";
+          ghost.className = isCopy ? "tile ghost is-copy" : "tile ghost";
           setTileContent(ghost, items.get(id));
           document.body.append(ghost);
         }
         ghost.style.left = `${ev.clientX - HALF}px`;
         ghost.style.top = `${ev.clientY - HALF}px`;
-        hover(targetAt(ev));
+        hover(isInside(dockEl, ev) ? null : targetAt(ev));
       },
       onEnd(ev, cancelled) {
         hover(null);
         ghost?.remove();
         if (cancelled) return;
-        if (!ghost) return placeInView(id);
+        if (!ghost) return onClick?.();
+        if (isInside(dockEl, ev)) return;
         const target = targetAt(ev);
         if (target) tryCraft(id, target);
         else if (isInside(workspace, ev)) placeFromDock(id, worldFromPoint(ev.clientX, ev.clientY));
@@ -375,6 +470,20 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
       },
     });
   }
+
+  // Shows the copy cursor over tiles while Ctrl is held.
+  const showCopyCursor = (e) => workspace.classList.toggle("can-copy", isCopyKey(e));
+  window.addEventListener("keydown", showCopyCursor);
+  window.addEventListener("keyup", showCopyCursor);
+  window.addEventListener("blur", () => workspace.classList.remove("can-copy"));
+  // Right-click removes a tile. Ctrl+click on a Mac and a long press also open the menu, but those are
+  // the start of a copy or a drag.
+  workspace.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    const el = e.target.closest(".ws-tile");
+    if (!el || e.ctrlKey || (e.pointerType && e.pointerType !== "mouse")) return;
+    if (!el.classList.contains("is-dragging")) removeFromBoard(el.dataset.uid);
+  });
 
   workspace.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || e.target.closest(".ws-tile, .hud, .banner")) return;

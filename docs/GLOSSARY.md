@@ -1,6 +1,6 @@
 # ForeverCraft — Glossary
 
-Version: 1 (starter) · Last updated: 2026-12-28
+Version: 1 (starter) · Last updated: 2026-12-30
 
 This file gives each term one meaning, so the docs, code, and reviews use the same words. It is a reference, not a plan. When a term's meaning changes, update this file first.
 
@@ -14,7 +14,12 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 - **Recipe:** a rule that two item ids produce one item id. One recipe per pair.
 - **Pair key:** the two item ids, sorted and joined with `+`. The lookup key for recipes.
 - **Output:** the single item a recipe produces. A recipe always makes exactly one item.
-- **Authored:** created by hand and stored in git under `src/data/`.
+- **Sweep:** looking for free pairs that deserve a recipe, with `npm run gaps`.
+- **Clash:** a pair with a recipe and at least one other idea for its result. Settled by picking one.
+- **Suggestion:** a word a reviewer types for what a pair should make instead. Answered in the next batch.
+- **Batch:** a file of new items and recipes, added to the review with `npm run add`.
+- **No-result pair:** a pair someone looked at and found nothing for, so the sweep skips it. Not a record of denials.
+- **Authored:** created by hand, or in a reviewed batch, and stored in git under `src/data/`.
 - **Generated:** created at runtime by the judge and stored in the registry.
 - **Registry:** the server store of generated items and judge decisions.
 - **Promotion:** moving a reviewed generated item or recipe into authored data through a pull request.
@@ -47,7 +52,7 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 ## Modes and progression
 
 - **Source:** a base resource tagged `source`. Unlimited in both modes, with no count.
-- **Depth:** a frozen number for each item. Base resources are 0. Any other item is the greater of its two inputs' depths, plus 1.
+- **Depth:** a frozen number for each item. Base resources are 0. Any other item is the greater of its two inputs' depths, plus 1, using its first recipe that does not lead back to it.
 - **Base yield:** the copies a craft yields in Hardcore, and the starting count on first discovery. Authored items get `max(1, 11 − depth)`. AI-generated items get 1.
 - **Count:** the copies a player holds of an item in Hardcore mode.
 - **Bonus copy:** an upgrade effect that adds one copy to every craft it applies to. The recipe still makes one item type.

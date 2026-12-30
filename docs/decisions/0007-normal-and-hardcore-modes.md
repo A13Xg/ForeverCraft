@@ -1,6 +1,6 @@
 # 0007. Normal and Hardcore modes
 
-Status: Accepted
+Status: Accepted; the third consequence (workspace items are free copies) is changed by 0008
 Date: 2026-12-28
 Supersedes: decision 1 of 0005 (modes), and the names Standard and Realism
 

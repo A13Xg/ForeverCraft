@@ -19,11 +19,29 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - Ten more items and twelve more recipes, for 17 and 15 in total (P1.4).
 - Dock search and sort, Discoveries dialog, click to place, put away, Clear, Recentre, New game, and completion banner (P1.5).
 - Normal and Hardcore modes, chosen in New game (P1.6, ADR 0007). Base elements are now unlimited.
-- Tests: 16 core, 4 save, 4 server, and 19 browser tests.
+- Tests: 32 core, 4 save, 8 server, and 34 browser tests, which run through a proxy path.
+- Content batch 3: 156 more items and 322 more recipes, for 173 and 337 in total.
+- The dock is a drawer that opens when you type or click the search box. Escape closes it and clears the filter.
+- Content batch 4: 179 more items and 585 more recipes, for 352 and 922 in total.
+- `npm run gaps` finds pairs that probably deserve a recipe, and `npm run add` puts a batch of ideas in the review queue (ADR 0010).
+- The review menu settles clashes: when a pair has more than one idea, one result is picked.
+- The review menu takes a custom suggestion for what a pair should make. The next sweep answers it with a new recipe.
+- First sweep: 17 more items, 443 more recipes, and 25 clashes, literal and jokey.
+- An admin menu to approve or deny new recipes, with undo and an auto-workflow that shows one element at a time (`npm run admin`, ADR 0009).
+- The dock tray shows three rows of elements, scrolls down instead of sideways, resizes by dragging its top edge, and has + and - for the element size.
+- An info window with the controls. Five quick clicks on its logo and the access code show the admin menu.
+- Right-click removes a workspace tile, and double-click copies it.
+- Ctrl+drag copies a workspace tile. In Hardcore, copies on the workspace now hold counts (ADR 0008).
+- Feedback: sparks on a craft, a pop on placing, a shake on failure, a lift while dragging, and a fade when put away. All of it is off under reduced motion.
 - LICENSE: all rights reserved.
 
 ### Fixed
 
+- A malformed address no longer stops the local server. It returns 404.
+- Deleting a tile during a drag no longer acts on it when the drag ends.
+- `npm run gaps` refuses a bad `--limit` or `--newest`.
+- A moderate advisory in a development dependency (`minimatch`).
+- The game loads with styling behind an editor's port proxy when the address has no trailing slash.
 - Selecting a tile with the keyboard no longer drops focus, so arrow keys work.
 - A tile dragged onto the dock is put away. It used to stay on the workspace, hidden behind the dock.
 - A save that mentions an item the game no longer has keeps everything else. It used to start a new game.

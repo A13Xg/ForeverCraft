@@ -1,5 +1,6 @@
-// The dock: the items the player holds, with search and sorting. It reports intent; game.js acts on it.
+// The dock: the items the player holds, in a drawer with search and sorting. It reports intent; game.js acts on it.
 import { setTileContent } from "./tile.js";
+import { mountTraySize } from "./tray-size.js";
 
 const SORTS = {
   found: () => 0, // dock key order is discovery order
@@ -8,21 +9,26 @@ const SORTS = {
   count: (a, b) => (a.count === b.count ? 0 : b.count - a.count), // Infinity - Infinity is NaN
 };
 
-function matches(item, query) {
-  return [item.name, ...(item.aliases ?? []), ...item.tags].some((text) =>
-    text.toLowerCase().includes(query),
-  );
+// How well an item fits the search; lower is better, and null means it does not match.
+function rank(item, query) {
+  const has = (text) => text.toLowerCase().includes(query);
+  if (item.name.toLowerCase().startsWith(query)) return 0;
+  if (has(item.name)) return 1;
+  if ((item.aliases ?? []).some(has)) return 2;
+  return item.tags.some(has) ? 3 : null;
 }
 
 export function mountDock({
   state,
   items,
-  getRules,
+  getCount,
   getSelectedId,
   onPointerDown,
   onKeyDown,
   onQuickPlace,
 }) {
+  const dock = document.getElementById("dock");
+  const toggle = document.getElementById("dock-toggle");
   const tray = document.getElementById("dock-tray");
   const search = document.getElementById("dock-search");
   const sort = document.getElementById("dock-sort");
@@ -30,19 +36,21 @@ export function mountDock({
   const hint = document.getElementById("dock-hint");
   const countSort = sort.querySelector("[value=count]");
 
+  const traySize = mountTraySize();
+
   const isNormal = () => state.mode === "normal";
 
   function visible() {
     const query = search.value.trim().toLowerCase();
-    const { isUnlimited } = getRules();
-    return Object.entries(state.dock)
-      .map(([id, held], order) => ({
+    return Object.keys(state.dock)
+      .map((id, order) => ({
         item: items.get(id),
-        count: isUnlimited(id) ? Infinity : held,
+        count: getCount(id),
         order,
+        rank: rank(items.get(id), query),
       }))
-      .filter(({ item }) => matches(item, query))
-      .sort(SORTS[sort.value]);
+      .filter((entry) => entry.rank !== null)
+      .sort((a, b) => a.rank - b.rank || SORTS[sort.value](a, b));
   }
 
   function createTile({ item, count }) {
@@ -51,6 +59,8 @@ export function mountDock({
     tile.setAttribute("role", "button");
     tile.tabIndex = 0;
     tile.dataset.item = item.id;
+    tile.title = item.name;
+    tile.classList.toggle("has-long-word", /\S{8}/.test(item.name));
     tile.setAttribute("aria-disabled", String(count === 0));
     tile.setAttribute(
       "aria-label",
@@ -76,62 +86,69 @@ export function mountDock({
     countSort.hidden = countSort.disabled = isNormal();
     if (isNormal() && sort.value === "count") sort.value = "found";
     hint.textContent = isNormal()
-      ? "Everything you find is unlimited."
-      : "Starting elements are unlimited. A craft uses one of anything else.";
+      ? "Double-click a tile to copy it, right-click to remove it."
+      : "Copies on the workspace count. Double-click copies, right-click removes.";
     const focused = tray.contains(document.activeElement) && document.activeElement.dataset.item;
-    const scroll = tray.scrollLeft;
+    const { scrollTop } = tray;
     const shown = visible();
     tray.replaceChildren(...shown.map(createTile));
-    tray.scrollLeft = scroll;
+    tray.scrollTop = scrollTop;
     empty.hidden = shown.length > 0;
     if (focused) tileFor(focused)?.focus({ preventScroll: true });
   }
 
   const tileFor = (id) => tray.querySelector(`[data-item="${id}"]`);
 
-  function clearSearch() {
+  const isOpen = () => dock.classList.contains("is-open");
+
+  function setOpen(open) {
+    dock.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    traySize.apply();
+    tray.scrollTop = 0;
+  }
+
+  // Closing always clears the search, so the closed dock never hides items.
+  function close() {
     search.value = "";
+    setOpen(false);
     render();
   }
 
+  toggle.addEventListener("click", () => (isOpen() ? close() : setOpen(true)));
+  search.addEventListener("pointerdown", () => setOpen(true));
   search.addEventListener("input", () => {
-    tray.scrollLeft = 0;
+    if (search.value) setOpen(true);
+    tray.scrollTop = 0;
     render();
   });
   search.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      clearSearch();
-      search.blur();
-    }
     if (e.key === "Enter") {
       const first = visible().find(({ count }) => count > 0);
       if (first) onQuickPlace(first.item.id);
     }
   });
   sort.addEventListener("change", () => {
-    tray.scrollLeft = 0;
+    tray.scrollTop = 0;
     render();
   });
-  // A plain mouse wheel scrolls the row sideways.
-  tray.addEventListener(
-    "wheel",
-    (e) => {
-      if (e.deltaX !== 0 || tray.scrollWidth <= tray.clientWidth) return;
-      e.preventDefault();
-      tray.scrollLeft += e.deltaY;
-    },
-    { passive: false },
-  );
-  // Typing anywhere on the game screen starts a search.
+  // Typing anywhere on the game screen opens the drawer and starts a search. Escape closes it.
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !document.querySelector("dialog[open]")) {
+      if (!isOpen() && !search.value) return;
+      if (dock.contains(document.activeElement)) document.activeElement.blur();
+      close();
+      return;
+    }
     if (e.ctrlKey || e.metaKey || e.altKey || !/^[\p{L}\p{N}]$/u.test(e.key)) return;
     if (e.target.closest("input, select, dialog")) return;
+    setOpen(true);
     search.focus();
   });
 
   return {
     render,
-    clearSearch,
+    close,
     reveal: (id) => tileFor(id)?.scrollIntoView({ block: "nearest", inline: "nearest" }),
   };
 }

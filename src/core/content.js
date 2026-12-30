@@ -1,0 +1,238 @@
+// Loading, extending, and reviewing authored content (ADR 0009, ADR 0010). Pure: no I/O.
+//
+// Content for the last two is { items, recipes, clashes, none, suggestions }:
+// - clashes: ideas { id, inputs, output } for a pair that already has a recipe with another output.
+// - none: pair keys that were looked at and have no good result.
+// - suggestions: { [pair key]: word }, what a reviewer wants the pair to make instead. The recipe stays
+//   as it is until a batch answers the suggestion.
+// Nothing records what was denied, so a denied idea can be suggested again.
+import { loadItems } from "./items.js";
+import { loadRecipes } from "./recipes.js";
+import { pairKey } from "./resolver.js";
+
+export const emptyReview = () => ({ clashes: [], none: [], suggestions: {} });
+
+export function loadContent(itemJson, recipeJson) {
+  const items = loadItems(itemJson);
+  return { items, book: loadRecipes(recipeJson, items) };
+}
+
+const MAX_WORD = 40;
+
+export const isPending = (recipe) => !recipe.reviewed;
+
+const keyOf = (recipe) => pairKey(recipe.inputs);
+
+// Ids that can be made from the sources with these recipes.
+function reachable(items, recipes) {
+  const found = new Set(items.filter((i) => i.tags.includes("source")).map((i) => i.id));
+  for (let size = -1; size !== found.size;) {
+    size = found.size;
+    for (const r of recipes) if (r.inputs.every((id) => found.has(id))) found.add(r.output);
+  }
+  return found;
+}
+
+// Drops everything that can no longer be made, and whatever refers to it.
+function prune({ items, recipes, clashes, none, suggestions }) {
+  const found = reachable(items, recipes);
+  const isKept = (ids) => ids.every((id) => found.has(id));
+  const isUsable = ({ inputs, output }) => isKept([...inputs, output]);
+  const words = Object.entries(suggestions).filter(([key]) => isKept(key.split("+")));
+  return {
+    items: items.filter(({ id }) => found.has(id)),
+    recipes: recipes.filter(isUsable),
+    clashes: clashes.filter(isUsable),
+    none: none.filter((key) => isKept(key.split("+"))),
+    suggestions: Object.fromEntries(words.sort(([a], [b]) => (a < b ? -1 : 1))),
+  };
+}
+
+// The clashes as choices: [{ key, inputs, current, ideas }], one for each pair.
+export function groupClashes({ recipes, clashes }) {
+  const groups = new Map();
+  for (const idea of clashes) {
+    const key = keyOf(idea);
+    if (!groups.has(key)) {
+      const current = recipes.find((r) => keyOf(r) === key);
+      groups.set(key, { key, inputs: idea.inputs, current, ideas: [] });
+    }
+    groups.get(key).ideas.push(idea);
+  }
+  return [...groups.values()];
+}
+
+// The suggestions waiting for an answer: [{ key, inputs, now, word, match }]. `match` is the id of an
+// item that already has that name or alias, if there is one.
+export function listSuggestions({ items, recipes, suggestions }) {
+  return Object.entries(suggestions).map(([key, word]) => {
+    const { inputs, output } = recipes.find((r) => keyOf(r) === key);
+    const isSame = (name) => name.toLowerCase() === word.toLowerCase();
+    const match =
+      items.find((i) => isSame(i.name)) ?? items.find((i) => (i.aliases ?? []).some(isSame));
+    return { key, inputs, now: output, word, match: match?.id ?? null };
+  });
+}
+
+const asRecipe = ({ id, inputs, output }, reviewed) => ({
+  id,
+  inputs,
+  output,
+  origin: "authored",
+  reviewed,
+});
+
+// Applies review decisions.
+// - approve, deny: lists of recipe ids.
+// - picks: { [pair key]: item id, or null for none of them }, to settle clashes.
+// - suggest: { [pair key]: word, or null to take it back }. This neither approves nor denies.
+// Denied recipes are removed, and so is every item that can no longer be made, with the recipes that
+// used it. When a denied recipe had a clashing idea, that idea takes the free pair and waits for review.
+// Returns the new content, plus removed: { items, recipes }, without changing the input.
+export function applyReview(content, { approve = [], deny = [], picks = {}, suggest = {} }) {
+  const { items, recipes, clashes, none, suggestions } = { ...emptyReview(), ...content };
+  const known = new Set(recipes.map((r) => r.id));
+  const unknown = [...approve, ...deny].filter((id) => !known.has(id));
+  if (unknown.length) throw new Error(`unknown recipe: ${unknown.join(", ")}`);
+  const approved = new Set(approve);
+  const denied = new Set(deny);
+  const losers = [];
+  const added = [];
+  let open = clashes;
+
+  const groups = new Map(groupClashes({ recipes, clashes }).map((group) => [group.key, group]));
+  for (const [key, output] of Object.entries(picks)) {
+    const group = groups.get(key);
+    if (!group) throw new Error(`no clash for ${key}`);
+    const { current, ideas } = group;
+    const winner = [current, ...ideas].find((r) => r.output === output);
+    if (output !== null && !winner) throw new Error(`${output} is not a choice for ${key}`);
+    if (winner === current) approved.add(current.id);
+    else denied.add(current.id);
+    if (winner && winner !== current) added.push(asRecipe(winner, true));
+    losers.push(...ideas.filter((idea) => idea !== winner));
+    open = open.filter((idea) => keyOf(idea) !== key);
+  }
+
+  for (const recipe of recipes.filter((r) => denied.has(r.id))) {
+    const heir = open.find((idea) => keyOf(idea) === keyOf(recipe));
+    if (!heir) continue;
+    added.push(asRecipe(heir, false));
+    open = open.filter((idea) => idea !== heir);
+  }
+
+  const words = { ...suggestions };
+  for (const recipe of recipes) if (denied.has(recipe.id)) delete words[keyOf(recipe)];
+  const pairs = new Set(recipes.map(keyOf));
+  for (const [key, value] of Object.entries(suggest)) {
+    if (!pairs.has(key)) throw new Error(`no recipe for ${key}`);
+    if (value === null) {
+      delete words[key];
+      continue;
+    }
+    const word = typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+    if (!word || word.length > MAX_WORD) {
+      throw new Error(`a suggestion needs 1 to ${MAX_WORD} characters`);
+    }
+    words[key] = word;
+  }
+
+  const kept = [...recipes.filter((r) => !denied.has(r.id)), ...added];
+  const next = prune({ items, recipes: kept, clashes: open, none, suggestions: words });
+  const stays = new Set([...next.items, ...next.recipes]);
+  return {
+    ...next,
+    recipes: next.recipes.map((r) => (approved.has(r.id) ? { ...r, reviewed: true } : r)),
+    removed: {
+      items: items.filter((item) => !stays.has(item)),
+      recipes: [...recipes.filter((r) => !stays.has(r)), ...losers],
+    },
+  };
+}
+
+// Adds a batch of ideas: { items: [item], recipes: [{ inputs, output }], none: [[id, id]], remove: [id] }.
+// A recipe for a free pair waits for review. One for a taken pair becomes a clash. One that is already
+// there is skipped. One for a pair with a suggestion answers it: it replaces the recipe and any clash,
+// and waits for review. That can leave an old item with no way to make it, which removes the item. Any
+// further items that would go too must be listed in `remove`. Throws, adding nothing, when the batch is not valid.
+// Returns { content, report: { added, clashes, answered, removed, skipped, none } }.
+export function addBatch(content, batch) {
+  const { items, recipes, clashes, none, suggestions } = { ...emptyReview(), ...content };
+  const { items: newItems = [], recipes: ideas = [], none: empty = [], remove = [] } = batch;
+  const allItems = [
+    ...items,
+    ...newItems.map(({ id, name, emoji, tags = [], aliases = [] }) => {
+      return { id, name, emoji, tags, aliases, origin: "authored" };
+    }),
+  ];
+  const index = loadItems(allItems);
+  const check = (ids) => {
+    const missing = ids.filter((id) => !index.has(id));
+    if (missing.length) throw new Error(`unknown item: ${missing.join(", ")}`);
+  };
+
+  const byPair = new Map(recipes.map((r) => [keyOf(r), r]));
+  let nextClashes = [...clashes];
+  let nextRecipes = [...recipes];
+  const words = { ...suggestions };
+  const replaced = new Set(); // outputs that lost a recipe to a suggestion
+  const report = { added: [], clashes: [], answered: [], removed: [], skipped: [], none: [] };
+  let number = Math.max(0, ...[...recipes, ...clashes].map((r) => Number(r.id.slice(2)) || 0));
+  const newId = () => `r-${String(++number).padStart(4, "0")}`;
+
+  for (const { inputs, output } of ideas) {
+    if (inputs?.length !== 2) throw new Error(`a recipe for ${output} must have two inputs`);
+    check([...inputs, output]);
+    const idea = { inputs: [...inputs].sort(), output };
+    const key = keyOf(idea);
+    const current = byPair.get(key);
+    const isListed = nextClashes.some((c) => keyOf(c) === key && c.output === output);
+    if (key in words) {
+      const recipe = asRecipe({ id: newId(), ...idea }, false);
+      nextRecipes = nextRecipes.map((r) => (r === current ? recipe : r));
+      nextClashes = nextClashes.filter((c) => keyOf(c) !== key);
+      byPair.set(key, recipe);
+      if (current.output !== output) replaced.add(current.output);
+      report.answered.push({ ...idea, word: words[key], was: current.output });
+      delete words[key];
+    } else if (current?.output === output || isListed) {
+      report.skipped.push(idea);
+    } else if (current) {
+      nextClashes.push({ id: newId(), ...idea });
+      report.clashes.push({ ...idea, current: current.output });
+    } else {
+      const recipe = asRecipe({ id: newId(), ...idea }, false);
+      byPair.set(key, recipe);
+      nextRecipes.push(recipe);
+      report.added.push(idea);
+    }
+  }
+
+  const nextNone = new Set(none);
+  for (const pair of empty) {
+    if (pair?.length !== 2) throw new Error("a pair in `none` must have two items");
+    check(pair);
+    const key = pairKey(pair);
+    if (!byPair.has(key) && !nextNone.has(key)) report.none.push(key);
+    nextNone.add(key);
+  }
+  for (const key of byPair.keys()) nextNone.delete(key);
+
+  const next = prune({
+    items: allItems,
+    recipes: nextRecipes,
+    clashes: nextClashes,
+    none: [...nextNone].sort(),
+    suggestions: words,
+  });
+  const stays = new Set(next.items);
+  const lost = allItems.filter((item) => !stays.has(item)).map((item) => item.id);
+  const stranded = lost.filter((id) => newItems.some((i) => i.id === id) || !replaced.size);
+  if (stranded.length) throw new Error(`no free pair makes: ${stranded.join(", ")}`);
+  const surprise = lost.filter((id) => !replaced.has(id) && !remove.includes(id));
+  if (surprise.length) {
+    throw new Error(`this also removes ${surprise.join(", ")}; list them in "remove" to go ahead`);
+  }
+  report.removed = lost;
+  return { content: next, report };
+}

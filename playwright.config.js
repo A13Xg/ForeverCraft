@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3100;
+const URL = `http://localhost:${PORT}/proxy/3000/`; // the tests go through a proxy path, as in code-server
 
 export default defineConfig({
   testDir: "test/e2e",
@@ -8,13 +9,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [["list"]],
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: URL,
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "node scripts/serve.js",
-    url: `http://localhost:${PORT}`,
+    command: "node test/e2e/proxy.js",
+    url: URL,
     env: { PORT: String(PORT) },
     reuseExistingServer: !process.env.CI,
   },

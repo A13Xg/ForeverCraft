@@ -121,7 +121,7 @@
     "name": "Sand",
     "emoji": "🏖️",
     "tags": ["material"],
-    "aliases": ["Beach"],
+    "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
   },
@@ -130,7 +130,7 @@
     "name": "Glass",
     "emoji": "🪟",
     "tags": ["material", "building"],
-    "aliases": ["Window"],
+    "aliases": [],
     "origin": "authored",
     "introduced": "0.0.00"
   },
@@ -151,5 +151,3066 @@
     "aliases": ["Home"],
     "origin": "authored",
     "introduced": "0.0.00"
+  },
+  {
+    "id": "energy",
+    "name": "Energy",
+    "emoji": "🔆",
+    "tags": ["force"],
+    "aliases": ["Power"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wind",
+    "name": "Wind",
+    "emoji": "🌬️",
+    "tags": ["weather"],
+    "aliases": ["Breeze"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lake",
+    "name": "Lake",
+    "emoji": "🏞️",
+    "tags": ["water", "place"],
+    "aliases": ["Pond"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "land",
+    "name": "Land",
+    "emoji": "🌄",
+    "tags": ["place"],
+    "aliases": ["Ground", "Soil"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sea",
+    "name": "Sea",
+    "emoji": "🌊",
+    "tags": ["water", "place"],
+    "aliases": ["Ocean"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "mountain",
+    "name": "Mountain",
+    "emoji": "🏔️",
+    "tags": ["place"],
+    "aliases": ["Peak"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "volcano",
+    "name": "Volcano",
+    "emoji": "🌋",
+    "tags": ["place", "hot"],
+    "aliases": ["Eruption"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "island",
+    "name": "Island",
+    "emoji": "🏝️",
+    "tags": ["place"],
+    "aliases": ["Isle"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "beach",
+    "name": "Beach",
+    "emoji": "🏖️",
+    "tags": ["place"],
+    "aliases": ["Shore", "Coast"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "desert",
+    "name": "Desert",
+    "emoji": "🏜️",
+    "tags": ["place", "hot"],
+    "aliases": ["Dunes"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sky",
+    "name": "Sky",
+    "emoji": "🌤️",
+    "tags": ["place"],
+    "aliases": ["Heavens"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sun",
+    "name": "Sun",
+    "emoji": "☀️",
+    "tags": ["space", "hot"],
+    "aliases": ["Sunshine"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "star",
+    "name": "Star",
+    "emoji": "⭐",
+    "tags": ["space"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "planet",
+    "name": "Planet",
+    "emoji": "🪐",
+    "tags": ["space"],
+    "aliases": ["World"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "comet",
+    "name": "Comet",
+    "emoji": "☄️",
+    "tags": ["space"],
+    "aliases": ["Meteor"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "galaxy",
+    "name": "Galaxy",
+    "emoji": "🌌",
+    "tags": ["space"],
+    "aliases": ["Milky Way", "Universe"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lightning",
+    "name": "Lightning",
+    "emoji": "⚡",
+    "tags": ["weather", "force"],
+    "aliases": ["Thunder"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "storm",
+    "name": "Storm",
+    "emoji": "⛈️",
+    "tags": ["weather"],
+    "aliases": ["Thunderstorm"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tornado",
+    "name": "Tornado",
+    "emoji": "🌪️",
+    "tags": ["weather"],
+    "aliases": ["Twister", "Cyclone"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rainbow",
+    "name": "Rainbow",
+    "emoji": "🌈",
+    "tags": ["weather"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "snow",
+    "name": "Snow",
+    "emoji": "❄️",
+    "tags": ["weather", "cold"],
+    "aliases": ["Snowflake"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ice",
+    "name": "Ice",
+    "emoji": "🧊",
+    "tags": ["cold"],
+    "aliases": ["Frost"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hot-spring",
+    "name": "Hot Spring",
+    "emoji": "♨️",
+    "tags": ["water", "hot", "place"],
+    "aliases": ["Geyser", "Onsen"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "salt",
+    "name": "Salt",
+    "emoji": "🧂",
+    "tags": ["food", "material"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "explosion",
+    "name": "Explosion",
+    "emoji": "💥",
+    "tags": ["force"],
+    "aliases": ["Boom", "Blast"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tree",
+    "name": "Tree",
+    "emoji": "🌳",
+    "tags": ["plant"],
+    "aliases": ["Oak"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "forest",
+    "name": "Forest",
+    "emoji": "🌲",
+    "tags": ["plant", "place"],
+    "aliases": ["Woods"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cactus",
+    "name": "Cactus",
+    "emoji": "🌵",
+    "tags": ["plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "mushroom",
+    "name": "Mushroom",
+    "emoji": "🍄",
+    "tags": ["plant", "food"],
+    "aliases": ["Fungus"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "palm",
+    "name": "Palm",
+    "emoji": "🌴",
+    "tags": ["plant"],
+    "aliases": ["Palm Tree"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "coconut",
+    "name": "Coconut",
+    "emoji": "🥥",
+    "tags": ["food", "plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sunflower",
+    "name": "Sunflower",
+    "emoji": "🌻",
+    "tags": ["plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "garden",
+    "name": "Garden",
+    "emoji": "🪴",
+    "tags": ["plant", "place"],
+    "aliases": ["Yard"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "emoji": "🍎",
+    "tags": ["food", "plant"],
+    "aliases": ["Fruit"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tea",
+    "name": "Tea",
+    "emoji": "🍵",
+    "tags": ["food", "drink"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "life",
+    "name": "Life",
+    "emoji": "🧬",
+    "tags": ["life"],
+    "aliases": ["DNA"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "emoji": "🥚",
+    "tags": ["food", "life"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "animal",
+    "name": "Animal",
+    "emoji": "🐾",
+    "tags": ["animal"],
+    "aliases": ["Beast", "Creature"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "human",
+    "name": "Human",
+    "emoji": "🧑",
+    "tags": ["person"],
+    "aliases": ["Person", "People"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fish",
+    "name": "Fish",
+    "emoji": "🐟",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bird",
+    "name": "Bird",
+    "emoji": "🐦",
+    "tags": ["animal", "sky"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lizard",
+    "name": "Lizard",
+    "emoji": "🦎",
+    "tags": ["animal"],
+    "aliases": ["Reptile"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bee",
+    "name": "Bee",
+    "emoji": "🐝",
+    "tags": ["animal"],
+    "aliases": ["Insect"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "emoji": "🦋",
+    "tags": ["animal"],
+    "aliases": ["Insect"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "honey",
+    "name": "Honey",
+    "emoji": "🍯",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wolf",
+    "name": "Wolf",
+    "emoji": "🐺",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "dog",
+    "name": "Dog",
+    "emoji": "🐕",
+    "tags": ["animal", "pet"],
+    "aliases": ["Puppy"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cat",
+    "name": "Cat",
+    "emoji": "🐈",
+    "tags": ["animal", "pet"],
+    "aliases": ["Kitten"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "horse",
+    "name": "Horse",
+    "emoji": "🐎",
+    "tags": ["animal"],
+    "aliases": ["Pony"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "unicorn",
+    "name": "Unicorn",
+    "emoji": "🦄",
+    "tags": ["animal", "magic"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lion",
+    "name": "Lion",
+    "emoji": "🦁",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "camel",
+    "name": "Camel",
+    "emoji": "🐪",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "monkey",
+    "name": "Monkey",
+    "emoji": "🐒",
+    "tags": ["animal"],
+    "aliases": ["Ape"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bear",
+    "name": "Bear",
+    "emoji": "🐻",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "crab",
+    "name": "Crab",
+    "emoji": "🦀",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "whale",
+    "name": "Whale",
+    "emoji": "🐋",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "shark",
+    "name": "Shark",
+    "emoji": "🦈",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "crocodile",
+    "name": "Crocodile",
+    "emoji": "🐊",
+    "tags": ["animal", "water"],
+    "aliases": ["Alligator"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "duck",
+    "name": "Duck",
+    "emoji": "🦆",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "penguin",
+    "name": "Penguin",
+    "emoji": "🐧",
+    "tags": ["animal", "cold"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "owl",
+    "name": "Owl",
+    "emoji": "🦉",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "eagle",
+    "name": "Eagle",
+    "emoji": "🦅",
+    "tags": ["animal"],
+    "aliases": ["Hawk"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "dinosaur",
+    "name": "Dinosaur",
+    "emoji": "🦖",
+    "tags": ["animal"],
+    "aliases": ["T-Rex"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "dragon",
+    "name": "Dragon",
+    "emoji": "🐉",
+    "tags": ["animal", "magic"],
+    "aliases": ["Wyrm"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "farmer",
+    "name": "Farmer",
+    "emoji": "🧑‍🌾",
+    "tags": ["person", "job"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wheat",
+    "name": "Wheat",
+    "emoji": "🌾",
+    "tags": ["food", "plant"],
+    "aliases": ["Grain"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "emoji": "🍞",
+    "tags": ["food"],
+    "aliases": ["Toast", "Loaf"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "chicken",
+    "name": "Chicken",
+    "emoji": "🐔",
+    "tags": ["animal", "farm"],
+    "aliases": ["Hen"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cow",
+    "name": "Cow",
+    "emoji": "🐄",
+    "tags": ["animal", "farm"],
+    "aliases": ["Cattle"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pig",
+    "name": "Pig",
+    "emoji": "🐖",
+    "tags": ["animal", "farm"],
+    "aliases": ["Hog"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "emoji": "🥛",
+    "tags": ["food", "drink"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cheese",
+    "name": "Cheese",
+    "emoji": "🧀",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon",
+    "emoji": "🥓",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fried-egg",
+    "name": "Fried Egg",
+    "emoji": "🍳",
+    "tags": ["food"],
+    "aliases": ["Breakfast", "Omelette"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cake",
+    "name": "Cake",
+    "emoji": "🎂",
+    "tags": ["food"],
+    "aliases": ["Birthday"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pie",
+    "name": "Pie",
+    "emoji": "🥧",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sandwich",
+    "name": "Sandwich",
+    "emoji": "🥪",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "emoji": "🍕",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ice-cream",
+    "name": "Ice Cream",
+    "emoji": "🍦",
+    "tags": ["food", "cold"],
+    "aliases": ["Gelato"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sushi",
+    "name": "Sushi",
+    "emoji": "🍣",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "metal",
+    "name": "Metal",
+    "emoji": "⚙️",
+    "tags": ["material"],
+    "aliases": ["Iron", "Steel"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wood",
+    "name": "Wood",
+    "emoji": "🪵",
+    "tags": ["material"],
+    "aliases": ["Log", "Timber"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "coal",
+    "name": "Coal",
+    "emoji": "⚫",
+    "tags": ["material"],
+    "aliases": ["Charcoal"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "gold",
+    "name": "Gold",
+    "emoji": "🪙",
+    "tags": ["material"],
+    "aliases": ["Coin"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "diamond",
+    "name": "Diamond",
+    "emoji": "💎",
+    "tags": ["material"],
+    "aliases": ["Gem", "Jewel"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "paper",
+    "name": "Paper",
+    "emoji": "📄",
+    "tags": ["material"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tool",
+    "name": "Tool",
+    "emoji": "🔨",
+    "tags": ["tool"],
+    "aliases": ["Hammer"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "axe",
+    "name": "Axe",
+    "emoji": "🪓",
+    "tags": ["tool"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sword",
+    "name": "Sword",
+    "emoji": "⚔️",
+    "tags": ["tool"],
+    "aliases": ["Weapon", "Blade"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wheel",
+    "name": "Wheel",
+    "emoji": "🛞",
+    "tags": ["tool", "vehicle"],
+    "aliases": ["Tire"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "umbrella",
+    "name": "Umbrella",
+    "emoji": "☂️",
+    "tags": ["tool"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pottery",
+    "name": "Pottery",
+    "emoji": "🏺",
+    "tags": ["tool", "art"],
+    "aliases": ["Vase", "Pot"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "mirror",
+    "name": "Mirror",
+    "emoji": "🪞",
+    "tags": ["tool"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "glasses",
+    "name": "Glasses",
+    "emoji": "👓",
+    "tags": ["tool"],
+    "aliases": ["Spectacles"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hourglass",
+    "name": "Hourglass",
+    "emoji": "⏳",
+    "tags": ["tool", "time"],
+    "aliases": ["Clock"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "telescope",
+    "name": "Telescope",
+    "emoji": "🔭",
+    "tags": ["tool", "space"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "electricity",
+    "name": "Electricity",
+    "emoji": "🔌",
+    "tags": ["force", "technology"],
+    "aliases": ["Power"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "light-bulb",
+    "name": "Light Bulb",
+    "emoji": "💡",
+    "tags": ["technology"],
+    "aliases": ["Lamp", "Idea"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "computer",
+    "name": "Computer",
+    "emoji": "💻",
+    "tags": ["technology"],
+    "aliases": ["Laptop", "PC"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "internet",
+    "name": "Internet",
+    "emoji": "🌐",
+    "tags": ["technology"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "game",
+    "name": "Game",
+    "emoji": "🎮",
+    "tags": ["technology", "fun"],
+    "aliases": ["Video Game"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "robot",
+    "name": "Robot",
+    "emoji": "🤖",
+    "tags": ["technology"],
+    "aliases": ["Android"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "village",
+    "name": "Village",
+    "emoji": "🏘️",
+    "tags": ["building", "place"],
+    "aliases": ["Town"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "city",
+    "name": "City",
+    "emoji": "🏙️",
+    "tags": ["building", "place"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "skyscraper",
+    "name": "Skyscraper",
+    "emoji": "🏢",
+    "tags": ["building"],
+    "aliases": ["Tower", "Office"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "castle",
+    "name": "Castle",
+    "emoji": "🏰",
+    "tags": ["building"],
+    "aliases": ["Fortress"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "camp",
+    "name": "Camp",
+    "emoji": "🏕️",
+    "tags": ["place"],
+    "aliases": ["Campsite"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "library",
+    "name": "Library",
+    "emoji": "📚",
+    "tags": ["building"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "boat",
+    "name": "Boat",
+    "emoji": "⛵",
+    "tags": ["vehicle", "water"],
+    "aliases": ["Sailboat"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ship",
+    "name": "Ship",
+    "emoji": "🚢",
+    "tags": ["vehicle", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bicycle",
+    "name": "Bicycle",
+    "emoji": "🚲",
+    "tags": ["vehicle"],
+    "aliases": ["Bike"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "car",
+    "name": "Car",
+    "emoji": "🚗",
+    "tags": ["vehicle"],
+    "aliases": ["Automobile"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "train",
+    "name": "Train",
+    "emoji": "🚂",
+    "tags": ["vehicle"],
+    "aliases": ["Locomotive"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tractor",
+    "name": "Tractor",
+    "emoji": "🚜",
+    "tags": ["vehicle", "farm"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fire-truck",
+    "name": "Fire Truck",
+    "emoji": "🚒",
+    "tags": ["vehicle"],
+    "aliases": ["Fire Engine"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "airplane",
+    "name": "Airplane",
+    "emoji": "✈️",
+    "tags": ["vehicle", "sky"],
+    "aliases": ["Plane", "Jet"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "helicopter",
+    "name": "Helicopter",
+    "emoji": "🚁",
+    "tags": ["vehicle", "sky"],
+    "aliases": ["Chopper"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rocket",
+    "name": "Rocket",
+    "emoji": "🚀",
+    "tags": ["vehicle", "space"],
+    "aliases": ["Spaceship"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "astronaut",
+    "name": "Astronaut",
+    "emoji": "🧑‍🚀",
+    "tags": ["person", "space", "job"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "alien",
+    "name": "Alien",
+    "emoji": "👽",
+    "tags": ["person", "space"],
+    "aliases": ["Extraterrestrial"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ufo",
+    "name": "UFO",
+    "emoji": "🛸",
+    "tags": ["vehicle", "space"],
+    "aliases": ["Flying Saucer"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "love",
+    "name": "Love",
+    "emoji": "❤️",
+    "tags": ["feeling"],
+    "aliases": ["Heart"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rose",
+    "name": "Rose",
+    "emoji": "🌹",
+    "tags": ["plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ring",
+    "name": "Ring",
+    "emoji": "💍",
+    "tags": ["tool"],
+    "aliases": ["Jewelry"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wedding",
+    "name": "Wedding",
+    "emoji": "💒",
+    "tags": ["event"],
+    "aliases": ["Marriage"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "crown",
+    "name": "Crown",
+    "emoji": "👑",
+    "tags": ["tool"],
+    "aliases": ["Tiara"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "king",
+    "name": "King",
+    "emoji": "🤴",
+    "tags": ["person"],
+    "aliases": ["Prince", "Royal"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "knight",
+    "name": "Knight",
+    "emoji": "🛡️",
+    "tags": ["person", "job"],
+    "aliases": ["Warrior", "Shield"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pirate",
+    "name": "Pirate",
+    "emoji": "🏴‍☠️",
+    "tags": ["person"],
+    "aliases": ["Buccaneer"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "treasure",
+    "name": "Treasure",
+    "emoji": "💰",
+    "tags": ["material"],
+    "aliases": ["Loot"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wizard",
+    "name": "Wizard",
+    "emoji": "🧙",
+    "tags": ["person", "magic"],
+    "aliases": ["Mage", "Witch"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "magic-wand",
+    "name": "Magic Wand",
+    "emoji": "🪄",
+    "tags": ["tool", "magic"],
+    "aliases": ["Spell"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "mermaid",
+    "name": "Mermaid",
+    "emoji": "🧜",
+    "tags": ["person", "magic", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fairy",
+    "name": "Fairy",
+    "emoji": "🧚",
+    "tags": ["person", "magic"],
+    "aliases": ["Pixie"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "emoji": "💀",
+    "tags": ["spooky"],
+    "aliases": ["Skull", "Bones"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "emoji": "👻",
+    "tags": ["spooky"],
+    "aliases": ["Spirit"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "zombie",
+    "name": "Zombie",
+    "emoji": "🧟",
+    "tags": ["spooky"],
+    "aliases": ["Undead"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "book",
+    "name": "Book",
+    "emoji": "📖",
+    "tags": ["tool"],
+    "aliases": ["Story"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "scientist",
+    "name": "Scientist",
+    "emoji": "🧑‍🔬",
+    "tags": ["person", "job"],
+    "aliases": ["Researcher"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "art",
+    "name": "Art",
+    "emoji": "🎨",
+    "tags": ["art", "fun"],
+    "aliases": ["Painting", "Paint"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "music",
+    "name": "Music",
+    "emoji": "🎵",
+    "tags": ["art", "fun"],
+    "aliases": ["Song"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "guitar",
+    "name": "Guitar",
+    "emoji": "🎸",
+    "tags": ["art", "fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rock-and-roll",
+    "name": "Rock and Roll",
+    "emoji": "🤘",
+    "tags": ["art", "fun"],
+    "aliases": ["Rock Music"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "kite",
+    "name": "Kite",
+    "emoji": "🪁",
+    "tags": ["fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fireworks",
+    "name": "Fireworks",
+    "emoji": "🎆",
+    "tags": ["fun", "event"],
+    "aliases": ["Celebration"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "candle",
+    "name": "Candle",
+    "emoji": "🕯️",
+    "tags": ["tool", "hot"],
+    "aliases": ["Wax"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "teddy-bear",
+    "name": "Teddy Bear",
+    "emoji": "🧸",
+    "tags": ["fun"],
+    "aliases": ["Toy", "Plush"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "snowman",
+    "name": "Snowman",
+    "emoji": "⛄",
+    "tags": ["cold", "fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "surfer",
+    "name": "Surfer",
+    "emoji": "🏄",
+    "tags": ["person", "water", "fun"],
+    "aliases": ["Surfing"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "christmas-tree",
+    "name": "Christmas Tree",
+    "emoji": "🎄",
+    "tags": ["plant", "event"],
+    "aliases": ["Xmas"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "window",
+    "name": "Window",
+    "emoji": "🪟",
+    "tags": ["building"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "time",
+    "name": "Time",
+    "emoji": "⏰",
+    "tags": ["time"],
+    "aliases": ["Clock", "Alarm"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "black-hole",
+    "name": "Black Hole",
+    "emoji": "🕳️",
+    "tags": ["space"],
+    "aliases": ["Void"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "shooting-star",
+    "name": "Shooting Star",
+    "emoji": "🌠",
+    "tags": ["space"],
+    "aliases": ["Wish"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "satellite",
+    "name": "Satellite",
+    "emoji": "🛰️",
+    "tags": ["space", "technology"],
+    "aliases": ["Orbit"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tsunami",
+    "name": "Tsunami",
+    "emoji": "🌊",
+    "tags": ["water", "weather"],
+    "aliases": ["Tidal Wave"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "blizzard",
+    "name": "Blizzard",
+    "emoji": "🌨️",
+    "tags": ["weather", "cold"],
+    "aliases": ["Snowstorm"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "iceberg",
+    "name": "Iceberg",
+    "emoji": "🧊",
+    "tags": ["cold", "water"],
+    "aliases": ["Glacier"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "waterfall",
+    "name": "Waterfall",
+    "emoji": "🏞️",
+    "tags": ["water", "place"],
+    "aliases": ["Cascade"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "swamp",
+    "name": "Swamp",
+    "emoji": "🥬",
+    "tags": ["place", "plant"],
+    "aliases": ["Marsh", "Bog"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "jungle",
+    "name": "Jungle",
+    "emoji": "🌴",
+    "tags": ["place", "plant"],
+    "aliases": ["Rainforest"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bamboo",
+    "name": "Bamboo",
+    "emoji": "🎋",
+    "tags": ["plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "grass",
+    "name": "Grass",
+    "emoji": "🌿",
+    "tags": ["plant"],
+    "aliases": ["Lawn", "Herb"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "vine",
+    "name": "Vine",
+    "emoji": "🍇",
+    "tags": ["plant", "food"],
+    "aliases": ["Grapes"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "wine",
+    "name": "Wine",
+    "emoji": "🍷",
+    "tags": ["food", "drink"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "beer",
+    "name": "Beer",
+    "emoji": "🍺",
+    "tags": ["food", "drink"],
+    "aliases": ["Ale"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "emoji": "☕",
+    "tags": ["food", "drink"],
+    "aliases": ["Espresso"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "juice",
+    "name": "Juice",
+    "emoji": "🧃",
+    "tags": ["food", "drink"],
+    "aliases": ["Apple Juice"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "emoji": "🍋",
+    "tags": ["food", "plant"],
+    "aliases": ["Citrus"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lemonade",
+    "name": "Lemonade",
+    "emoji": "🍹",
+    "tags": ["food", "drink"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "emoji": "🍌",
+    "tags": ["food", "plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "emoji": "🍓",
+    "tags": ["food", "plant"],
+    "aliases": ["Berry"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin",
+    "emoji": "🎃",
+    "tags": ["food", "plant", "spooky"],
+    "aliases": ["Halloween", "Jack-o'-lantern"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "corn",
+    "name": "Corn",
+    "emoji": "🌽",
+    "tags": ["food", "plant"],
+    "aliases": ["Maize"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "popcorn",
+    "name": "Popcorn",
+    "emoji": "🍿",
+    "tags": ["food", "fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "emoji": "🥔",
+    "tags": ["food", "plant"],
+    "aliases": ["Spud"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fries",
+    "name": "Fries",
+    "emoji": "🍟",
+    "tags": ["food"],
+    "aliases": ["Chips"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "emoji": "🥕",
+    "tags": ["food", "plant"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "salad",
+    "name": "Salad",
+    "emoji": "🥗",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "soup",
+    "name": "Soup",
+    "emoji": "🍲",
+    "tags": ["food"],
+    "aliases": ["Stew"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "noodles",
+    "name": "Noodles",
+    "emoji": "🍜",
+    "tags": ["food"],
+    "aliases": ["Ramen", "Pasta"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "emoji": "🍚",
+    "tags": ["food"],
+    "aliases": ["Grain"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "curry",
+    "name": "Curry",
+    "emoji": "🍛",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "burger",
+    "name": "Burger",
+    "emoji": "🍔",
+    "tags": ["food"],
+    "aliases": ["Hamburger"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hot-dog",
+    "name": "Hot Dog",
+    "emoji": "🌭",
+    "tags": ["food"],
+    "aliases": ["Sausage"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "taco",
+    "name": "Taco",
+    "emoji": "🌮",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "chocolate",
+    "name": "Chocolate",
+    "emoji": "🍫",
+    "tags": ["food"],
+    "aliases": ["Candy"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cookie",
+    "name": "Cookie",
+    "emoji": "🍪",
+    "tags": ["food"],
+    "aliases": ["Biscuit"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "donut",
+    "name": "Donut",
+    "emoji": "🍩",
+    "tags": ["food"],
+    "aliases": ["Doughnut"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pancakes",
+    "name": "Pancakes",
+    "emoji": "🥞",
+    "tags": ["food"],
+    "aliases": ["Waffle"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "butter",
+    "name": "Butter",
+    "emoji": "🧈",
+    "tags": ["food"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "snake",
+    "name": "Snake",
+    "emoji": "🐍",
+    "tags": ["animal"],
+    "aliases": ["Serpent"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "turtle",
+    "name": "Turtle",
+    "emoji": "🐢",
+    "tags": ["animal", "water"],
+    "aliases": ["Tortoise"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "octopus",
+    "name": "Octopus",
+    "emoji": "🐙",
+    "tags": ["animal", "water"],
+    "aliases": ["Squid"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "dolphin",
+    "name": "Dolphin",
+    "emoji": "🐬",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "seal",
+    "name": "Seal",
+    "emoji": "🦭",
+    "tags": ["animal", "water", "cold"],
+    "aliases": ["Sea Lion"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "shell",
+    "name": "Shell",
+    "emoji": "🐚",
+    "tags": ["water"],
+    "aliases": ["Seashell"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pearl",
+    "name": "Pearl",
+    "emoji": "🦪",
+    "tags": ["water", "material"],
+    "aliases": ["Oyster"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "coral",
+    "name": "Coral",
+    "emoji": "🪸",
+    "tags": ["water", "plant"],
+    "aliases": ["Reef"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "snail",
+    "name": "Snail",
+    "emoji": "🐌",
+    "tags": ["animal"],
+    "aliases": ["Slug"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ant",
+    "name": "Ant",
+    "emoji": "🐜",
+    "tags": ["animal"],
+    "aliases": ["Insect"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "spider",
+    "name": "Spider",
+    "emoji": "🕷️",
+    "tags": ["animal", "spooky"],
+    "aliases": ["Arachnid"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "web",
+    "name": "Web",
+    "emoji": "🕸️",
+    "tags": ["spooky"],
+    "aliases": ["Cobweb"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "scorpion",
+    "name": "Scorpion",
+    "emoji": "🦂",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bat",
+    "name": "Bat",
+    "emoji": "🦇",
+    "tags": ["animal", "spooky"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "rabbit",
+    "name": "Rabbit",
+    "emoji": "🐇",
+    "tags": ["animal", "pet"],
+    "aliases": ["Bunny"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "mouse",
+    "name": "Mouse",
+    "emoji": "🐁",
+    "tags": ["animal"],
+    "aliases": ["Rat"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sheep",
+    "name": "Sheep",
+    "emoji": "🐑",
+    "tags": ["animal", "farm"],
+    "aliases": ["Lamb"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "goat",
+    "name": "Goat",
+    "emoji": "🐐",
+    "tags": ["animal", "farm"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fox",
+    "name": "Fox",
+    "emoji": "🦊",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "panda",
+    "name": "Panda",
+    "emoji": "🐼",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "polar-bear",
+    "name": "Polar Bear",
+    "emoji": "🐻‍❄️",
+    "tags": ["animal", "cold"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "elephant",
+    "name": "Elephant",
+    "emoji": "🐘",
+    "tags": ["animal"],
+    "aliases": ["Mammoth"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "giraffe",
+    "name": "Giraffe",
+    "emoji": "🦒",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tiger",
+    "name": "Tiger",
+    "emoji": "🐅",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "parrot",
+    "name": "Parrot",
+    "emoji": "🦜",
+    "tags": ["animal"],
+    "aliases": ["Macaw"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "peacock",
+    "name": "Peacock",
+    "emoji": "🦚",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "flamingo",
+    "name": "Flamingo",
+    "emoji": "🦩",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "swan",
+    "name": "Swan",
+    "emoji": "🦢",
+    "tags": ["animal"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cave",
+    "name": "Cave",
+    "emoji": "🕳️",
+    "tags": ["place"],
+    "aliases": ["Cavern"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "baby",
+    "name": "Baby",
+    "emoji": "👶",
+    "tags": ["person"],
+    "aliases": ["Infant"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "family",
+    "name": "Family",
+    "emoji": "👪",
+    "tags": ["person"],
+    "aliases": ["Parents"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "farm",
+    "name": "Farm",
+    "emoji": "🚜",
+    "tags": ["place", "farm"],
+    "aliases": ["Barn"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "mill",
+    "name": "Mill",
+    "emoji": "🌬️",
+    "tags": ["building"],
+    "aliases": ["Windmill"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "school",
+    "name": "School",
+    "emoji": "🏫",
+    "tags": ["building"],
+    "aliases": ["Classroom"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hospital",
+    "name": "Hospital",
+    "emoji": "🏥",
+    "tags": ["building"],
+    "aliases": ["Clinic"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "doctor",
+    "name": "Doctor",
+    "emoji": "🧑‍⚕️",
+    "tags": ["person", "job"],
+    "aliases": ["Medic", "Nurse"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "medicine",
+    "name": "Medicine",
+    "emoji": "💊",
+    "tags": ["technology"],
+    "aliases": ["Pill", "Drug"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "chef",
+    "name": "Chef",
+    "emoji": "🧑‍🍳",
+    "tags": ["person", "job"],
+    "aliases": ["Cook"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "restaurant",
+    "name": "Restaurant",
+    "emoji": "🍽️",
+    "tags": ["building", "place"],
+    "aliases": ["Diner"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "artist",
+    "name": "Artist",
+    "emoji": "🧑‍🎨",
+    "tags": ["person", "job"],
+    "aliases": ["Painter"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "musician",
+    "name": "Musician",
+    "emoji": "🧑‍🎤",
+    "tags": ["person", "job"],
+    "aliases": ["Singer"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "concert",
+    "name": "Concert",
+    "emoji": "🎤",
+    "tags": ["event", "fun"],
+    "aliases": ["Gig", "Microphone"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "firefighter",
+    "name": "Firefighter",
+    "emoji": "🧑‍🚒",
+    "tags": ["person", "job"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "superhero",
+    "name": "Superhero",
+    "emoji": "🦸",
+    "tags": ["person", "magic"],
+    "aliases": ["Hero"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "vampire",
+    "name": "Vampire",
+    "emoji": "🧛",
+    "tags": ["person", "spooky"],
+    "aliases": ["Dracula"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "emoji": "🧝",
+    "tags": ["person", "magic"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "genie",
+    "name": "Genie",
+    "emoji": "🧞",
+    "tags": ["person", "magic"],
+    "aliases": ["Djinn"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "troll",
+    "name": "Troll",
+    "emoji": "🧌",
+    "tags": ["person", "magic"],
+    "aliases": ["Ogre"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "santa",
+    "name": "Santa",
+    "emoji": "🎅",
+    "tags": ["person", "event"],
+    "aliases": ["Christmas"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "gift",
+    "name": "Gift",
+    "emoji": "🎁",
+    "tags": ["event", "fun"],
+    "aliases": ["Present"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "party",
+    "name": "Party",
+    "emoji": "🎉",
+    "tags": ["event", "fun"],
+    "aliases": ["Celebration"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "balloon",
+    "name": "Balloon",
+    "emoji": "🎈",
+    "tags": ["fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hot-air-balloon",
+    "name": "Hot Air Balloon",
+    "emoji": "🎈",
+    "tags": ["vehicle", "sky"],
+    "aliases": ["Balloon Ride"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bridge",
+    "name": "Bridge",
+    "emoji": "🌉",
+    "tags": ["building"],
+    "aliases": ["Crossing"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "tent",
+    "name": "Tent",
+    "emoji": "⛺",
+    "tags": ["building"],
+    "aliases": ["Shelter"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "campfire",
+    "name": "Campfire",
+    "emoji": "🔥",
+    "tags": ["hot", "place"],
+    "aliases": ["Bonfire"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "marshmallow",
+    "name": "Marshmallow",
+    "emoji": "🍡",
+    "tags": ["food"],
+    "aliases": ["S'more"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lighthouse",
+    "name": "Lighthouse",
+    "emoji": "🗼",
+    "tags": ["building"],
+    "aliases": ["Beacon"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "church",
+    "name": "Church",
+    "emoji": "⛪",
+    "tags": ["building"],
+    "aliases": ["Chapel"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "statue",
+    "name": "Statue",
+    "emoji": "🗽",
+    "tags": ["art", "building"],
+    "aliases": ["Sculpture"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pyramid",
+    "name": "Pyramid",
+    "emoji": "🔺",
+    "tags": ["building"],
+    "aliases": ["Tomb"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "museum",
+    "name": "Museum",
+    "emoji": "🏛️",
+    "tags": ["building"],
+    "aliases": ["Gallery"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "factory",
+    "name": "Factory",
+    "emoji": "🏭",
+    "tags": ["building"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bank",
+    "name": "Bank",
+    "emoji": "🏦",
+    "tags": ["building"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hotel",
+    "name": "Hotel",
+    "emoji": "🏨",
+    "tags": ["building"],
+    "aliases": ["Motel"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "sleep",
+    "name": "Sleep",
+    "emoji": "😴",
+    "tags": ["feeling"],
+    "aliases": ["Dream", "Nap"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "chair",
+    "name": "Chair",
+    "emoji": "🪑",
+    "tags": ["furniture"],
+    "aliases": ["Seat"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "door",
+    "name": "Door",
+    "emoji": "🚪",
+    "tags": ["building"],
+    "aliases": ["Entrance"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "key",
+    "name": "Key",
+    "emoji": "🔑",
+    "tags": ["tool"],
+    "aliases": ["Unlock"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "lock",
+    "name": "Lock",
+    "emoji": "🔒",
+    "tags": ["tool"],
+    "aliases": ["Padlock"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bomb",
+    "name": "Bomb",
+    "emoji": "💣",
+    "tags": ["tool"],
+    "aliases": ["Dynamite"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bow",
+    "name": "Bow",
+    "emoji": "🏹",
+    "tags": ["tool"],
+    "aliases": ["Archer", "Arrow"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "anchor",
+    "name": "Anchor",
+    "emoji": "⚓",
+    "tags": ["tool", "water"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "submarine",
+    "name": "Submarine",
+    "emoji": "🤿",
+    "tags": ["vehicle", "water"],
+    "aliases": ["Diver", "Scuba"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "truck",
+    "name": "Truck",
+    "emoji": "🚚",
+    "tags": ["vehicle"],
+    "aliases": ["Lorry"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bus",
+    "name": "Bus",
+    "emoji": "🚌",
+    "tags": ["vehicle"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "motorcycle",
+    "name": "Motorcycle",
+    "emoji": "🏍️",
+    "tags": ["vehicle"],
+    "aliases": ["Motorbike"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ambulance",
+    "name": "Ambulance",
+    "emoji": "🚑",
+    "tags": ["vehicle"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "police-car",
+    "name": "Police Car",
+    "emoji": "🚓",
+    "tags": ["vehicle"],
+    "aliases": ["Police"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "race-car",
+    "name": "Race Car",
+    "emoji": "🏎️",
+    "tags": ["vehicle", "fun"],
+    "aliases": ["Formula 1"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "skateboard",
+    "name": "Skateboard",
+    "emoji": "🛹",
+    "tags": ["vehicle", "fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "traffic-light",
+    "name": "Traffic Light",
+    "emoji": "🚦",
+    "tags": ["technology"],
+    "aliases": ["Stoplight"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "battery",
+    "name": "Battery",
+    "emoji": "🔋",
+    "tags": ["technology"],
+    "aliases": ["Charge"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "phone",
+    "name": "Phone",
+    "emoji": "📱",
+    "tags": ["technology"],
+    "aliases": ["Smartphone"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "emoji": "📷",
+    "tags": ["technology"],
+    "aliases": ["Photo"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "film",
+    "name": "Film",
+    "emoji": "🎬",
+    "tags": ["art", "fun"],
+    "aliases": ["Movie"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "television",
+    "name": "Television",
+    "emoji": "📺",
+    "tags": ["technology", "fun"],
+    "aliases": ["TV"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "headphones",
+    "name": "Headphones",
+    "emoji": "🎧",
+    "tags": ["technology", "fun"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "magnet",
+    "name": "Magnet",
+    "emoji": "🧲",
+    "tags": ["tool", "technology"],
+    "aliases": [],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "microscope",
+    "name": "Microscope",
+    "emoji": "🔬",
+    "tags": ["tool"],
+    "aliases": ["Lab"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bacteria",
+    "name": "Bacteria",
+    "emoji": "🦠",
+    "tags": ["life"],
+    "aliases": ["Virus", "Germ"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "money",
+    "name": "Money",
+    "emoji": "💵",
+    "tags": ["material"],
+    "aliases": ["Cash", "Dollar"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "newspaper",
+    "name": "Newspaper",
+    "emoji": "📰",
+    "tags": ["tool"],
+    "aliases": ["News"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "letter",
+    "name": "Letter",
+    "emoji": "✉️",
+    "tags": ["tool"],
+    "aliases": ["Mail", "Email"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "pencil",
+    "name": "Pencil",
+    "emoji": "✏️",
+    "tags": ["tool"],
+    "aliases": ["Pen", "Write"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "map",
+    "name": "Map",
+    "emoji": "🗺️",
+    "tags": ["tool"],
+    "aliases": ["Atlas"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "compass",
+    "name": "Compass",
+    "emoji": "🧭",
+    "tags": ["tool"],
+    "aliases": ["Navigation"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "chess",
+    "name": "Chess",
+    "emoji": "♟️",
+    "tags": ["fun"],
+    "aliases": ["Strategy"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "dice",
+    "name": "Dice",
+    "emoji": "🎲",
+    "tags": ["fun"],
+    "aliases": ["Board Game"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "puzzle",
+    "name": "Puzzle",
+    "emoji": "🧩",
+    "tags": ["fun"],
+    "aliases": ["Jigsaw"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "soccer",
+    "name": "Soccer",
+    "emoji": "⚽",
+    "tags": ["fun"],
+    "aliases": ["Football", "Ball"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "basketball",
+    "name": "Basketball",
+    "emoji": "🏀",
+    "tags": ["fun"],
+    "aliases": ["Ball"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "trophy",
+    "name": "Trophy",
+    "emoji": "🏆",
+    "tags": ["fun", "event"],
+    "aliases": ["Prize", "Winner"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "medal",
+    "name": "Medal",
+    "emoji": "🥇",
+    "tags": ["fun"],
+    "aliases": ["Gold Medal"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ski",
+    "name": "Ski",
+    "emoji": "🎿",
+    "tags": ["fun", "cold"],
+    "aliases": ["Skiing"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "ice-skate",
+    "name": "Ice Skate",
+    "emoji": "⛸️",
+    "tags": ["fun", "cold"],
+    "aliases": ["Skating"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "hat",
+    "name": "Hat",
+    "emoji": "🎩",
+    "tags": ["clothing"],
+    "aliases": ["Top Hat"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "shirt",
+    "name": "Shirt",
+    "emoji": "👕",
+    "tags": ["clothing"],
+    "aliases": ["Clothes", "T-Shirt"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "scarf",
+    "name": "Scarf",
+    "emoji": "🧣",
+    "tags": ["clothing", "cold"],
+    "aliases": ["Wool"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "boots",
+    "name": "Boots",
+    "emoji": "👢",
+    "tags": ["clothing"],
+    "aliases": ["Shoes"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "dress",
+    "name": "Dress",
+    "emoji": "👗",
+    "tags": ["clothing"],
+    "aliases": ["Gown"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bikini",
+    "name": "Bikini",
+    "emoji": "👙",
+    "tags": ["clothing"],
+    "aliases": ["Swimsuit"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bubbles",
+    "name": "Bubbles",
+    "emoji": "🫧",
+    "tags": ["fun"],
+    "aliases": ["Foam"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "soap",
+    "name": "Soap",
+    "emoji": "🧼",
+    "tags": ["tool"],
+    "aliases": ["Clean"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "bath",
+    "name": "Bath",
+    "emoji": "🛁",
+    "tags": ["water"],
+    "aliases": ["Bathtub"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "toilet",
+    "name": "Toilet",
+    "emoji": "🚽",
+    "tags": ["building"],
+    "aliases": ["Restroom"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "broom",
+    "name": "Broom",
+    "emoji": "🧹",
+    "tags": ["tool", "magic"],
+    "aliases": ["Sweep"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cauldron",
+    "name": "Cauldron",
+    "emoji": "🫕",
+    "tags": ["tool", "magic"],
+    "aliases": ["Fondue", "Pot"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "potion",
+    "name": "Potion",
+    "emoji": "🧪",
+    "tags": ["magic"],
+    "aliases": ["Elixir", "Chemistry"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "crystal-ball",
+    "name": "Crystal Ball",
+    "emoji": "🔮",
+    "tags": ["magic"],
+    "aliases": ["Fortune"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "poison",
+    "name": "Poison",
+    "emoji": "☠️",
+    "tags": ["spooky"],
+    "aliases": ["Toxic"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "grave",
+    "name": "Grave",
+    "emoji": "🪦",
+    "tags": ["spooky"],
+    "aliases": ["Tombstone"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "coffin",
+    "name": "Coffin",
+    "emoji": "⚰️",
+    "tags": ["spooky"],
+    "aliases": ["Casket"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "brain",
+    "name": "Brain",
+    "emoji": "🧠",
+    "tags": ["life"],
+    "aliases": ["Mind", "Smart"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "broken-heart",
+    "name": "Broken Heart",
+    "emoji": "💔",
+    "tags": ["feeling"],
+    "aliases": ["Heartbreak"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "peace",
+    "name": "Peace",
+    "emoji": "🕊️",
+    "tags": ["feeling"],
+    "aliases": ["Dove"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fear",
+    "name": "Fear",
+    "emoji": "😱",
+    "tags": ["feeling", "spooky"],
+    "aliases": ["Scream"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "laughter",
+    "name": "Laughter",
+    "emoji": "😂",
+    "tags": ["feeling", "fun"],
+    "aliases": ["Joke", "LOL"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "cotton-candy",
+    "name": "Cotton Candy",
+    "emoji": "🍭",
+    "tags": ["food", "fun"],
+    "aliases": ["Lollipop", "Candy"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "roller-coaster",
+    "name": "Roller Coaster",
+    "emoji": "🎢",
+    "tags": ["fun"],
+    "aliases": ["Theme Park"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "circus",
+    "name": "Circus",
+    "emoji": "🎪",
+    "tags": ["fun", "event"],
+    "aliases": ["Big Top"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "clown",
+    "name": "Clown",
+    "emoji": "🤡",
+    "tags": ["person", "fun"],
+    "aliases": ["Joker"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "runner",
+    "name": "Runner",
+    "emoji": "🏃",
+    "tags": ["person", "fun"],
+    "aliases": ["Running", "Race"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "yoga",
+    "name": "Yoga",
+    "emoji": "🧘",
+    "tags": ["person"],
+    "aliases": ["Meditation", "Zen"],
+    "origin": "authored",
+    "introduced": "0.0.00"
+  },
+  {
+    "id": "fishing-rod",
+    "name": "Fishing Rod",
+    "emoji": "🎣",
+    "tags": ["tool", "water"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "nest",
+    "name": "Nest",
+    "emoji": "🪺",
+    "tags": ["animal", "place"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "milkshake",
+    "name": "Milkshake",
+    "emoji": "🥤",
+    "tags": ["food", "drink"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "treehouse",
+    "name": "Treehouse",
+    "emoji": "🛖",
+    "tags": ["building", "fun"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "airport",
+    "name": "Airport",
+    "emoji": "🛬",
+    "tags": ["building", "place"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "zoo",
+    "name": "Zoo",
+    "emoji": "🦁",
+    "tags": ["place", "animal"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "bakery",
+    "name": "Bakery",
+    "emoji": "🥐",
+    "tags": ["building", "food"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "sandcastle",
+    "name": "Sandcastle",
+    "emoji": "🏰",
+    "tags": ["fun", "building"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "rubber-duck",
+    "name": "Rubber Duck",
+    "emoji": "🦆",
+    "tags": ["fun", "technology"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "homework",
+    "name": "Homework",
+    "emoji": "📝",
+    "tags": ["tool"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "monday",
+    "name": "Monday",
+    "emoji": "😩",
+    "tags": ["time", "feeling"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "bug",
+    "name": "Bug",
+    "emoji": "🐛",
+    "tags": ["technology", "animal"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "influencer",
+    "name": "Influencer",
+    "emoji": "🤳",
+    "tags": ["person", "job", "fun"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "conspiracy",
+    "name": "Conspiracy",
+    "emoji": "👁️",
+    "tags": ["fun", "spooky"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "cow-abduction",
+    "name": "Cow Abduction",
+    "emoji": "🐄",
+    "tags": ["space", "fun"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "capitalism",
+    "name": "Capitalism",
+    "emoji": "🤑",
+    "tags": ["fun"],
+    "aliases": [],
+    "origin": "authored"
+  },
+  {
+    "id": "midlife-crisis",
+    "name": "Midlife Crisis",
+    "emoji": "🏎️",
+    "tags": ["feeling", "fun"],
+    "aliases": [],
+    "origin": "authored"
   }
 ]

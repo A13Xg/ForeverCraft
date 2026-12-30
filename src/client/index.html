@@ -18,7 +18,7 @@
         <div id="canvas-layer"></div>
         <p id="empty-hint" class="empty-hint" hidden>
           <strong>Drag an element here</strong>
-          Then drop another on top to see what they make.
+          Then drop another on top to see what they make. Start typing to search.
         </p>
         <header class="hud hud-left">
           <h1 class="brand">ForeverCraft</h1>
@@ -26,8 +26,14 @@
           <button id="discoveries-button" class="button" type="button">
             Discoveries <span id="discoveries-count" class="mono"></span>
           </button>
+          <button id="info-button" class="button button-info" type="button" aria-label="About">
+            i
+          </button>
         </header>
         <div class="hud hud-right">
+          <button id="admin-button" class="button" type="button" hidden>
+            Review <span id="admin-count" class="mono"></span>
+          </button>
           <span id="save-notice" class="notice" role="status" hidden>
             Progress can't be saved in this browser
           </span>
@@ -50,7 +56,26 @@
         </p>
       </main>
       <footer id="dock" aria-label="Element dock">
+        <div
+          id="dock-handle"
+          role="separator"
+          aria-orientation="horizontal"
+          aria-label="Resize the element tray"
+          aria-controls="dock-tray"
+          tabindex="0"
+          title="Drag to resize. Double-click to reset."
+        ></div>
         <div class="dock-bar">
+          <button
+            id="dock-toggle"
+            class="button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="dock-tray"
+          >
+            <span class="chevron" aria-hidden="true"></span>
+            Elements
+          </button>
           <input
             id="dock-search"
             class="field"
@@ -68,6 +93,11 @@
               <option value="count">Most held</option>
             </select>
           </label>
+          <div class="zoom" role="group" aria-label="Element size">
+            <button id="zoom-out" class="button" type="button" aria-label="Smaller">−</button>
+            <button id="zoom-reset" class="button" type="button" title="Reset size">100%</button>
+            <button id="zoom-in" class="button" type="button" aria-label="Larger">+</button>
+          </div>
           <p id="dock-hint" class="hint"></p>
         </div>
         <div id="dock-tray" role="group" aria-label="Elements you hold"></div>
@@ -83,6 +113,78 @@
         <button class="button" type="submit">Close</button>
       </form>
       <ul id="discoveries-list" class="cards"></ul>
+    </dialog>
+
+    <dialog id="info-dialog" class="dialog" aria-label="About ForeverCraft">
+      <button id="info-logo" class="logo" type="button">
+        <span class="logo-mark" aria-hidden="true">✨</span>
+        ForeverCraft
+      </button>
+      <p class="info-lead">Combine elements to find new ones.</p>
+      <dl class="info-keys">
+        <dt>Combine</dt>
+        <dd>Drop one element on another</dd>
+        <dt>Copy</dt>
+        <dd>Double-click, or Ctrl+drag</dd>
+        <dt>Remove</dt>
+        <dd>Right-click, or drop it on the tray</dd>
+        <dt>Search</dt>
+        <dd>Start typing; Escape clears it</dd>
+        <dt>Resize</dt>
+        <dd>Drag the tray's top edge, or press + and −</dd>
+      </dl>
+      <p id="info-admin" class="hint" hidden></p>
+      <form method="dialog" class="dialog-actions">
+        <button id="info-lock" class="button" type="button" hidden>Turn off admin</button>
+        <button class="button button-primary" type="submit" autofocus>Close</button>
+      </form>
+    </dialog>
+
+    <dialog id="code-dialog" class="dialog dialog-small" aria-labelledby="code-title">
+      <form id="code-form" method="dialog">
+        <h2 id="code-title">Access code</h2>
+        <input
+          id="code-input"
+          class="field"
+          type="password"
+          aria-labelledby="code-title"
+          aria-describedby="code-error"
+          autocomplete="off"
+          autofocus
+        />
+        <p id="code-error" class="code-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button button-primary" type="submit" value="confirm">Unlock</button>
+          <button class="button" type="submit" value="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="admin-dialog" class="dialog dialog-wide" aria-labelledby="admin-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="admin-title">Review</h2>
+        <span id="admin-summary" class="hint"></span>
+        <button id="admin-flow-button" class="button button-primary" type="button">
+          ▶ Auto-workflow
+        </button>
+        <button id="admin-undo" class="button" type="button">Undo</button>
+        <button class="button" type="submit">Close</button>
+      </form>
+      <p class="hint review-help">
+        <kbd>A</kbd> approve, <kbd>1</kbd> <kbd>2</kbd> pick a result, <kbd>D</kbd> deny,
+        <kbd>S</kbd> suggest something else, <kbd>Z</kbd> undo, <kbd>←</kbd> <kbd>→</kbd> move.
+        Unticked recipes and everything denied are removed from the game.
+      </p>
+      <section
+        id="admin-flow"
+        class="flow"
+        tabindex="-1"
+        aria-label="Current element"
+        hidden
+      ></section>
+      <ul id="admin-list" class="cards cards-review"></ul>
+      <datalist id="admin-names"></datalist>
+      <p id="admin-message" class="hint review-message"></p>
     </dialog>
 
     <dialog id="new-game-dialog" class="dialog" aria-labelledby="new-game-title">

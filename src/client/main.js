@@ -1,10 +1,13 @@
 // Bootstrap: load starter data, restore or start the game, and mount the board.
-import { loadItems } from "/core/items.js";
-import { loadRecipes } from "/core/recipes.js";
-import { computeDepths } from "/core/modes.js";
+// Paths are relative so the game also works under a sub-path, such as an editor's /proxy/3000/.
+// /core and /data are mapped by scripts/serve.js.
+import { loadContent } from "./core/content.js";
+import { computeDepths } from "./core/modes.js";
 import { freshState, parseSave, SAVE_KEY } from "./state.js";
 import { platform } from "./platform.js";
+import { mountAdmin } from "./ui/admin.js";
 import { mountGame } from "./ui/game.js";
+import { mountInfo } from "./ui/info.js";
 
 const live = document.getElementById("live-announcer");
 const announce = (msg) => {
@@ -22,12 +25,11 @@ async function getJson(path) {
 
 async function start() {
   const [itemJson, recipeJson, startJson] = await Promise.all([
-    getJson("/data/items/starter.json"),
-    getJson("/data/recipes/starter.json"),
-    getJson("/data/start.json"),
+    getJson("./data/items/starter.json"),
+    getJson("./data/recipes/starter.json"),
+    getJson("./data/start.json"),
   ]);
-  const items = loadItems(itemJson);
-  const book = loadRecipes(recipeJson, items);
+  const { items, book } = loadContent(itemJson, recipeJson);
   const depths = computeDepths(items, book);
 
   const saved = platform.load(SAVE_KEY);
@@ -48,6 +50,7 @@ async function start() {
     announce,
     newState: (mode) => freshState(startJson, mode),
   });
+  mountInfo({ admin: await mountAdmin({ itemJson, recipeJson, announce }), announce });
 }
 
 start().catch((err) => {

@@ -17,7 +17,7 @@ Requirements:
 ## Decision
 
 1. **Authored items and recipes** stay in git as JSON, split by category (`src/data/items/<category>.json`, `src/data/recipes/<category>.json`). They are validated at startup, then held in memory with an index by id and by pair key.
-2. **Generated items and judge results** are stored in an append-only JSON Lines file, `data/registry.jsonl`, which is not committed. One line per decision, accepted or rejected (see `docs/samples/registry.sample.jsonl`). At startup the server reads the file and builds the same in-memory index. Only one server process writes to the file.
+2. **Generated items and judge results** are stored in an append-only JSON Lines file, `data/registry.jsonl`, which is not committed. One line per decision, accepted or rejected (see `docs/later/samples/registry.sample.jsonl`). At startup the server reads the file and builds the same in-memory index. Only one server process writes to the file.
 3. **Promotion:** a script lists generated items that have been reviewed and writes them into the authored JSON as a pull request. Promoted items keep their original `introduced` value.
 4. **A database is introduced only when a trigger is met:**
    1. More than one server instance must write to the registry.

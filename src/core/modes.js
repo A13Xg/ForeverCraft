@@ -3,26 +3,42 @@
 export const MODES = ["normal", "hardcore"];
 
 // Returns a Map from item id to depth. Items tagged `source` are 0. Any other item is one more than
-// the deeper input of its first recipe. Throws when an item cannot be reached from the sources.
+// the deeper input of its first recipe that does not lead back to itself. Throws when an item cannot be
+// reached from the sources.
 export function computeDepths(items, book) {
-  const firstRecipe = new Map();
+  const recipesFor = new Map();
   for (const recipe of book.values()) {
-    if (!firstRecipe.has(recipe.output)) firstRecipe.set(recipe.output, recipe);
+    recipesFor.set(recipe.output, [...(recipesFor.get(recipe.output) ?? []), recipe]);
   }
   const depths = new Map();
+  // Returns null when every recipe leads back to an item already on the path.
   const visit = (id, path) => {
     if (depths.has(id)) return depths.get(id);
-    let depth = 0;
-    if (!items.get(id).tags.includes("source")) {
-      const recipe = firstRecipe.get(id);
-      if (!recipe || path.includes(id)) throw new Error(`item ${id} cannot be made from sources`);
-      depth = 1 + Math.max(...recipe.inputs.map((input) => visit(input, [...path, id])));
+    if (items.get(id).tags.includes("source")) {
+      depths.set(id, 0);
+      return 0;
     }
-    depths.set(id, depth);
-    return depth;
+    if (path.includes(id)) return null;
+    for (const { inputs } of recipesFor.get(id) ?? []) {
+      const below = inputs.map((input) => visit(input, [...path, id]));
+      if (below.includes(null)) continue;
+      depths.set(id, 1 + Math.max(...below));
+      return depths.get(id);
+    }
+    return null;
   };
-  for (const id of items.keys()) visit(id, []);
+  for (const id of items.keys()) {
+    if (visit(id, []) === null) throw new Error(`item ${id} cannot be made from sources`);
+  }
   return depths;
+}
+
+// How many more copies of an item can be placed or used. Every copy on the workspace holds one of the
+// player's count, so a limited item runs out as copies are placed (ADR 0008).
+export function countFree(dock, board, id, rules) {
+  if (rules.isUnlimited(id)) return Infinity;
+  const placed = board.filter((t) => t.item === id).length;
+  return Math.max(0, (dock[id] ?? 0) - placed);
 }
 
 // The count rules for a mode.

@@ -10,6 +10,9 @@
   },
   "scripts": {
     "start": "node scripts/serve.js",
+    "admin": "node scripts/serve.js --admin",
+    "gaps": "node scripts/gaps.js",
+    "add": "node scripts/add.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

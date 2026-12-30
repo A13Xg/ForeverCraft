@@ -4,7 +4,8 @@
     "name": "Earth",
     "emoji": "🌍",
     "tags": [
-      "element"
+      "element",
+      "source"
     ],
     "aliases": [],
     "origin": "authored",
@@ -15,7 +16,8 @@
     "name": "Fire",
     "emoji": "🔥",
     "tags": [
-      "element"
+      "element",
+      "source"
     ],
     "aliases": [],
     "origin": "authored",
@@ -26,7 +28,8 @@
     "name": "Water",
     "emoji": "💧",
     "tags": [
-      "element"
+      "element",
+      "source"
     ],
     "aliases": [],
     "origin": "authored",
@@ -37,7 +40,8 @@
     "name": "Air",
     "emoji": "💨",
     "tags": [
-      "element"
+      "element",
+      "source"
     ],
     "aliases": [],
     "origin": "authored",

@@ -103,5 +103,8867 @@
     "output": "mud",
     "origin": "authored",
     "reviewed": true
+  },
+  {
+    "id": "r-0016",
+    "inputs": ["air", "fire"],
+    "output": "energy",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0017",
+    "inputs": ["air", "air"],
+    "output": "wind",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0018",
+    "inputs": ["water", "water"],
+    "output": "lake",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0019",
+    "inputs": ["land", "rain"],
+    "output": "lake",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0020",
+    "inputs": ["rain", "rain"],
+    "output": "lake",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0021",
+    "inputs": ["earth", "earth"],
+    "output": "land",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0022",
+    "inputs": ["lake", "lake"],
+    "output": "sea",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0023",
+    "inputs": ["lake", "water"],
+    "output": "sea",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0024",
+    "inputs": ["land", "land"],
+    "output": "mountain",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0025",
+    "inputs": ["earth", "stone"],
+    "output": "mountain",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0026",
+    "inputs": ["stone", "stone"],
+    "output": "mountain",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0027",
+    "inputs": ["lava", "mountain"],
+    "output": "volcano",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0028",
+    "inputs": ["fire", "mountain"],
+    "output": "volcano",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0029",
+    "inputs": ["earth", "lava"],
+    "output": "volcano",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0030",
+    "inputs": ["land", "sea"],
+    "output": "island",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0031",
+    "inputs": ["sea", "volcano"],
+    "output": "island",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0032",
+    "inputs": ["lake", "land"],
+    "output": "island",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0033",
+    "inputs": ["sand", "sea"],
+    "output": "beach",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0034",
+    "inputs": ["lake", "sand"],
+    "output": "beach",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0035",
+    "inputs": ["sand", "sand"],
+    "output": "desert",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0036",
+    "inputs": ["land", "sand"],
+    "output": "desert",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0037",
+    "inputs": ["air", "cloud"],
+    "output": "sky",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0038",
+    "inputs": ["fire", "sky"],
+    "output": "sun",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0045",
+    "inputs": ["earth", "star"],
+    "output": "planet",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0046",
+    "inputs": ["land", "star"],
+    "output": "planet",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0047",
+    "inputs": ["ice", "star"],
+    "output": "comet",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0048",
+    "inputs": ["star", "stone"],
+    "output": "comet",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0049",
+    "inputs": ["star", "star"],
+    "output": "galaxy",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0050",
+    "inputs": ["cloud", "energy"],
+    "output": "lightning",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0051",
+    "inputs": ["rain", "wind"],
+    "output": "storm",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0052",
+    "inputs": ["cloud", "lightning"],
+    "output": "storm",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0053",
+    "inputs": ["energy", "rain"],
+    "output": "storm",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0054",
+    "inputs": ["wind", "wind"],
+    "output": "tornado",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0055",
+    "inputs": ["storm", "wind"],
+    "output": "tornado",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0056",
+    "inputs": ["rain", "sun"],
+    "output": "rainbow",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0060",
+    "inputs": ["mountain", "rain"],
+    "output": "snow",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0062",
+    "inputs": ["snow", "water"],
+    "output": "ice",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0064",
+    "inputs": ["lake", "steam"],
+    "output": "hot-spring",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0066",
+    "inputs": ["lake", "lava"],
+    "output": "hot-spring",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0067",
+    "inputs": ["sea", "sun"],
+    "output": "salt",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0068",
+    "inputs": ["fire", "sea"],
+    "output": "salt",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0069",
+    "inputs": ["energy", "energy"],
+    "output": "explosion",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0071",
+    "inputs": ["plant", "plant"],
+    "output": "tree",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0072",
+    "inputs": ["land", "plant"],
+    "output": "tree",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0073",
+    "inputs": ["tree", "tree"],
+    "output": "forest",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0074",
+    "inputs": ["plant", "sand"],
+    "output": "cactus",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0075",
+    "inputs": ["desert", "plant"],
+    "output": "cactus",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0076",
+    "inputs": ["forest", "rain"],
+    "output": "mushroom",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0077",
+    "inputs": ["mud", "tree"],
+    "output": "mushroom",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0078",
+    "inputs": ["beach", "tree"],
+    "output": "palm",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0079",
+    "inputs": ["island", "tree"],
+    "output": "palm",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0080",
+    "inputs": ["beach", "plant"],
+    "output": "palm",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0081",
+    "inputs": ["palm", "wind"],
+    "output": "coconut",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0082",
+    "inputs": ["human", "palm"],
+    "output": "coconut",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0083",
+    "inputs": ["flower", "sun"],
+    "output": "sunflower",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0084",
+    "inputs": ["flower", "flower"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0085",
+    "inputs": ["flower", "house"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0086",
+    "inputs": ["house", "plant"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0087",
+    "inputs": ["sun", "tree"],
+    "output": "apple",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0088",
+    "inputs": ["farmer", "tree"],
+    "output": "apple",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0089",
+    "inputs": ["plant", "steam"],
+    "output": "tea",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0092",
+    "inputs": ["energy", "sea"],
+    "output": "life",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0094",
+    "inputs": ["bird", "bird"],
+    "output": "egg",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0095",
+    "inputs": ["land", "life"],
+    "output": "animal",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0096",
+    "inputs": ["forest", "life"],
+    "output": "animal",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0098",
+    "inputs": ["earth", "life"],
+    "output": "human",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0099",
+    "inputs": ["life", "water"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0100",
+    "inputs": ["lake", "life"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0101",
+    "inputs": ["life", "sea"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0102",
+    "inputs": ["egg", "water"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0103",
+    "inputs": ["air", "life"],
+    "output": "bird",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0105",
+    "inputs": ["air", "egg"],
+    "output": "bird",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0107",
+    "inputs": ["egg", "sand"],
+    "output": "lizard",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0108",
+    "inputs": ["desert", "egg"],
+    "output": "lizard",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0109",
+    "inputs": ["flower", "life"],
+    "output": "bee",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0110",
+    "inputs": ["animal", "flower"],
+    "output": "butterfly",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0111",
+    "inputs": ["bee", "flower"],
+    "output": "honey",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0112",
+    "inputs": ["bee", "tree"],
+    "output": "honey",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0113",
+    "inputs": ["bee", "bee"],
+    "output": "honey",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0114",
+    "inputs": ["animal", "forest"],
+    "output": "wolf",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0116",
+    "inputs": ["human", "wolf"],
+    "output": "dog",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0118",
+    "inputs": ["animal", "house"],
+    "output": "cat",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0120",
+    "inputs": ["animal", "wheat"],
+    "output": "horse",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0121",
+    "inputs": ["horse", "rainbow"],
+    "output": "unicorn",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0122",
+    "inputs": ["animal", "crown"],
+    "output": "lion",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0123",
+    "inputs": ["cat", "crown"],
+    "output": "lion",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0124",
+    "inputs": ["animal", "desert"],
+    "output": "camel",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0125",
+    "inputs": ["desert", "horse"],
+    "output": "camel",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0126",
+    "inputs": ["animal", "tree"],
+    "output": "monkey",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0127",
+    "inputs": ["animal", "palm"],
+    "output": "monkey",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0128",
+    "inputs": ["animal", "mountain"],
+    "output": "bear",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0129",
+    "inputs": ["animal", "honey"],
+    "output": "bear",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0132",
+    "inputs": ["animal", "beach"],
+    "output": "crab",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0133",
+    "inputs": ["beach", "fish"],
+    "output": "crab",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0134",
+    "inputs": ["animal", "sea"],
+    "output": "whale",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0136",
+    "inputs": ["fish", "wolf"],
+    "output": "shark",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0137",
+    "inputs": ["lake", "lizard"],
+    "output": "crocodile",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0138",
+    "inputs": ["lizard", "water"],
+    "output": "crocodile",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0139",
+    "inputs": ["bird", "water"],
+    "output": "duck",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0140",
+    "inputs": ["bird", "lake"],
+    "output": "duck",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0141",
+    "inputs": ["bird", "snow"],
+    "output": "penguin",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0142",
+    "inputs": ["bird", "ice"],
+    "output": "penguin",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0145",
+    "inputs": ["bird", "forest"],
+    "output": "owl",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0146",
+    "inputs": ["bird", "mountain"],
+    "output": "eagle",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0147",
+    "inputs": ["hourglass", "lizard"],
+    "output": "dinosaur",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0148",
+    "inputs": ["egg", "hourglass"],
+    "output": "dinosaur",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0149",
+    "inputs": ["lizard", "lizard"],
+    "output": "dinosaur",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0150",
+    "inputs": ["fire", "lizard"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0151",
+    "inputs": ["lizard", "volcano"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0152",
+    "inputs": ["dinosaur", "fire"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0153",
+    "inputs": ["human", "plant"],
+    "output": "farmer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0154",
+    "inputs": ["human", "land"],
+    "output": "farmer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0155",
+    "inputs": ["farmer", "plant"],
+    "output": "wheat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0156",
+    "inputs": ["farmer", "land"],
+    "output": "wheat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0157",
+    "inputs": ["fire", "wheat"],
+    "output": "bread",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0158",
+    "inputs": ["bird", "farmer"],
+    "output": "chicken",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0159",
+    "inputs": ["bird", "house"],
+    "output": "chicken",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0160",
+    "inputs": ["animal", "farmer"],
+    "output": "cow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0161",
+    "inputs": ["animal", "mud"],
+    "output": "pig",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0162",
+    "inputs": ["cow", "human"],
+    "output": "milk",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0163",
+    "inputs": ["cow", "farmer"],
+    "output": "milk",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0164",
+    "inputs": ["milk", "sun"],
+    "output": "cheese",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0165",
+    "inputs": ["milk", "salt"],
+    "output": "cheese",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0166",
+    "inputs": ["fire", "milk"],
+    "output": "cheese",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0167",
+    "inputs": ["fire", "pig"],
+    "output": "bacon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0168",
+    "inputs": ["pig", "salt"],
+    "output": "bacon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0169",
+    "inputs": ["egg", "fire"],
+    "output": "fried-egg",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0170",
+    "inputs": ["egg", "sun"],
+    "output": "fried-egg",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0171",
+    "inputs": ["egg", "wheat"],
+    "output": "cake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0172",
+    "inputs": ["milk", "wheat"],
+    "output": "cake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0173",
+    "inputs": ["bread", "honey"],
+    "output": "cake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0174",
+    "inputs": ["apple", "wheat"],
+    "output": "pie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0175",
+    "inputs": ["apple", "bread"],
+    "output": "pie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0176",
+    "inputs": ["apple", "fire"],
+    "output": "pie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0177",
+    "inputs": ["bread", "cheese"],
+    "output": "sandwich",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0178",
+    "inputs": ["bacon", "bread"],
+    "output": "sandwich",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0179",
+    "inputs": ["bread", "bread"],
+    "output": "sandwich",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0180",
+    "inputs": ["cheese", "wheat"],
+    "output": "pizza",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0181",
+    "inputs": ["ice", "milk"],
+    "output": "ice-cream",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0182",
+    "inputs": ["milk", "snow"],
+    "output": "ice-cream",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0184",
+    "inputs": ["fish", "salt"],
+    "output": "sushi",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0185",
+    "inputs": ["fire", "stone"],
+    "output": "metal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0186",
+    "inputs": ["human", "tree"],
+    "output": "wood",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0187",
+    "inputs": ["axe", "tree"],
+    "output": "wood",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0188",
+    "inputs": ["axe", "forest"],
+    "output": "wood",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0189",
+    "inputs": ["storm", "tree"],
+    "output": "wood",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0190",
+    "inputs": ["tool", "tree"],
+    "output": "wood",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0191",
+    "inputs": ["fire", "wood"],
+    "output": "coal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0192",
+    "inputs": ["earth", "wood"],
+    "output": "coal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0193",
+    "inputs": ["fire", "tree"],
+    "output": "coal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0194",
+    "inputs": ["metal", "sun"],
+    "output": "gold",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0195",
+    "inputs": ["metal", "rainbow"],
+    "output": "gold",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0196",
+    "inputs": ["coal", "coal"],
+    "output": "diamond",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0197",
+    "inputs": ["coal", "mountain"],
+    "output": "diamond",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0198",
+    "inputs": ["plant", "wood"],
+    "output": "paper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0199",
+    "inputs": ["tree", "water"],
+    "output": "paper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0200",
+    "inputs": ["human", "metal"],
+    "output": "tool",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0201",
+    "inputs": ["human", "stone"],
+    "output": "tool",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0202",
+    "inputs": ["stone", "wood"],
+    "output": "tool",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0203",
+    "inputs": ["metal", "wood"],
+    "output": "axe",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0204",
+    "inputs": ["fire", "metal"],
+    "output": "sword",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0205",
+    "inputs": ["metal", "tool"],
+    "output": "sword",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0206",
+    "inputs": ["tool", "wood"],
+    "output": "wheel",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0207",
+    "inputs": ["stone", "tool"],
+    "output": "wheel",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0208",
+    "inputs": ["human", "rain"],
+    "output": "umbrella",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0209",
+    "inputs": ["rain", "tool"],
+    "output": "umbrella",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0210",
+    "inputs": ["human", "mud"],
+    "output": "pottery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0211",
+    "inputs": ["mud", "tool"],
+    "output": "pottery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0212",
+    "inputs": ["glass", "metal"],
+    "output": "mirror",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0213",
+    "inputs": ["glass", "human"],
+    "output": "glasses",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0214",
+    "inputs": ["glass", "sand"],
+    "output": "hourglass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0215",
+    "inputs": ["glass", "star"],
+    "output": "telescope",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0217",
+    "inputs": ["glass", "sky"],
+    "output": "telescope",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0218",
+    "inputs": ["energy", "metal"],
+    "output": "electricity",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0219",
+    "inputs": ["lightning", "metal"],
+    "output": "electricity",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0220",
+    "inputs": ["electricity", "glass"],
+    "output": "light-bulb",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0221",
+    "inputs": ["energy", "glass"],
+    "output": "light-bulb",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0222",
+    "inputs": ["book", "electricity"],
+    "output": "computer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0223",
+    "inputs": ["electricity", "tool"],
+    "output": "computer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0224",
+    "inputs": ["computer", "computer"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0225",
+    "inputs": ["computer", "sky"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0226",
+    "inputs": ["computer", "human"],
+    "output": "game",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0227",
+    "inputs": ["electricity", "human"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0228",
+    "inputs": ["computer", "metal"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0229",
+    "inputs": ["life", "metal"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0230",
+    "inputs": ["house", "house"],
+    "output": "village",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0231",
+    "inputs": ["village", "village"],
+    "output": "city",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0232",
+    "inputs": ["metal", "village"],
+    "output": "city",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0233",
+    "inputs": ["city", "sky"],
+    "output": "skyscraper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0234",
+    "inputs": ["house", "sky"],
+    "output": "skyscraper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0235",
+    "inputs": ["house", "king"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0236",
+    "inputs": ["king", "stone"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0237",
+    "inputs": ["house", "knight"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0238",
+    "inputs": ["forest", "human"],
+    "output": "camp",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0239",
+    "inputs": ["book", "house"],
+    "output": "library",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0240",
+    "inputs": ["book", "book"],
+    "output": "library",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0241",
+    "inputs": ["water", "wood"],
+    "output": "boat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0242",
+    "inputs": ["lake", "wood"],
+    "output": "boat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0243",
+    "inputs": ["sea", "wood"],
+    "output": "boat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0244",
+    "inputs": ["boat", "metal"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0245",
+    "inputs": ["boat", "sea"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0246",
+    "inputs": ["human", "wheel"],
+    "output": "bicycle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0247",
+    "inputs": ["wheel", "wheel"],
+    "output": "bicycle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0248",
+    "inputs": ["metal", "wheel"],
+    "output": "car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0249",
+    "inputs": ["electricity", "wheel"],
+    "output": "car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0250",
+    "inputs": ["metal", "steam"],
+    "output": "train",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0251",
+    "inputs": ["steam", "wheel"],
+    "output": "train",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0252",
+    "inputs": ["farmer", "wheel"],
+    "output": "tractor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0253",
+    "inputs": ["car", "farmer"],
+    "output": "tractor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0254",
+    "inputs": ["car", "fire"],
+    "output": "fire-truck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0255",
+    "inputs": ["bird", "metal"],
+    "output": "airplane",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0256",
+    "inputs": ["metal", "sky"],
+    "output": "airplane",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0257",
+    "inputs": ["airplane", "wind"],
+    "output": "helicopter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0258",
+    "inputs": ["airplane", "tornado"],
+    "output": "helicopter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0259",
+    "inputs": ["airplane", "star"],
+    "output": "rocket",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0260",
+    "inputs": ["airplane", "energy"],
+    "output": "rocket",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0262",
+    "inputs": ["human", "rocket"],
+    "output": "astronaut",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0264",
+    "inputs": ["life", "planet"],
+    "output": "alien",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0265",
+    "inputs": ["life", "star"],
+    "output": "alien",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0266",
+    "inputs": ["planet", "rocket"],
+    "output": "alien",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0267",
+    "inputs": ["airplane", "alien"],
+    "output": "ufo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0268",
+    "inputs": ["alien", "rocket"],
+    "output": "ufo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0269",
+    "inputs": ["human", "human"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0270",
+    "inputs": ["flower", "love"],
+    "output": "rose",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0271",
+    "inputs": ["gold", "love"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0272",
+    "inputs": ["diamond", "gold"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0273",
+    "inputs": ["diamond", "metal"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0274",
+    "inputs": ["human", "ring"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0275",
+    "inputs": ["love", "ring"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0276",
+    "inputs": ["gold", "human"],
+    "output": "crown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0277",
+    "inputs": ["gold", "gold"],
+    "output": "crown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0278",
+    "inputs": ["crown", "human"],
+    "output": "king",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0279",
+    "inputs": ["human", "sword"],
+    "output": "knight",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0280",
+    "inputs": ["boat", "sword"],
+    "output": "pirate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0281",
+    "inputs": ["knight", "ship"],
+    "output": "pirate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0282",
+    "inputs": ["gold", "pirate"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0283",
+    "inputs": ["island", "pirate"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0284",
+    "inputs": ["energy", "human"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0285",
+    "inputs": ["human", "lightning"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0286",
+    "inputs": ["energy", "wood"],
+    "output": "magic-wand",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0287",
+    "inputs": ["wizard", "wood"],
+    "output": "magic-wand",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0288",
+    "inputs": ["fish", "human"],
+    "output": "mermaid",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0289",
+    "inputs": ["butterfly", "human"],
+    "output": "fairy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0290",
+    "inputs": ["hourglass", "human"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0292",
+    "inputs": ["castle", "skeleton"],
+    "output": "ghost",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0293",
+    "inputs": ["life", "skeleton"],
+    "output": "zombie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0294",
+    "inputs": ["paper", "paper"],
+    "output": "book",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0295",
+    "inputs": ["book", "human"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0296",
+    "inputs": ["human", "telescope"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0297",
+    "inputs": ["human", "rainbow"],
+    "output": "art",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0298",
+    "inputs": ["paper", "rainbow"],
+    "output": "art",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0299",
+    "inputs": ["human", "wind"],
+    "output": "music",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0300",
+    "inputs": ["bird", "human"],
+    "output": "music",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0301",
+    "inputs": ["music", "wood"],
+    "output": "guitar",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0302",
+    "inputs": ["guitar", "stone"],
+    "output": "rock-and-roll",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0303",
+    "inputs": ["electricity", "guitar"],
+    "output": "rock-and-roll",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0304",
+    "inputs": ["paper", "wind"],
+    "output": "kite",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0305",
+    "inputs": ["explosion", "sky"],
+    "output": "fireworks",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0306",
+    "inputs": ["explosion", "paper"],
+    "output": "fireworks",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0307",
+    "inputs": ["explosion", "rainbow"],
+    "output": "fireworks",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0308",
+    "inputs": ["fire", "honey"],
+    "output": "candle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0309",
+    "inputs": ["bear", "love"],
+    "output": "teddy-bear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0310",
+    "inputs": ["snow", "snow"],
+    "output": "snowman",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0311",
+    "inputs": ["human", "snow"],
+    "output": "snowman",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0312",
+    "inputs": ["human", "sea"],
+    "output": "surfer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0313",
+    "inputs": ["beach", "human"],
+    "output": "surfer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0314",
+    "inputs": ["star", "tree"],
+    "output": "christmas-tree",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0315",
+    "inputs": ["light-bulb", "tree"],
+    "output": "christmas-tree",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0316",
+    "inputs": ["lava", "water"],
+    "output": "stone",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0317",
+    "inputs": ["land", "water"],
+    "output": "mud",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0318",
+    "inputs": ["dust", "rain"],
+    "output": "mud",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0319",
+    "inputs": ["stone", "wind"],
+    "output": "sand",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0320",
+    "inputs": ["desert", "wind"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0321",
+    "inputs": ["lava", "sand"],
+    "output": "glass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0322",
+    "inputs": ["lightning", "sand"],
+    "output": "glass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0323",
+    "inputs": ["mud", "sun"],
+    "output": "brick",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0324",
+    "inputs": ["brick", "wood"],
+    "output": "house",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0325",
+    "inputs": ["brick", "human"],
+    "output": "house",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0326",
+    "inputs": ["human", "wood"],
+    "output": "house",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0327",
+    "inputs": ["plant", "sun"],
+    "output": "flower",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0328",
+    "inputs": ["plant", "rain"],
+    "output": "flower",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0329",
+    "inputs": ["garden", "water"],
+    "output": "flower",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0330",
+    "inputs": ["sky", "water"],
+    "output": "rain",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0331",
+    "inputs": ["sea", "wind"],
+    "output": "cloud",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0332",
+    "inputs": ["steam", "steam"],
+    "output": "cloud",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0333",
+    "inputs": ["lake", "sun"],
+    "output": "cloud",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0334",
+    "inputs": ["fire", "lake"],
+    "output": "steam",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0335",
+    "inputs": ["fire", "rain"],
+    "output": "steam",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0336",
+    "inputs": ["glass", "house"],
+    "output": "window",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0337",
+    "inputs": ["glass", "wood"],
+    "output": "window",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0338",
+    "inputs": ["hourglass", "metal"],
+    "output": "time",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0340",
+    "inputs": ["electricity", "hourglass"],
+    "output": "time",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0341",
+    "inputs": ["galaxy", "star"],
+    "output": "black-hole",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0342",
+    "inputs": ["galaxy", "hourglass"],
+    "output": "black-hole",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0343",
+    "inputs": ["galaxy", "galaxy"],
+    "output": "black-hole",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0347",
+    "inputs": ["comet", "sky"],
+    "output": "shooting-star",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0348",
+    "inputs": ["comet", "earth"],
+    "output": "shooting-star",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0349",
+    "inputs": ["computer", "rocket"],
+    "output": "satellite",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0350",
+    "inputs": ["computer", "planet"],
+    "output": "satellite",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0351",
+    "inputs": ["metal", "planet"],
+    "output": "satellite",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0352",
+    "inputs": ["sea", "tornado"],
+    "output": "tsunami",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0353",
+    "inputs": ["explosion", "sea"],
+    "output": "tsunami",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0354",
+    "inputs": ["sea", "storm"],
+    "output": "tsunami",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0355",
+    "inputs": ["snow", "wind"],
+    "output": "blizzard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0356",
+    "inputs": ["snow", "storm"],
+    "output": "blizzard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0357",
+    "inputs": ["ice", "sea"],
+    "output": "iceberg",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0358",
+    "inputs": ["ice", "mountain"],
+    "output": "iceberg",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0359",
+    "inputs": ["mountain", "water"],
+    "output": "waterfall",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0360",
+    "inputs": ["lake", "mountain"],
+    "output": "waterfall",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0361",
+    "inputs": ["lake", "plant"],
+    "output": "swamp",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0362",
+    "inputs": ["forest", "mud"],
+    "output": "swamp",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0363",
+    "inputs": ["forest", "palm"],
+    "output": "jungle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0364",
+    "inputs": ["forest", "steam"],
+    "output": "jungle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0365",
+    "inputs": ["plant", "tornado"],
+    "output": "bamboo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0366",
+    "inputs": ["garden", "land"],
+    "output": "grass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0367",
+    "inputs": ["dust", "plant"],
+    "output": "grass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0368",
+    "inputs": ["garden", "rain"],
+    "output": "vine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0369",
+    "inputs": ["farmer", "garden"],
+    "output": "vine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0370",
+    "inputs": ["glass", "wheat"],
+    "output": "beer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0371",
+    "inputs": ["water", "wheat"],
+    "output": "beer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0373",
+    "inputs": ["energy", "tea"],
+    "output": "coffee",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0374",
+    "inputs": ["fire", "tea"],
+    "output": "coffee",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0375",
+    "inputs": ["apple", "water"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0376",
+    "inputs": ["apple", "tool"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0377",
+    "inputs": ["apple", "glass"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0378",
+    "inputs": ["salt", "tree"],
+    "output": "lemon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0379",
+    "inputs": ["plant", "salt"],
+    "output": "lemon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0380",
+    "inputs": ["monkey", "tree"],
+    "output": "banana",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0381",
+    "inputs": ["monkey", "palm"],
+    "output": "banana",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0382",
+    "inputs": ["monkey", "plant"],
+    "output": "banana",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0383",
+    "inputs": ["garden", "love"],
+    "output": "strawberry",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0384",
+    "inputs": ["love", "plant"],
+    "output": "strawberry",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0385",
+    "inputs": ["candle", "garden"],
+    "output": "pumpkin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0386",
+    "inputs": ["garden", "ghost"],
+    "output": "pumpkin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0387",
+    "inputs": ["farmer", "ghost"],
+    "output": "pumpkin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0388",
+    "inputs": ["farmer", "sun"],
+    "output": "corn",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0389",
+    "inputs": ["gold", "wheat"],
+    "output": "corn",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0390",
+    "inputs": ["earth", "farmer"],
+    "output": "potato",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0391",
+    "inputs": ["mud", "plant"],
+    "output": "potato",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0392",
+    "inputs": ["garden", "human"],
+    "output": "salad",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0393",
+    "inputs": ["garden", "tool"],
+    "output": "salad",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0394",
+    "inputs": ["pottery", "water"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0395",
+    "inputs": ["mushroom", "water"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0396",
+    "inputs": ["chicken", "water"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0397",
+    "inputs": ["lake", "wheat"],
+    "output": "rice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0398",
+    "inputs": ["farmer", "lake"],
+    "output": "rice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0399",
+    "inputs": ["bread", "cow"],
+    "output": "burger",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0400",
+    "inputs": ["cow", "fire"],
+    "output": "burger",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0401",
+    "inputs": ["bread", "dog"],
+    "output": "hot-dog",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0402",
+    "inputs": ["bread", "pig"],
+    "output": "hot-dog",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0403",
+    "inputs": ["dog", "fire"],
+    "output": "hot-dog",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0404",
+    "inputs": ["cactus", "sandwich"],
+    "output": "taco",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0405",
+    "inputs": ["love", "milk"],
+    "output": "chocolate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0406",
+    "inputs": ["coconut", "honey"],
+    "output": "chocolate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0407",
+    "inputs": ["cake", "wheel"],
+    "output": "donut",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0408",
+    "inputs": ["bread", "wheel"],
+    "output": "donut",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0409",
+    "inputs": ["fried-egg", "wheat"],
+    "output": "pancakes",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0411",
+    "inputs": ["fried-egg", "honey"],
+    "output": "pancakes",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0412",
+    "inputs": ["milk", "tool"],
+    "output": "butter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0413",
+    "inputs": ["cow", "salt"],
+    "output": "butter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0414",
+    "inputs": ["lizard", "wind"],
+    "output": "snake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0415",
+    "inputs": ["animal", "cactus"],
+    "output": "snake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0416",
+    "inputs": ["animal", "stone"],
+    "output": "turtle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0417",
+    "inputs": ["beach", "egg"],
+    "output": "turtle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0418",
+    "inputs": ["lizard", "stone"],
+    "output": "turtle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0419",
+    "inputs": ["fish", "tree"],
+    "output": "octopus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0420",
+    "inputs": ["crab", "fish"],
+    "output": "octopus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0421",
+    "inputs": ["dog", "sea"],
+    "output": "dolphin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0422",
+    "inputs": ["fish", "music"],
+    "output": "dolphin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0423",
+    "inputs": ["dog", "ice"],
+    "output": "seal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0424",
+    "inputs": ["fish", "ice"],
+    "output": "seal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0425",
+    "inputs": ["lion", "sea"],
+    "output": "seal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0426",
+    "inputs": ["beach", "stone"],
+    "output": "shell",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0427",
+    "inputs": ["beach", "crab"],
+    "output": "shell",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0428",
+    "inputs": ["plant", "sea"],
+    "output": "coral",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0429",
+    "inputs": ["fish", "stone"],
+    "output": "coral",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0430",
+    "inputs": ["sea", "tree"],
+    "output": "coral",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0431",
+    "inputs": ["animal", "dust"],
+    "output": "ant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0432",
+    "inputs": ["bee", "earth"],
+    "output": "ant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0433",
+    "inputs": ["animal", "internet"],
+    "output": "spider",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0436",
+    "inputs": ["animal", "garden"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0437",
+    "inputs": ["animal", "love"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0438",
+    "inputs": ["animal", "cheese"],
+    "output": "mouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0439",
+    "inputs": ["cheese", "house"],
+    "output": "mouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0440",
+    "inputs": ["animal", "cloud"],
+    "output": "sheep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0441",
+    "inputs": ["cloud", "cow"],
+    "output": "sheep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0442",
+    "inputs": ["cow", "mountain"],
+    "output": "goat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0443",
+    "inputs": ["dog", "forest"],
+    "output": "fox",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0444",
+    "inputs": ["forest", "wolf"],
+    "output": "fox",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0445",
+    "inputs": ["fire", "wolf"],
+    "output": "fox",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0446",
+    "inputs": ["bear", "forest"],
+    "output": "panda",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0447",
+    "inputs": ["bear", "plant"],
+    "output": "panda",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0449",
+    "inputs": ["bear", "snow"],
+    "output": "polar-bear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0450",
+    "inputs": ["bear", "ice"],
+    "output": "polar-bear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0451",
+    "inputs": ["horse", "tree"],
+    "output": "giraffe",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0452",
+    "inputs": ["animal", "skyscraper"],
+    "output": "giraffe",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0453",
+    "inputs": ["cat", "forest"],
+    "output": "tiger",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0454",
+    "inputs": ["cat", "wolf"],
+    "output": "tiger",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0457",
+    "inputs": ["bird", "pirate"],
+    "output": "parrot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0458",
+    "inputs": ["bird", "palm"],
+    "output": "parrot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0459",
+    "inputs": ["bird", "rainbow"],
+    "output": "parrot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0460",
+    "inputs": ["bird", "flower"],
+    "output": "peacock",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0461",
+    "inputs": ["art", "bird"],
+    "output": "peacock",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0462",
+    "inputs": ["beach", "bird"],
+    "output": "flamingo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0463",
+    "inputs": ["bird", "rose"],
+    "output": "flamingo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0464",
+    "inputs": ["duck", "rose"],
+    "output": "flamingo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0465",
+    "inputs": ["duck", "love"],
+    "output": "swan",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0466",
+    "inputs": ["bird", "love"],
+    "output": "swan",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0467",
+    "inputs": ["mountain", "tool"],
+    "output": "cave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0468",
+    "inputs": ["bear", "house"],
+    "output": "cave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0469",
+    "inputs": ["human", "milk"],
+    "output": "baby",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0470",
+    "inputs": ["love", "wedding"],
+    "output": "baby",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0471",
+    "inputs": ["house", "love"],
+    "output": "family",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0472",
+    "inputs": ["farmer", "house"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0473",
+    "inputs": ["chicken", "cow"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0474",
+    "inputs": ["cow", "house"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0475",
+    "inputs": ["house", "wind"],
+    "output": "mill",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0476",
+    "inputs": ["wheat", "wind"],
+    "output": "mill",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0477",
+    "inputs": ["tool", "wheat"],
+    "output": "mill",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0478",
+    "inputs": ["book", "village"],
+    "output": "school",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0479",
+    "inputs": ["book", "city"],
+    "output": "school",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0480",
+    "inputs": ["life", "scientist"],
+    "output": "doctor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0481",
+    "inputs": ["life", "tool"],
+    "output": "medicine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0482",
+    "inputs": ["mushroom", "scientist"],
+    "output": "medicine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0483",
+    "inputs": ["bread", "human"],
+    "output": "chef",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0484",
+    "inputs": ["cake", "human"],
+    "output": "chef",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0485",
+    "inputs": ["city", "pizza"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0486",
+    "inputs": ["art", "human"],
+    "output": "artist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0487",
+    "inputs": ["guitar", "human"],
+    "output": "musician",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0488",
+    "inputs": ["human", "music"],
+    "output": "musician",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0489",
+    "inputs": ["city", "music"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0490",
+    "inputs": ["fire", "human"],
+    "output": "firefighter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0491",
+    "inputs": ["fire-truck", "human"],
+    "output": "firefighter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0496",
+    "inputs": ["human", "tornado"],
+    "output": "superhero",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0497",
+    "inputs": ["energy", "knight"],
+    "output": "superhero",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0498",
+    "inputs": ["forest", "wizard"],
+    "output": "elf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0499",
+    "inputs": ["fairy", "human"],
+    "output": "elf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0500",
+    "inputs": ["pottery", "wizard"],
+    "output": "genie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0501",
+    "inputs": ["desert", "ghost"],
+    "output": "genie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0502",
+    "inputs": ["magic-wand", "pottery"],
+    "output": "genie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0503",
+    "inputs": ["stone", "wizard"],
+    "output": "troll",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0504",
+    "inputs": ["christmas-tree", "human"],
+    "output": "santa",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0505",
+    "inputs": ["king", "snow"],
+    "output": "santa",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0506",
+    "inputs": ["christmas-tree", "love"],
+    "output": "gift",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0507",
+    "inputs": ["love", "paper"],
+    "output": "gift",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0508",
+    "inputs": ["cake", "music"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0509",
+    "inputs": ["fireworks", "human"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0510",
+    "inputs": ["air", "cake"],
+    "output": "balloon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0511",
+    "inputs": ["air", "boat"],
+    "output": "hot-air-balloon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0512",
+    "inputs": ["fire", "kite"],
+    "output": "hot-air-balloon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0513",
+    "inputs": ["city", "lake"],
+    "output": "bridge",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0514",
+    "inputs": ["city", "sea"],
+    "output": "bridge",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0515",
+    "inputs": ["skyscraper", "water"],
+    "output": "bridge",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0516",
+    "inputs": ["camp", "house"],
+    "output": "tent",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0517",
+    "inputs": ["camp", "rain"],
+    "output": "tent",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0518",
+    "inputs": ["camp", "tool"],
+    "output": "tent",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0519",
+    "inputs": ["camp", "fire"],
+    "output": "campfire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0520",
+    "inputs": ["camp", "wood"],
+    "output": "campfire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0521",
+    "inputs": ["beach", "light-bulb"],
+    "output": "lighthouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0522",
+    "inputs": ["light-bulb", "sea"],
+    "output": "lighthouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0523",
+    "inputs": ["house", "sea"],
+    "output": "lighthouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0524",
+    "inputs": ["house", "wedding"],
+    "output": "church",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0525",
+    "inputs": ["book", "castle"],
+    "output": "church",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0526",
+    "inputs": ["art", "stone"],
+    "output": "statue",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0527",
+    "inputs": ["king", "metal"],
+    "output": "statue",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0528",
+    "inputs": ["castle", "desert"],
+    "output": "pyramid",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0529",
+    "inputs": ["desert", "house"],
+    "output": "pyramid",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0530",
+    "inputs": ["desert", "skeleton"],
+    "output": "pyramid",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0531",
+    "inputs": ["art", "house"],
+    "output": "museum",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0532",
+    "inputs": ["dinosaur", "house"],
+    "output": "museum",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0533",
+    "inputs": ["art", "city"],
+    "output": "museum",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0534",
+    "inputs": ["city", "robot"],
+    "output": "factory",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0535",
+    "inputs": ["house", "robot"],
+    "output": "factory",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0536",
+    "inputs": ["coal", "house"],
+    "output": "factory",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0537",
+    "inputs": ["house", "metal"],
+    "output": "factory",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0538",
+    "inputs": ["gold", "house"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0539",
+    "inputs": ["house", "treasure"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0540",
+    "inputs": ["city", "gold"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0541",
+    "inputs": ["city", "house"],
+    "output": "hotel",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0544",
+    "inputs": ["house", "tool"],
+    "output": "chair",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0545",
+    "inputs": ["castle", "wood"],
+    "output": "door",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0546",
+    "inputs": ["gold", "tool"],
+    "output": "key",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0547",
+    "inputs": ["metal", "treasure"],
+    "output": "key",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0548",
+    "inputs": ["castle", "metal"],
+    "output": "key",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0549",
+    "inputs": ["explosion", "metal"],
+    "output": "bomb",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0550",
+    "inputs": ["explosion", "tool"],
+    "output": "bomb",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0551",
+    "inputs": ["axe", "wind"],
+    "output": "bow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0552",
+    "inputs": ["forest", "sword"],
+    "output": "bow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0553",
+    "inputs": ["metal", "ship"],
+    "output": "anchor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0554",
+    "inputs": ["metal", "sea"],
+    "output": "anchor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0555",
+    "inputs": ["boat", "stone"],
+    "output": "anchor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0556",
+    "inputs": ["human", "whale"],
+    "output": "submarine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0557",
+    "inputs": ["ship", "whale"],
+    "output": "submarine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0558",
+    "inputs": ["fish", "metal"],
+    "output": "submarine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0559",
+    "inputs": ["car", "car"],
+    "output": "truck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0560",
+    "inputs": ["car", "house"],
+    "output": "truck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0561",
+    "inputs": ["car", "city"],
+    "output": "bus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0562",
+    "inputs": ["car", "human"],
+    "output": "bus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0563",
+    "inputs": ["bicycle", "metal"],
+    "output": "motorcycle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0564",
+    "inputs": ["bicycle", "energy"],
+    "output": "motorcycle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0565",
+    "inputs": ["bicycle", "car"],
+    "output": "motorcycle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0566",
+    "inputs": ["car", "knight"],
+    "output": "police-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0567",
+    "inputs": ["car", "energy"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0568",
+    "inputs": ["car", "wind"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0569",
+    "inputs": ["car", "lightning"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0570",
+    "inputs": ["surfer", "wheel"],
+    "output": "skateboard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0571",
+    "inputs": ["land", "surfer"],
+    "output": "skateboard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0572",
+    "inputs": ["car", "light-bulb"],
+    "output": "traffic-light",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0573",
+    "inputs": ["city", "light-bulb"],
+    "output": "traffic-light",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0574",
+    "inputs": ["electricity", "electricity"],
+    "output": "battery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0575",
+    "inputs": ["electricity", "pottery"],
+    "output": "battery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0576",
+    "inputs": ["computer", "tool"],
+    "output": "phone",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0577",
+    "inputs": ["art", "computer"],
+    "output": "camera",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0578",
+    "inputs": ["light-bulb", "mirror"],
+    "output": "camera",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0579",
+    "inputs": ["computer", "music"],
+    "output": "headphones",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0580",
+    "inputs": ["electricity", "stone"],
+    "output": "magnet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0581",
+    "inputs": ["earth", "metal"],
+    "output": "magnet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0582",
+    "inputs": ["glasses", "scientist"],
+    "output": "microscope",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0583",
+    "inputs": ["glass", "life"],
+    "output": "microscope",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0584",
+    "inputs": ["scientist", "telescope"],
+    "output": "microscope",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0585",
+    "inputs": ["hourglass", "milk"],
+    "output": "bacteria",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0586",
+    "inputs": ["dust", "life"],
+    "output": "bacteria",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0587",
+    "inputs": ["gold", "paper"],
+    "output": "money",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0588",
+    "inputs": ["city", "paper"],
+    "output": "newspaper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0589",
+    "inputs": ["paper", "village"],
+    "output": "newspaper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0590",
+    "inputs": ["human", "paper"],
+    "output": "letter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0591",
+    "inputs": ["bird", "paper"],
+    "output": "letter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0592",
+    "inputs": ["paper", "tool"],
+    "output": "pencil",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0593",
+    "inputs": ["coal", "paper"],
+    "output": "pencil",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0594",
+    "inputs": ["land", "paper"],
+    "output": "map",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0595",
+    "inputs": ["earth", "paper"],
+    "output": "map",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0596",
+    "inputs": ["paper", "pirate"],
+    "output": "map",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0597",
+    "inputs": ["castle", "game"],
+    "output": "chess",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0598",
+    "inputs": ["game", "king"],
+    "output": "chess",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0599",
+    "inputs": ["knight", "knight"],
+    "output": "chess",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0600",
+    "inputs": ["game", "stone"],
+    "output": "dice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0601",
+    "inputs": ["game", "game"],
+    "output": "dice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0602",
+    "inputs": ["game", "paper"],
+    "output": "puzzle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0603",
+    "inputs": ["art", "game"],
+    "output": "puzzle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0604",
+    "inputs": ["animal", "game"],
+    "output": "soccer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0605",
+    "inputs": ["game", "sky"],
+    "output": "basketball",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0606",
+    "inputs": ["game", "wheel"],
+    "output": "basketball",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0607",
+    "inputs": ["game", "gold"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0608",
+    "inputs": ["crown", "game"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0609",
+    "inputs": ["gold", "surfer"],
+    "output": "medal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0610",
+    "inputs": ["bicycle", "gold"],
+    "output": "medal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0611",
+    "inputs": ["snow", "wood"],
+    "output": "ski",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0612",
+    "inputs": ["mountain", "surfer"],
+    "output": "ski",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0614",
+    "inputs": ["ice", "metal"],
+    "output": "ice-skate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0615",
+    "inputs": ["human", "umbrella"],
+    "output": "hat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0616",
+    "inputs": ["cow", "tool"],
+    "output": "boots",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0617",
+    "inputs": ["camel", "tool"],
+    "output": "boots",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0618",
+    "inputs": ["lake", "wind"],
+    "output": "bubbles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0619",
+    "inputs": ["air", "lake"],
+    "output": "bubbles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0620",
+    "inputs": ["hot-spring", "tool"],
+    "output": "soap",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0621",
+    "inputs": ["bacon", "water"],
+    "output": "soap",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0622",
+    "inputs": ["hot-spring", "house"],
+    "output": "bath",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0623",
+    "inputs": ["house", "water"],
+    "output": "bath",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0624",
+    "inputs": ["house", "mud"],
+    "output": "toilet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0625",
+    "inputs": ["dust", "tool"],
+    "output": "broom",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0626",
+    "inputs": ["dust", "wood"],
+    "output": "broom",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0627",
+    "inputs": ["metal", "wizard"],
+    "output": "cauldron",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0628",
+    "inputs": ["glass", "wizard"],
+    "output": "potion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0629",
+    "inputs": ["glass", "magic-wand"],
+    "output": "potion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0630",
+    "inputs": ["diamond", "wizard"],
+    "output": "crystal-ball",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0631",
+    "inputs": ["galaxy", "glass"],
+    "output": "crystal-ball",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0632",
+    "inputs": ["skeleton", "stone"],
+    "output": "grave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0633",
+    "inputs": ["earth", "skeleton"],
+    "output": "grave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0634",
+    "inputs": ["land", "skeleton"],
+    "output": "grave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0635",
+    "inputs": ["skeleton", "wood"],
+    "output": "coffin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0637",
+    "inputs": ["human", "zombie"],
+    "output": "brain",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0638",
+    "inputs": ["axe", "love"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0639",
+    "inputs": ["love", "sword"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0640",
+    "inputs": ["love", "skeleton"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0641",
+    "inputs": ["bird", "wedding"],
+    "output": "peace",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0642",
+    "inputs": ["love", "love"],
+    "output": "peace",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0643",
+    "inputs": ["ghost", "human"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0644",
+    "inputs": ["human", "monkey"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0645",
+    "inputs": ["cat", "internet"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0646",
+    "inputs": ["cloud", "honey"],
+    "output": "cotton-candy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0647",
+    "inputs": ["mountain", "train"],
+    "output": "roller-coaster",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0648",
+    "inputs": ["dragon", "train"],
+    "output": "roller-coaster",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0649",
+    "inputs": ["human", "mountain"],
+    "output": "yoga",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0650",
+    "inputs": ["cactus", "water"],
+    "output": "flower",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0653",
+    "inputs": ["crocodile", "fire"],
+    "output": "boots",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0656",
+    "inputs": ["chicken", "chicken"],
+    "output": "egg",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0657",
+    "inputs": ["chicken", "fire"],
+    "output": "burger",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0658",
+    "inputs": ["penguin", "penguin"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0659",
+    "inputs": ["dog", "dog"],
+    "output": "wolf",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0661",
+    "inputs": ["dog", "love"],
+    "output": "family",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0662",
+    "inputs": ["camel", "water"],
+    "output": "horse",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0664",
+    "inputs": ["love", "unicorn"],
+    "output": "rainbow",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0665",
+    "inputs": ["eagle", "lion"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0666",
+    "inputs": ["dragon", "egg"],
+    "output": "dinosaur",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0667",
+    "inputs": ["comet", "dinosaur"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0668",
+    "inputs": ["dragon", "gold"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0669",
+    "inputs": ["dragon", "knight"],
+    "output": "king",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0670",
+    "inputs": ["castle", "dragon"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0672",
+    "inputs": ["dragon", "water"],
+    "output": "steam",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0673",
+    "inputs": ["robot", "robot"],
+    "output": "factory",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0675",
+    "inputs": ["alien", "cow"],
+    "output": "ufo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0676",
+    "inputs": ["alien", "human"],
+    "output": "astronaut",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0678",
+    "inputs": ["astronaut", "planet"],
+    "output": "alien",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0680",
+    "inputs": ["city", "train"],
+    "output": "bridge",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0681",
+    "inputs": ["land", "tractor"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0682",
+    "inputs": ["tractor", "wheat"],
+    "output": "bread",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0683",
+    "inputs": ["fire", "forest"],
+    "output": "coal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0684",
+    "inputs": ["fire", "paper"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0686",
+    "inputs": ["fairy", "tree"],
+    "output": "elf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0687",
+    "inputs": ["fairy", "forest"],
+    "output": "elf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0688",
+    "inputs": ["ghost", "house"],
+    "output": "grave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0689",
+    "inputs": ["city", "zombie"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0690",
+    "inputs": ["pirate", "skeleton"],
+    "output": "ghost",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0691",
+    "inputs": ["life", "teddy-bear"],
+    "output": "bear",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0692",
+    "inputs": ["rose", "water"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0693",
+    "inputs": ["human", "rose"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0694",
+    "inputs": ["tool", "treasure"],
+    "output": "key",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0695",
+    "inputs": ["storm", "umbrella"],
+    "output": "lightning",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0697",
+    "inputs": ["plant", "pottery"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0698",
+    "inputs": ["human", "mirror"],
+    "output": "art",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0699",
+    "inputs": ["book", "glasses"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0701",
+    "inputs": ["bear", "camp"],
+    "output": "honey",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0702",
+    "inputs": ["computer", "library"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0703",
+    "inputs": ["cake", "candle"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0704",
+    "inputs": ["ice-cream", "sun"],
+    "output": "milk",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0705",
+    "inputs": ["cat", "sushi"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0706",
+    "inputs": ["apple", "human"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0707",
+    "inputs": ["apple", "computer"],
+    "output": "phone",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0708",
+    "inputs": ["human", "tea"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0709",
+    "inputs": ["milk", "tea"],
+    "output": "chocolate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0710",
+    "inputs": ["coconut", "water"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0711",
+    "inputs": ["coconut", "tool"],
+    "output": "milk",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0713",
+    "inputs": ["kite", "storm"],
+    "output": "electricity",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0714",
+    "inputs": ["kite", "lightning"],
+    "output": "electricity",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0715",
+    "inputs": ["human", "magic-wand"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0717",
+    "inputs": ["horse", "magic-wand"],
+    "output": "unicorn",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0718",
+    "inputs": ["fish", "magic-wand"],
+    "output": "mermaid",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0719",
+    "inputs": ["bird", "magic-wand"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0720",
+    "inputs": ["lizard", "wizard"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0721",
+    "inputs": ["computer", "monkey"],
+    "output": "game",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0723",
+    "inputs": ["monkey", "tool"],
+    "output": "human",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0724",
+    "inputs": ["monkey", "rocket"],
+    "output": "astronaut",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0725",
+    "inputs": ["beach", "whale"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0726",
+    "inputs": ["whale", "wood"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0727",
+    "inputs": ["crab", "gold"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0728",
+    "inputs": ["human", "shark"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0729",
+    "inputs": ["shark", "tornado"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0730",
+    "inputs": ["shark", "surfer"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0731",
+    "inputs": ["cake", "wedding"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0732",
+    "inputs": ["king", "king"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0733",
+    "inputs": ["human", "king"],
+    "output": "knight",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0734",
+    "inputs": ["king", "love"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0735",
+    "inputs": ["pirate", "sea"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0736",
+    "inputs": ["pirate", "pirate"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0738",
+    "inputs": ["tool", "window"],
+    "output": "glass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0739",
+    "inputs": ["human", "light-bulb"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0741",
+    "inputs": ["light-bulb", "star"],
+    "output": "sun",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0742",
+    "inputs": ["human", "internet"],
+    "output": "computer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0743",
+    "inputs": ["internet", "love"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0744",
+    "inputs": ["scientist", "scientist"],
+    "output": "rocket",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0745",
+    "inputs": ["energy", "scientist"],
+    "output": "electricity",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0747",
+    "inputs": ["human", "rock-and-roll"],
+    "output": "musician",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0748",
+    "inputs": ["city", "rock-and-roll"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0749",
+    "inputs": ["fire", "village"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0750",
+    "inputs": ["king", "village"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0751",
+    "inputs": ["land", "village"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0752",
+    "inputs": ["book", "owl"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0754",
+    "inputs": ["honey", "water"],
+    "output": "beer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0755",
+    "inputs": ["wood", "wood"],
+    "output": "house",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0756",
+    "inputs": ["tree", "wind"],
+    "output": "paper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0757",
+    "inputs": ["sand", "water"],
+    "output": "beach",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0759",
+    "inputs": ["snow", "tree"],
+    "output": "christmas-tree",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0760",
+    "inputs": ["house", "snow"],
+    "output": "camp",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0761",
+    "inputs": ["ice", "sun"],
+    "output": "lake",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0765",
+    "inputs": ["planet", "sun"],
+    "output": "galaxy",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0766",
+    "inputs": ["sun", "sun"],
+    "output": "star",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0770",
+    "inputs": ["lava", "lava"],
+    "output": "volcano",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0772",
+    "inputs": ["dinosaur", "volcano"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0773",
+    "inputs": ["house", "tornado"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0775",
+    "inputs": ["wind", "wood"],
+    "output": "boat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0776",
+    "inputs": ["water", "wheel"],
+    "output": "mill",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0777",
+    "inputs": ["land", "wheel"],
+    "output": "car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0778",
+    "inputs": ["coal", "water"],
+    "output": "steam",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0779",
+    "inputs": ["coal", "snow"],
+    "output": "snowman",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0780",
+    "inputs": ["diamond", "human"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0781",
+    "inputs": ["metal", "metal"],
+    "output": "tool",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0782",
+    "inputs": ["metal", "water"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0783",
+    "inputs": ["gold", "king"],
+    "output": "crown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0784",
+    "inputs": ["gold", "stone"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0785",
+    "inputs": ["stone", "sword"],
+    "output": "king",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0786",
+    "inputs": ["dragon", "sword"],
+    "output": "knight",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0787",
+    "inputs": ["axe", "human"],
+    "output": "firefighter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0788",
+    "inputs": ["panda", "plant"],
+    "output": "bamboo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0789",
+    "inputs": ["grass", "tree"],
+    "output": "bamboo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0790",
+    "inputs": ["grass", "hourglass"],
+    "output": "wine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0791",
+    "inputs": ["glass", "vine"],
+    "output": "wine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0792",
+    "inputs": ["lemon", "water"],
+    "output": "lemonade",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0793",
+    "inputs": ["ice", "lemon"],
+    "output": "lemonade",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0794",
+    "inputs": ["corn", "fire"],
+    "output": "popcorn",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0795",
+    "inputs": ["corn", "explosion"],
+    "output": "popcorn",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0796",
+    "inputs": ["fire", "potato"],
+    "output": "fries",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0797",
+    "inputs": ["axe", "potato"],
+    "output": "fries",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0798",
+    "inputs": ["plant", "rabbit"],
+    "output": "carrot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0799",
+    "inputs": ["fire", "salad"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0800",
+    "inputs": ["soup", "wheat"],
+    "output": "noodles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0801",
+    "inputs": ["egg", "soup"],
+    "output": "noodles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0802",
+    "inputs": ["bread", "soup"],
+    "output": "noodles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0803",
+    "inputs": ["fire", "rice"],
+    "output": "curry",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0804",
+    "inputs": ["rice", "soup"],
+    "output": "curry",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0805",
+    "inputs": ["corn", "cow"],
+    "output": "taco",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0806",
+    "inputs": ["bread", "corn"],
+    "output": "taco",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0807",
+    "inputs": ["coffee", "milk"],
+    "output": "chocolate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0808",
+    "inputs": ["chocolate", "wheat"],
+    "output": "cookie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0809",
+    "inputs": ["bread", "chocolate"],
+    "output": "cookie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0810",
+    "inputs": ["lizard", "swamp"],
+    "output": "snake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0811",
+    "inputs": ["sand", "shell"],
+    "output": "pearl",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0813",
+    "inputs": ["animal", "shell"],
+    "output": "snail",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0814",
+    "inputs": ["garden", "shell"],
+    "output": "snail",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0816",
+    "inputs": ["spider", "tree"],
+    "output": "web",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0817",
+    "inputs": ["house", "spider"],
+    "output": "web",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0818",
+    "inputs": ["spider", "spider"],
+    "output": "web",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0819",
+    "inputs": ["desert", "spider"],
+    "output": "scorpion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0820",
+    "inputs": ["sand", "spider"],
+    "output": "scorpion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0821",
+    "inputs": ["bird", "cave"],
+    "output": "bat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0822",
+    "inputs": ["animal", "grass"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0823",
+    "inputs": ["mountain", "sheep"],
+    "output": "goat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0824",
+    "inputs": ["bear", "iceberg"],
+    "output": "polar-bear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0825",
+    "inputs": ["mountain", "mouse"],
+    "output": "elephant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0826",
+    "inputs": ["cat", "jungle"],
+    "output": "tiger",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0827",
+    "inputs": ["bird", "jungle"],
+    "output": "parrot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0828",
+    "inputs": ["baby", "human"],
+    "output": "family",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0829",
+    "inputs": ["baby", "house"],
+    "output": "family",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0830",
+    "inputs": ["baby", "book"],
+    "output": "school",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0831",
+    "inputs": ["city", "doctor"],
+    "output": "hospital",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0832",
+    "inputs": ["doctor", "house"],
+    "output": "hospital",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0833",
+    "inputs": ["human", "medicine"],
+    "output": "doctor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0834",
+    "inputs": ["grass", "scientist"],
+    "output": "medicine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0835",
+    "inputs": ["human", "soup"],
+    "output": "chef",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0836",
+    "inputs": ["chef", "house"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0837",
+    "inputs": ["chef", "city"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0838",
+    "inputs": ["musician", "musician"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0839",
+    "inputs": ["musician", "rock-and-roll"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0841",
+    "inputs": ["bat", "human"],
+    "output": "vampire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0842",
+    "inputs": ["bat", "castle"],
+    "output": "vampire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0843",
+    "inputs": ["bridge", "human"],
+    "output": "troll",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0844",
+    "inputs": ["gift", "human"],
+    "output": "santa",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0845",
+    "inputs": ["love", "santa"],
+    "output": "gift",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0846",
+    "inputs": ["balloon", "cake"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0847",
+    "inputs": ["air", "party"],
+    "output": "balloon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0848",
+    "inputs": ["balloon", "fire"],
+    "output": "hot-air-balloon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0849",
+    "inputs": ["cake", "campfire"],
+    "output": "marshmallow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0850",
+    "inputs": ["campfire", "cloud"],
+    "output": "marshmallow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0851",
+    "inputs": ["library", "statue"],
+    "output": "museum",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0855",
+    "inputs": ["human", "sheep"],
+    "output": "sleep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0856",
+    "inputs": ["house", "key"],
+    "output": "door",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0857",
+    "inputs": ["key", "metal"],
+    "output": "lock",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0858",
+    "inputs": ["key", "key"],
+    "output": "lock",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0859",
+    "inputs": ["car", "school"],
+    "output": "bus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0860",
+    "inputs": ["car", "doctor"],
+    "output": "ambulance",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0862",
+    "inputs": ["battery", "computer"],
+    "output": "phone",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0863",
+    "inputs": ["battery", "internet"],
+    "output": "phone",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0864",
+    "inputs": ["camera", "time"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0865",
+    "inputs": ["art", "camera"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0866",
+    "inputs": ["computer", "film"],
+    "output": "television",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0867",
+    "inputs": ["electricity", "film"],
+    "output": "television",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0868",
+    "inputs": ["music", "phone"],
+    "output": "headphones",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0869",
+    "inputs": ["life", "microscope"],
+    "output": "bacteria",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0870",
+    "inputs": ["bank", "paper"],
+    "output": "money",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0871",
+    "inputs": ["magnet", "map"],
+    "output": "compass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0872",
+    "inputs": ["magnet", "ship"],
+    "output": "compass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0873",
+    "inputs": ["hourglass", "magnet"],
+    "output": "compass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0874",
+    "inputs": ["game", "grass"],
+    "output": "soccer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0875",
+    "inputs": ["gold", "soccer"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0876",
+    "inputs": ["blizzard", "human"],
+    "output": "ski",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0877",
+    "inputs": ["magic-wand", "rabbit"],
+    "output": "hat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0878",
+    "inputs": ["rabbit", "wizard"],
+    "output": "hat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0879",
+    "inputs": ["sheep", "tool"],
+    "output": "shirt",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0880",
+    "inputs": ["sheep", "snow"],
+    "output": "scarf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0881",
+    "inputs": ["sheep", "wind"],
+    "output": "scarf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0882",
+    "inputs": ["air", "soap"],
+    "output": "bubbles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0883",
+    "inputs": ["soap", "water"],
+    "output": "bath",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0884",
+    "inputs": ["bath", "house"],
+    "output": "toilet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0885",
+    "inputs": ["grass", "wood"],
+    "output": "broom",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0886",
+    "inputs": ["metal", "soup"],
+    "output": "cauldron",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0887",
+    "inputs": ["cauldron", "water"],
+    "output": "potion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0888",
+    "inputs": ["genie", "glass"],
+    "output": "crystal-ball",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0889",
+    "inputs": ["potion", "skeleton"],
+    "output": "poison",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0890",
+    "inputs": ["potion", "snake"],
+    "output": "poison",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0891",
+    "inputs": ["mushroom", "snake"],
+    "output": "poison",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0892",
+    "inputs": ["bird", "church"],
+    "output": "peace",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0893",
+    "inputs": ["human", "spider"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0894",
+    "inputs": ["chocolate", "cloud"],
+    "output": "cotton-candy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0895",
+    "inputs": ["party", "train"],
+    "output": "roller-coaster",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0896",
+    "inputs": ["lion", "tent"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0897",
+    "inputs": ["art", "laughter"],
+    "output": "clown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0898",
+    "inputs": ["human", "time"],
+    "output": "runner",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0899",
+    "inputs": ["energy", "soccer"],
+    "output": "runner",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0900",
+    "inputs": ["human", "peace"],
+    "output": "yoga",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0901",
+    "inputs": ["human", "waterfall"],
+    "output": "yoga",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0902",
+    "inputs": ["rice", "sushi"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0903",
+    "inputs": ["magic-wand", "pumpkin"],
+    "output": "car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0904",
+    "inputs": ["church", "window"],
+    "output": "art",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0906",
+    "inputs": ["plant", "wine"],
+    "output": "vine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0907",
+    "inputs": ["bird", "vampire"],
+    "output": "bat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0908",
+    "inputs": ["car", "hospital"],
+    "output": "ambulance",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0909",
+    "inputs": ["art", "popcorn"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0910",
+    "inputs": ["shirt", "snow"],
+    "output": "scarf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0911",
+    "inputs": ["flower", "shirt"],
+    "output": "dress",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0912",
+    "inputs": ["crown", "shirt"],
+    "output": "dress",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0913",
+    "inputs": ["shirt", "wedding"],
+    "output": "dress",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0914",
+    "inputs": ["beach", "shirt"],
+    "output": "bikini",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0915",
+    "inputs": ["sea", "shirt"],
+    "output": "bikini",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0916",
+    "inputs": ["vampire", "wood"],
+    "output": "coffin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0917",
+    "inputs": ["human", "vampire"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0918",
+    "inputs": ["elephant", "tent"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0919",
+    "inputs": ["elephant", "human"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0920",
+    "inputs": ["circus", "human"],
+    "output": "clown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0921",
+    "inputs": ["helicopter", "hospital"],
+    "output": "ambulance",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0922",
+    "inputs": ["mirror", "vampire"],
+    "output": "ghost",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0924",
+    "inputs": ["fish", "wood"],
+    "output": "fishing-rod",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0926",
+    "inputs": ["bow", "fish"],
+    "output": "fishing-rod",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0928",
+    "inputs": ["bird", "wood"],
+    "output": "nest",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0929",
+    "inputs": ["egg", "tree"],
+    "output": "nest",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0930",
+    "inputs": ["bird", "grass"],
+    "output": "nest",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0931",
+    "inputs": ["ice-cream", "milk"],
+    "output": "milkshake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0932",
+    "inputs": ["milk", "strawberry"],
+    "output": "milkshake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0933",
+    "inputs": ["banana", "milk"],
+    "output": "milkshake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0934",
+    "inputs": ["house", "tree"],
+    "output": "treehouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0935",
+    "inputs": ["forest", "house"],
+    "output": "treehouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0936",
+    "inputs": ["airplane", "house"],
+    "output": "airport",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0937",
+    "inputs": ["airplane", "city"],
+    "output": "airport",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0938",
+    "inputs": ["airplane", "land"],
+    "output": "airport",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0939",
+    "inputs": ["animal", "city"],
+    "output": "zoo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0940",
+    "inputs": ["animal", "tent"],
+    "output": "zoo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0941",
+    "inputs": ["giraffe", "tiger"],
+    "output": "zoo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0942",
+    "inputs": ["animal", "door"],
+    "output": "zoo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0943",
+    "inputs": ["bread", "house"],
+    "output": "bakery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0944",
+    "inputs": ["cake", "house"],
+    "output": "bakery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0945",
+    "inputs": ["bread", "chef"],
+    "output": "bakery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0946",
+    "inputs": ["bread", "city"],
+    "output": "bakery",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0947",
+    "inputs": ["castle", "sand"],
+    "output": "sandcastle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0948",
+    "inputs": ["beach", "castle"],
+    "output": "sandcastle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0949",
+    "inputs": ["beach", "tool"],
+    "output": "sandcastle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0950",
+    "inputs": ["fishing-rod", "water"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0951",
+    "inputs": ["fishing-rod", "sea"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0952",
+    "inputs": ["fishing-rod", "lake"],
+    "output": "fish",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0953",
+    "inputs": ["egg", "nest"],
+    "output": "bird",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0954",
+    "inputs": ["nest", "wood"],
+    "output": "treehouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0955",
+    "inputs": ["airport", "human"],
+    "output": "airplane",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0956",
+    "inputs": ["bread", "butter"],
+    "output": "sandwich",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0957",
+    "inputs": ["bread", "burger"],
+    "output": "sandwich",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0958",
+    "inputs": ["banana", "water"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0959",
+    "inputs": ["carrot", "water"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0960",
+    "inputs": ["strawberry", "water"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0961",
+    "inputs": ["carrot", "tool"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0962",
+    "inputs": ["banana", "tool"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0963",
+    "inputs": ["strawberry", "tool"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0964",
+    "inputs": ["glass", "strawberry"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0965",
+    "inputs": ["butter", "wheat"],
+    "output": "cookie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0966",
+    "inputs": ["cookie", "wheat"],
+    "output": "cake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0967",
+    "inputs": ["strawberry", "wheat"],
+    "output": "pie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0968",
+    "inputs": ["banana", "wheat"],
+    "output": "pancakes",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0969",
+    "inputs": ["bacon", "fried-egg"],
+    "output": "sandwich",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0970",
+    "inputs": ["fried-egg", "soup"],
+    "output": "noodles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0971",
+    "inputs": ["curry", "wheat"],
+    "output": "noodles",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0972",
+    "inputs": ["juice", "milk"],
+    "output": "milkshake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0973",
+    "inputs": ["cookie", "milk"],
+    "output": "milkshake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0974",
+    "inputs": ["burger", "fries"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0975",
+    "inputs": ["burger", "city"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0976",
+    "inputs": ["city", "hot-dog"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0977",
+    "inputs": ["city", "taco"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0978",
+    "inputs": ["house", "noodles"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0979",
+    "inputs": ["fries", "salt"],
+    "output": "potato",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0980",
+    "inputs": ["carrot", "fire"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0981",
+    "inputs": ["carrot", "potato"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0982",
+    "inputs": ["curry", "water"],
+    "output": "soup",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0983",
+    "inputs": ["juice", "tree"],
+    "output": "apple",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0984",
+    "inputs": ["ice", "juice"],
+    "output": "ice-cream",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0985",
+    "inputs": ["beer", "human"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0986",
+    "inputs": ["wine", "wine"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0987",
+    "inputs": ["coffee", "donut"],
+    "output": "police-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0988",
+    "inputs": ["bacon", "wheat"],
+    "output": "pizza",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0989",
+    "inputs": ["butter", "fire"],
+    "output": "candle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0990",
+    "inputs": ["animal", "bamboo"],
+    "output": "panda",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0991",
+    "inputs": ["animal", "banana"],
+    "output": "monkey",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0992",
+    "inputs": ["animal", "carrot"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0993",
+    "inputs": ["chicken", "goat"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0994",
+    "inputs": ["cow", "sheep"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0995",
+    "inputs": ["pig", "sheep"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0996",
+    "inputs": ["farm", "water"],
+    "output": "wheat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0997",
+    "inputs": ["farm", "plant"],
+    "output": "corn",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0998",
+    "inputs": ["animal", "farm"],
+    "output": "cow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0999",
+    "inputs": ["ant", "earth"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1000",
+    "inputs": ["ant", "honey"],
+    "output": "bee",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1001",
+    "inputs": ["king", "scorpion"],
+    "output": "crown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1002",
+    "inputs": ["salt", "snail"],
+    "output": "water",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1003",
+    "inputs": ["sea", "turtle"],
+    "output": "beach",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1004",
+    "inputs": ["octopus", "paper"],
+    "output": "letter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1005",
+    "inputs": ["circus", "seal"],
+    "output": "clown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1006",
+    "inputs": ["polar-bear", "sun"],
+    "output": "bear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1007",
+    "inputs": ["circus", "tiger"],
+    "output": "lion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1008",
+    "inputs": ["dog", "fox"],
+    "output": "wolf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1009",
+    "inputs": ["goat", "milk"],
+    "output": "cheese",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1010",
+    "inputs": ["scarf", "sheep"],
+    "output": "hat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1011",
+    "inputs": ["giraffe", "tent"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1012",
+    "inputs": ["tent", "tiger"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1013",
+    "inputs": ["bear", "tent"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1014",
+    "inputs": ["clown", "tent"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1015",
+    "inputs": ["circus", "clown"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1016",
+    "inputs": ["clown", "human"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1017",
+    "inputs": ["clown", "party"],
+    "output": "balloon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1018",
+    "inputs": ["black-hole", "star"],
+    "output": "galaxy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1019",
+    "inputs": ["earth", "shooting-star"],
+    "output": "comet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1020",
+    "inputs": ["house", "satellite"],
+    "output": "television",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1021",
+    "inputs": ["computer", "satellite"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1022",
+    "inputs": ["phone", "satellite"],
+    "output": "compass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1023",
+    "inputs": ["map", "satellite"],
+    "output": "compass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1024",
+    "inputs": ["car", "satellite"],
+    "output": "map",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1025",
+    "inputs": ["artist", "house"],
+    "output": "museum",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1026",
+    "inputs": ["artist", "paper"],
+    "output": "art",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1027",
+    "inputs": ["paper", "pencil"],
+    "output": "letter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1028",
+    "inputs": ["human", "pencil"],
+    "output": "artist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1029",
+    "inputs": ["letter", "love"],
+    "output": "rose",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1030",
+    "inputs": ["city", "letter"],
+    "output": "newspaper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1031",
+    "inputs": ["fire", "newspaper"],
+    "output": "coal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1032",
+    "inputs": ["city", "money"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1033",
+    "inputs": ["house", "money"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1034",
+    "inputs": ["car", "money"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1035",
+    "inputs": ["metal", "money"],
+    "output": "gold",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1036",
+    "inputs": ["gold", "lock"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1037",
+    "inputs": ["lock", "tool"],
+    "output": "key",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1038",
+    "inputs": ["door", "key"],
+    "output": "house",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1039",
+    "inputs": ["door", "lock"],
+    "output": "key",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1040",
+    "inputs": ["bomb", "city"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1041",
+    "inputs": ["bomb", "house"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1042",
+    "inputs": ["bomb", "mountain"],
+    "output": "cave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1043",
+    "inputs": ["bomb", "human"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1044",
+    "inputs": ["bomb", "fire"],
+    "output": "explosion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1045",
+    "inputs": ["bomb", "energy"],
+    "output": "explosion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1046",
+    "inputs": ["bow", "human"],
+    "output": "knight",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1047",
+    "inputs": ["bow", "sword"],
+    "output": "knight",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1048",
+    "inputs": ["bow", "forest"],
+    "output": "elf",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1049",
+    "inputs": ["bow", "love"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1050",
+    "inputs": ["anchor", "sea"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1051",
+    "inputs": ["anchor", "boat"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1052",
+    "inputs": ["submarine", "volcano"],
+    "output": "explosion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1053",
+    "inputs": ["city", "submarine"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1054",
+    "inputs": ["compass", "human"],
+    "output": "pirate",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1055",
+    "inputs": ["boat", "compass"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1056",
+    "inputs": ["compass", "map"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1057",
+    "inputs": ["chess", "king"],
+    "output": "crown",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1058",
+    "inputs": ["chess", "computer"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1059",
+    "inputs": ["dice", "money"],
+    "output": "game",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1060",
+    "inputs": ["human", "puzzle"],
+    "output": "brain",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1061",
+    "inputs": ["basketball", "human"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1062",
+    "inputs": ["human", "trophy"],
+    "output": "king",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1063",
+    "inputs": ["fire", "truck"],
+    "output": "fire-truck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1064",
+    "inputs": ["farmer", "truck"],
+    "output": "tractor",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1065",
+    "inputs": ["ice-cream", "truck"],
+    "output": "ice-cream",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1066",
+    "inputs": ["bus", "school"],
+    "output": "book",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1067",
+    "inputs": ["ambulance", "human"],
+    "output": "hospital",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1068",
+    "inputs": ["motorcycle", "wind"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1069",
+    "inputs": ["skateboard", "snow"],
+    "output": "ski",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1070",
+    "inputs": ["ski", "water"],
+    "output": "surfer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1071",
+    "inputs": ["race-car", "race-car"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1072",
+    "inputs": ["car", "traffic-light"],
+    "output": "city",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1073",
+    "inputs": ["bus", "bus"],
+    "output": "city",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1074",
+    "inputs": ["truck", "truck"],
+    "output": "factory",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1075",
+    "inputs": ["car", "firefighter"],
+    "output": "fire-truck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1076",
+    "inputs": ["fire", "firefighter"],
+    "output": "superhero",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1077",
+    "inputs": ["energy", "firefighter"],
+    "output": "superhero",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1078",
+    "inputs": ["metal", "superhero"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1079",
+    "inputs": ["elf", "gift"],
+    "output": "santa",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1080",
+    "inputs": ["elf", "snow"],
+    "output": "santa",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1081",
+    "inputs": ["bridge", "troll"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1082",
+    "inputs": ["human", "poison"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1083",
+    "inputs": ["apple", "poison"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1084",
+    "inputs": ["grave", "human"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1085",
+    "inputs": ["ghost", "grave"],
+    "output": "zombie",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1086",
+    "inputs": ["coffin", "human"],
+    "output": "vampire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1087",
+    "inputs": ["coffin", "land"],
+    "output": "grave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1088",
+    "inputs": ["coffin", "earth"],
+    "output": "grave",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1089",
+    "inputs": ["crystal-ball", "human"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1090",
+    "inputs": ["broom", "wizard"],
+    "output": "magic-wand",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1091",
+    "inputs": ["broom", "human"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1092",
+    "inputs": ["artist", "musician"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1093",
+    "inputs": ["art", "television"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1094",
+    "inputs": ["city", "film"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1095",
+    "inputs": ["headphones", "human"],
+    "output": "music",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1096",
+    "inputs": ["human", "television"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1097",
+    "inputs": ["game", "television"],
+    "output": "computer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1098",
+    "inputs": ["camera", "human"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1099",
+    "inputs": ["hotel", "sea"],
+    "output": "beach",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1100",
+    "inputs": ["boat", "lighthouse"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1101",
+    "inputs": ["dinosaur", "museum"],
+    "output": "skeleton",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1102",
+    "inputs": ["car", "factory"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1103",
+    "inputs": ["factory", "metal"],
+    "output": "car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1104",
+    "inputs": ["mill", "wheat"],
+    "output": "bread",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1105",
+    "inputs": ["scarf", "snow"],
+    "output": "snowman",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1106",
+    "inputs": ["hat", "snow"],
+    "output": "snowman",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1107",
+    "inputs": ["hat", "human"],
+    "output": "wizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1108",
+    "inputs": ["boots", "snow"],
+    "output": "ski",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1109",
+    "inputs": ["dress", "love"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1110",
+    "inputs": ["dress", "ring"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1111",
+    "inputs": ["boots", "crown"],
+    "output": "king",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1112",
+    "inputs": ["mountain", "yoga"],
+    "output": "peace",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1113",
+    "inputs": ["fear", "human"],
+    "output": "ghost",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1114",
+    "inputs": ["brain", "computer"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1115",
+    "inputs": ["brain", "human"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1116",
+    "inputs": ["book", "brain"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1117",
+    "inputs": ["broken-heart", "medicine"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1118",
+    "inputs": ["broken-heart", "music"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1119",
+    "inputs": ["fire", "marshmallow"],
+    "output": "candle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1120",
+    "inputs": ["cotton-candy", "water"],
+    "output": "honey",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1121",
+    "inputs": ["human", "roller-coaster"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1122",
+    "inputs": ["runner", "trophy"],
+    "output": "medal",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1123",
+    "inputs": ["bubbles", "human"],
+    "output": "bath",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1124",
+    "inputs": ["bubbles", "water"],
+    "output": "soap",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1125",
+    "inputs": ["toilet", "water"],
+    "output": "bath",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1126",
+    "inputs": ["pearl", "shell"],
+    "output": "octopus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1127",
+    "inputs": ["gold", "pearl"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1128",
+    "inputs": ["love", "pearl"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1129",
+    "inputs": ["coral", "fish"],
+    "output": "octopus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1130",
+    "inputs": ["city", "tsunami"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1131",
+    "inputs": ["tsunami", "wood"],
+    "output": "ship",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1132",
+    "inputs": ["bacteria", "human"],
+    "output": "medicine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1133",
+    "inputs": ["bacteria", "milk"],
+    "output": "cheese",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1134",
+    "inputs": ["bacteria", "doctor"],
+    "output": "medicine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1143",
+    "inputs": ["city", "water"],
+    "output": "bridge",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1146",
+    "inputs": ["house", "stone"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1151",
+    "inputs": ["glass", "water"],
+    "output": "mirror",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1152",
+    "inputs": ["bread", "fire"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1155",
+    "inputs": ["computer", "duck"],
+    "output": "rubber-duck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1156",
+    "inputs": ["bath", "duck"],
+    "output": "rubber-duck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1157",
+    "inputs": ["duck", "scientist"],
+    "output": "rubber-duck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1158",
+    "inputs": ["duck", "robot"],
+    "output": "rubber-duck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1159",
+    "inputs": ["paper", "school"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1160",
+    "inputs": ["book", "dog"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1161",
+    "inputs": ["pencil", "school"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1162",
+    "inputs": ["brain", "paper"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1163",
+    "inputs": ["coffee", "sleep"],
+    "output": "monday",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1164",
+    "inputs": ["fear", "sun"],
+    "output": "monday",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1165",
+    "inputs": ["coffee", "human"],
+    "output": "monday",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1166",
+    "inputs": ["bus", "human"],
+    "output": "monday",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1167",
+    "inputs": ["hourglass", "school"],
+    "output": "monday",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1168",
+    "inputs": ["ant", "computer"],
+    "output": "bug",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1169",
+    "inputs": ["bee", "computer"],
+    "output": "bug",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1170",
+    "inputs": ["computer", "spider"],
+    "output": "bug",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1172",
+    "inputs": ["human", "phone"],
+    "output": "influencer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1173",
+    "inputs": ["camera", "phone"],
+    "output": "influencer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1174",
+    "inputs": ["cat", "phone"],
+    "output": "influencer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1175",
+    "inputs": ["internet", "king"],
+    "output": "influencer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1176",
+    "inputs": ["internet", "ufo"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1177",
+    "inputs": ["alien", "newspaper"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1178",
+    "inputs": ["human", "pyramid"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1179",
+    "inputs": ["alien", "pyramid"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1180",
+    "inputs": ["brain", "internet"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1181",
+    "inputs": ["cow", "ufo"],
+    "output": "cow-abduction",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1182",
+    "inputs": ["cow", "tornado"],
+    "output": "cow-abduction",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1183",
+    "inputs": ["cow", "rocket"],
+    "output": "cow-abduction",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1184",
+    "inputs": ["money", "money"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1185",
+    "inputs": ["human", "money"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1186",
+    "inputs": ["factory", "money"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1187",
+    "inputs": ["bank", "king"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1188",
+    "inputs": ["human", "motorcycle"],
+    "output": "midlife-crisis",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1189",
+    "inputs": ["family", "race-car"],
+    "output": "midlife-crisis",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1190",
+    "inputs": ["car", "hourglass"],
+    "output": "midlife-crisis",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1191",
+    "inputs": ["human", "race-car"],
+    "output": "midlife-crisis",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1192",
+    "inputs": ["king", "yoga"],
+    "output": "peace",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1193",
+    "inputs": ["gold", "yoga"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1194",
+    "inputs": ["glass", "superhero"],
+    "output": "glasses",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1195",
+    "inputs": ["elf", "glass"],
+    "output": "fishing-rod",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1196",
+    "inputs": ["bomb", "book"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1197",
+    "inputs": ["compass", "love"],
+    "output": "wedding",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1198",
+    "inputs": ["flamingo", "plant"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1199",
+    "inputs": ["giraffe", "tree"],
+    "output": "skyscraper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1200",
+    "inputs": ["giraffe", "stone"],
+    "output": "statue",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1201",
+    "inputs": ["tiger", "volcano"],
+    "output": "dragon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1202",
+    "inputs": ["mountain", "snail"],
+    "output": "hourglass",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1203",
+    "inputs": ["bee", "giraffe"],
+    "output": "lighthouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1204",
+    "inputs": ["electricity", "letter"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1205",
+    "inputs": ["battery", "traffic-light"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1206",
+    "inputs": ["fire", "money"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1207",
+    "inputs": ["bird", "yoga"],
+    "output": "flamingo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1208",
+    "inputs": ["burger", "soup"],
+    "output": "bacteria",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1209",
+    "inputs": ["life", "lock"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1210",
+    "inputs": ["cloud", "fries"],
+    "output": "potato",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1211",
+    "inputs": ["brain", "sun"],
+    "output": "ice-cream",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1212",
+    "inputs": ["lizard", "swan"],
+    "output": "dinosaur",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1213",
+    "inputs": ["knight", "musician"],
+    "output": "guitar",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1214",
+    "inputs": ["chef", "factory"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1215",
+    "inputs": ["computer", "traffic-light"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1216",
+    "inputs": ["strawberry", "wind"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1217",
+    "inputs": ["penguin", "wedding"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1218",
+    "inputs": ["cat", "computer"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1219",
+    "inputs": ["cat", "king"],
+    "output": "lion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1220",
+    "inputs": ["cat", "trophy"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1221",
+    "inputs": ["cat", "christmas-tree"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1222",
+    "inputs": ["cat", "toilet"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1223",
+    "inputs": ["cat", "water"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1224",
+    "inputs": ["cat", "cat"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1225",
+    "inputs": ["dog", "homework"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1226",
+    "inputs": ["dog", "letter"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1227",
+    "inputs": ["dog", "money"],
+    "output": "hot-dog",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1228",
+    "inputs": ["dog", "sandwich"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1229",
+    "inputs": ["dog", "scientist"],
+    "output": "rocket",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1230",
+    "inputs": ["pizza", "pizza"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1231",
+    "inputs": ["computer", "pizza"],
+    "output": "game",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1232",
+    "inputs": ["homework", "pizza"],
+    "output": "school",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1233",
+    "inputs": ["coffee", "scientist"],
+    "output": "rocket",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1234",
+    "inputs": ["coffee", "computer"],
+    "output": "bug",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1235",
+    "inputs": ["coffee", "runner"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1236",
+    "inputs": ["baby", "coffee"],
+    "output": "tornado",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1237",
+    "inputs": ["coffee", "zombie"],
+    "output": "human",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1238",
+    "inputs": ["coffee", "snail"],
+    "output": "ant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1239",
+    "inputs": ["coffee", "monday"],
+    "output": "human",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1240",
+    "inputs": ["monday", "monday"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1241",
+    "inputs": ["cat", "monday"],
+    "output": "lion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1242",
+    "inputs": ["monday", "robot"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1243",
+    "inputs": ["love", "monday"],
+    "output": "sleep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1244",
+    "inputs": ["brain", "zombie"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1245",
+    "inputs": ["restaurant", "zombie"],
+    "output": "brain",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1246",
+    "inputs": ["school", "zombie"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1247",
+    "inputs": ["phone", "zombie"],
+    "output": "influencer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1248",
+    "inputs": ["runner", "zombie"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1249",
+    "inputs": ["sun", "vampire"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1251",
+    "inputs": ["bank", "vampire"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1252",
+    "inputs": ["doctor", "vampire"],
+    "output": "medicine",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1253",
+    "inputs": ["ghost", "music"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1254",
+    "inputs": ["ghost", "shirt"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1255",
+    "inputs": ["ghost", "pizza"],
+    "output": "pumpkin",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1256",
+    "inputs": ["music", "skeleton"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1257",
+    "inputs": ["dog", "skeleton"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1258",
+    "inputs": ["milk", "skeleton"],
+    "output": "human",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1259",
+    "inputs": ["skeleton", "yoga"],
+    "output": "broom",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1260",
+    "inputs": ["computer", "wizard"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1261",
+    "inputs": ["school", "wizard"],
+    "output": "owl",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1262",
+    "inputs": ["train", "wizard"],
+    "output": "school",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1263",
+    "inputs": ["internet", "wizard"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1264",
+    "inputs": ["dragon", "marshmallow"],
+    "output": "campfire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1265",
+    "inputs": ["bank", "dragon"],
+    "output": "treasure",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1266",
+    "inputs": ["dragon", "taco"],
+    "output": "volcano",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1267",
+    "inputs": ["baby", "dragon"],
+    "output": "lizard",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1268",
+    "inputs": ["dragon", "tea"],
+    "output": "party",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1269",
+    "inputs": ["toilet", "unicorn"],
+    "output": "rainbow",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1270",
+    "inputs": ["money", "unicorn"],
+    "output": "bank",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1271",
+    "inputs": ["boots", "mermaid"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1272",
+    "inputs": ["bicycle", "mermaid"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1273",
+    "inputs": ["computer", "pirate"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1274",
+    "inputs": ["internet", "pirate"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1275",
+    "inputs": ["parrot", "pirate"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1276",
+    "inputs": ["music", "pirate"],
+    "output": "internet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1277",
+    "inputs": ["duck", "pirate"],
+    "output": "rubber-duck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1278",
+    "inputs": ["love", "robot"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1279",
+    "inputs": ["robot", "water"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1280",
+    "inputs": ["baby", "robot"],
+    "output": "alien",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1281",
+    "inputs": ["art", "robot"],
+    "output": "artist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1282",
+    "inputs": ["robot", "yoga"],
+    "output": "bug",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1283",
+    "inputs": ["king", "robot"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1284",
+    "inputs": ["alien", "phone"],
+    "output": "satellite",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1285",
+    "inputs": ["alien", "pizza"],
+    "output": "peace",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1287",
+    "inputs": ["alien", "cat"],
+    "output": "king",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1288",
+    "inputs": ["alien", "burger"],
+    "output": "ufo",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1289",
+    "inputs": ["alien", "art"],
+    "output": "wheat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1290",
+    "inputs": ["ufo", "wheat"],
+    "output": "art",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1291",
+    "inputs": ["corn", "ufo"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1292",
+    "inputs": ["banana", "skateboard"],
+    "output": "ambulance",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1293",
+    "inputs": ["banana", "human"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1294",
+    "inputs": ["banana", "phone"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1295",
+    "inputs": ["banana", "race-car"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1296",
+    "inputs": ["banana", "runner"],
+    "output": "ambulance",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1297",
+    "inputs": ["carrot", "snowman"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1298",
+    "inputs": ["party", "snowman"],
+    "output": "lake",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1299",
+    "inputs": ["beach", "snowman"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1300",
+    "inputs": ["internet", "santa"],
+    "output": "truck",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1301",
+    "inputs": ["cookie", "santa"],
+    "output": "gift",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1302",
+    "inputs": ["pig", "santa"],
+    "output": "bacon",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1303",
+    "inputs": ["conspiracy", "santa"],
+    "output": "family",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1304",
+    "inputs": ["taco", "toilet"],
+    "output": "explosion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1305",
+    "inputs": ["curry", "toilet"],
+    "output": "explosion",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1306",
+    "inputs": ["chess", "peacock"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1307",
+    "inputs": ["brain", "chess"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1308",
+    "inputs": ["bank", "dice"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1309",
+    "inputs": ["king", "toilet"],
+    "output": "chair",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1310",
+    "inputs": ["burger", "king"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1311",
+    "inputs": ["chair", "king"],
+    "output": "castle",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1312",
+    "inputs": ["clown", "king"],
+    "output": "chess",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1313",
+    "inputs": ["car", "clown"],
+    "output": "circus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1314",
+    "inputs": ["clown", "school"],
+    "output": "homework",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1315",
+    "inputs": ["bank", "clown"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1317",
+    "inputs": ["flamingo", "flamingo"],
+    "output": "garden",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1318",
+    "inputs": ["coffee", "owl"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1319",
+    "inputs": ["goat", "goat"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1320",
+    "inputs": ["goat", "king"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1321",
+    "inputs": ["goat", "soccer"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1322",
+    "inputs": ["goat", "paper"],
+    "output": "dust",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1323",
+    "inputs": ["bread", "duck"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1324",
+    "inputs": ["duck", "duck"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1325",
+    "inputs": ["duck", "fire"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1326",
+    "inputs": ["guitar", "octopus"],
+    "output": "concert",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1327",
+    "inputs": ["chef", "octopus"],
+    "output": "sushi",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1328",
+    "inputs": ["octopus", "pencil"],
+    "output": "octopus",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1329",
+    "inputs": ["crab", "money"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1330",
+    "inputs": ["crab", "party"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1331",
+    "inputs": ["shark", "shark"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1332",
+    "inputs": ["music", "shark"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1333",
+    "inputs": ["internet", "whale"],
+    "output": "robot",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1334",
+    "inputs": ["dolphin", "scientist"],
+    "output": "human",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1335",
+    "inputs": ["race-car", "turtle"],
+    "output": "rabbit",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1336",
+    "inputs": ["rabbit", "turtle"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1337",
+    "inputs": ["rocket", "turtle"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1338",
+    "inputs": ["rabbit", "rabbit"],
+    "output": "farm",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1339",
+    "inputs": ["computer", "mouse"],
+    "output": "mouse",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1340",
+    "inputs": ["elephant", "mouse"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1341",
+    "inputs": ["chef", "mouse"],
+    "output": "restaurant",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1342",
+    "inputs": ["panda", "panda"],
+    "output": "sleep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1343",
+    "inputs": ["bear", "internet"],
+    "output": "trophy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1344",
+    "inputs": ["baby", "baby"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1346",
+    "inputs": ["baby", "party"],
+    "output": "sleep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1347",
+    "inputs": ["baby", "bank"],
+    "output": "capitalism",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1348",
+    "inputs": ["christmas-tree", "family"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1349",
+    "inputs": ["family", "game"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1350",
+    "inputs": ["car", "family"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1351",
+    "inputs": ["family", "phone"],
+    "output": "sleep",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1352",
+    "inputs": ["ghost", "hotel"],
+    "output": "film",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1353",
+    "inputs": ["donut", "police-car"],
+    "output": "love",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1354",
+    "inputs": ["superhero", "toilet"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1355",
+    "inputs": ["money", "superhero"],
+    "output": "bat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1356",
+    "inputs": ["artist", "money"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1357",
+    "inputs": ["artist", "banana"],
+    "output": "museum",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1358",
+    "inputs": ["banana", "museum"],
+    "output": "money",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1359",
+    "inputs": ["bird", "statue"],
+    "output": "toilet",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1361",
+    "inputs": ["brain", "television"],
+    "output": "potato",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1362",
+    "inputs": ["chair", "human"],
+    "output": "potato",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1363",
+    "inputs": ["human", "potato"],
+    "output": "chair",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1364",
+    "inputs": ["computer", "potato"],
+    "output": "game",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1365",
+    "inputs": ["potato", "potato"],
+    "output": "fries",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1366",
+    "inputs": ["potato", "wizard"],
+    "output": "vampire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1367",
+    "inputs": ["bug", "computer"],
+    "output": "fire",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1368",
+    "inputs": ["bug", "robot"],
+    "output": "fear",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1369",
+    "inputs": ["bug", "scientist"],
+    "output": "coffee",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1370",
+    "inputs": ["bug", "rubber-duck"],
+    "output": "computer",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1371",
+    "inputs": ["king", "rubber-duck"],
+    "output": "bath",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1372",
+    "inputs": ["rubber-duck", "ship"],
+    "output": "tsunami",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1373",
+    "inputs": ["human", "rubber-duck"],
+    "output": "scientist",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1374",
+    "inputs": ["cake", "influencer"],
+    "output": "camera",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1375",
+    "inputs": ["influencer", "influencer"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1376",
+    "inputs": ["beach", "influencer"],
+    "output": "hotel",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1377",
+    "inputs": ["conspiracy", "human"],
+    "output": "hat",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1378",
+    "inputs": ["conspiracy", "scientist"],
+    "output": "broken-heart",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1379",
+    "inputs": ["conspiracy", "conspiracy"],
+    "output": "newspaper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1380",
+    "inputs": ["capitalism", "christmas-tree"],
+    "output": "gift",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1381",
+    "inputs": ["capitalism", "love"],
+    "output": "ring",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1382",
+    "inputs": ["capitalism", "water"],
+    "output": "juice",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1383",
+    "inputs": ["capitalism", "tree"],
+    "output": "paper",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1384",
+    "inputs": ["midlife-crisis", "money"],
+    "output": "race-car",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1385",
+    "inputs": ["guitar", "midlife-crisis"],
+    "output": "rock-and-roll",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1386",
+    "inputs": ["midlife-crisis", "yoga"],
+    "output": "mountain",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1387",
+    "inputs": ["fire", "homework"],
+    "output": "laughter",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1388",
+    "inputs": ["baby", "homework"],
+    "output": "school",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1389",
+    "inputs": ["cow-abduction", "human"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-1390",
+    "inputs": ["cow-abduction", "farmer"],
+    "output": "conspiracy",
+    "origin": "authored",
+    "reviewed": false
+  },
+  {
+    "id": "r-0923",
+    "inputs": ["fish", "tool"],
+    "output": "fishing-rod",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-0927",
+    "inputs": ["bird", "tree"],
+    "output": "nest",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-1136",
+    "inputs": ["cake", "fire"],
+    "output": "candle",
+    "origin": "authored",
+    "reviewed": true
+  },
+  {
+    "id": "r-1137",
+    "inputs": ["human", "ice"],
+    "output": "snowman",
+    "origin": "authored",
+    "reviewed": true
   }
 ]

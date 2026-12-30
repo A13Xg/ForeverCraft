@@ -1,6 +1,6 @@
 # ForeverCraft — Save Format (slice)
 
-Version: 1 (slice) · Last updated: 2026-12-28 · Full spec: `docs/later/SAVE_FORMAT_FULL.md`
+Version: 1 (slice) · Last updated: 2026-12-30 · Full spec: `docs/later/SAVE_FORMAT_FULL.md`
 
 ## 1. Scope
 
@@ -11,6 +11,8 @@ The slice saves the player's state in the browser only. The save is plain JSON i
 | Target | Storage                  |
 | ------ | ------------------------ |
 | Web    | `localStorage` key `fc.save` |
+
+Two other keys hold settings, not progress: `fc.ui` (element size and tray heights) and `fc.admin` (whether the review menu is unlocked). Losing them does no harm.
 
 ## 3. Payload (schema 1)
 
