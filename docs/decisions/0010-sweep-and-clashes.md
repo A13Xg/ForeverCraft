@@ -10,7 +10,7 @@ Each new item could combine with every older one, and could also be the result o
 ## Decision
 
 1. **Every batch is followed by a sweep.** `npm run gaps` lists the free pairs most likely to deserve a recipe. It covers new with old, new with new, and two old items that might make a new one.
-2. **It ranks by likeness.** If wolf + forest has a recipe and a fox shares tags with a wolf, fox + forest is suggested. Items that are used in few recipes come first. The script finds pairs. A person, or an AI assistant, decides what they make.
+2. **It ranks by likeness.** If wolf + forest has a recipe and a fox shares tags with a wolf, fox + forest is suggested. Items that are used in few recipes come first. The script finds pairs. A person, or an AI assistant, decides what they make. `npm run items` shows the existing items and recipes in a short form, so the data files need not be read whole.
 3. **`npm run add` takes the ideas.** A recipe for a free pair waits for review. One for a taken pair becomes a clash, in `src/data/review/clashes.json`. A batch that would leave an item with no way to make it is refused whole.
 4. **A clash is a choice.** The review menu shows the pair with each possible result, and keeps the one that is picked, or none. Until then the game uses the existing recipe.
 5. **Pairs with no good result are noted** in `src/data/review/no-result.json`, so the sweep stops listing them. They come up again as a possible way to make a newer item, and are forgotten when one of their items is removed.

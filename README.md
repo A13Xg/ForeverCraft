@@ -33,6 +33,7 @@ npm test
 ## Add content
 
 1. **Find gaps.** `npm run gaps` lists pairs that probably deserve a recipe. Add `-- --newest 20` or `-- --for fox,den` to look at certain items, in both directions: what they could make, and what could make them.
+   To see what exists, use `npm run items` instead of opening the data files, which are about nine times longer. It lists every item with its tags. Add `-- --for fox,den` for all the recipes of certain items, or `-- --recipes` for every recipe in the game.
 2. **Write a batch.** Put your ideas in a JSON file, for example:
 
    ```json
@@ -50,6 +51,29 @@ npm test
 5. **Answer suggestions.** `npm run gaps` lists the custom words first. Add a recipe for the same pair to answer one: it replaces the old recipe and comes back for review.
 
 Items are in `src/data/items/starter.json` and recipes in `src/data/recipes/starter.json`. Recipe inputs must be in alphabetical order. The game checks the data when it loads, and `npm run test:core` checks that every item can still be found.
+
+### The AI judge
+
+The judge decides what a pair with no recipe makes. It is a first version that runs from the command line, and the game does not call it yet. It needs an API key: copy `.env.example` to `.env` and fill in the key of the provider you use. Claude also needs `npm install`. Git ignores `.env`. A variable that is already set wins over the file, so a deployment can use a secret instead. Each question is one request, which is paid except with a free model.
+
+```
+npm run judge -- fox brick            # ask, and show the answer
+npm run judge -- fox brick --save     # also add it to the game, waiting for review
+npm run judge -- fox brick --prompt   # show what would be sent, without sending it
+```
+
+`JUDGE_PROVIDER` picks who is asked:
+
+| `JUDGE_PROVIDER`      | Key                  | Default model     |
+| --------------------- | -------------------- | ----------------- |
+| `anthropic` (default) | `ANTHROPIC_API_KEY`  | `claude-opus-5-6` |
+| `openai`              | `OPENAI_API_KEY`     | `gpt-6.2-sol`     |
+| `gemini`              | `GEMINI_API_KEY`     | `gemini-helium`   |
+| `openrouter`          | `OPENROUTER_API_KEY` | `openrouter/free` |
+
+`openrouter/free` picks a free model at random for each question, so its answers vary in quality. OpenRouter also reaches most other providers, by a model name from its site.
+
+The judge's rules are in `scripts/judge/rules.md`. `JUDGE_MODEL` changes the model, which must belong to the chosen provider. `JUDGE_EFFORT` changes how long it thinks (`low` by default), and not every model takes every level.
 
 ## Where things are
 

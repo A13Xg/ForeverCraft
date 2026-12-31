@@ -14,6 +14,7 @@ import {
   listSuggestions,
   loadContent,
 } from "../../src/core/content.js";
+import { describeItems, listItems } from "../../src/core/listing.js";
 import { findGaps } from "../../src/core/sweep.js";
 import { readFileSync } from "node:fs";
 
@@ -305,6 +306,36 @@ test("QS-2 the real clashes are all for taken pairs, with another result", () =>
       assert.notEqual(current?.output ?? idea.output, idea.output);
     }
   }
+});
+
+test("QS-2 the short listing shows items and recipes in both directions", () => {
+  const item = (id) => ({ id, tags: ["t"] });
+  const content = {
+    items: ["a", "b", "c"].map(item),
+    recipes: [
+      { inputs: ["a", "b"], output: "c" },
+      { inputs: ["b", "c"], output: "a" },
+    ],
+    clashes: [{ inputs: ["a", "b"], output: "a" }],
+    none: ["c+c"],
+  };
+  assert.deepEqual(listItems(content), ["a (t)", "b (t)", "c (t)"]);
+  assert.deepEqual(listItems(content, { recipes: true }), [
+    "a (t) = b + c",
+    "b (t)",
+    "c (t) = a + b",
+  ]);
+  assert.deepEqual(describeItems(content, ["c", "a"]), [
+    "c (t)",
+    "  made by: a + b",
+    "  makes: b + c = a",
+    "  makes nothing: c+c",
+    "a (t)",
+    "  made by: b + c",
+    "  makes: a + b = c",
+    "  clashing ideas: a + b = a",
+  ]);
+  assert.throws(() => describeItems(content, ["x"]), /Unknown item: x/);
 });
 
 test("QS-2 the sweep suggests pairs from similar items, in both directions", () => {

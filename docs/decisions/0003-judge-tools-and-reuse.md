@@ -1,6 +1,6 @@
 # 0003. Judge with read-only retrieval tools, and reuse of existing items
 
-Status: Proposed
+Status: Superseded in part by ADR 0011 (decisions 1 to 5)
 Date: 2026-12-23
 Supersedes: none
 

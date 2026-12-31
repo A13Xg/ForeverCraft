@@ -38,10 +38,11 @@ Do not write one for routine choices, such as naming a variable.
 | 0008 | Workspace copies hold counts in Hardcore | Proposed | 2026-12-30 |
 | 0009 | Reviewing new content in an admin menu | Proposed | 2026-12-30 |
 | 0010 | Sweeping for missing recipes, and settling clashes | Proposed | 2026-12-30 |
+| 0011 | One structured AI request for each new pair | Proposed | 2026-12-30 |
 
 ## Planned initial records
 
-These choices are already made in the specs. Each would get a short ADR, numbered from 0011:
+These choices are already made in the specs. Each would get a short ADR, numbered from 0012:
 
 1. Plain JavaScript with ES modules, no TypeScript yet (revisit at P3.6).
 2. Static client with a zero-dependency local server for the slice, Electron for desktop later, one shared client.

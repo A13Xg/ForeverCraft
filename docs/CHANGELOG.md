@@ -19,10 +19,12 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - Ten more items and twelve more recipes, for 17 and 15 in total (P1.4).
 - Dock search and sort, Discoveries dialog, click to place, put away, Clear, Recentre, New game, and completion banner (P1.5).
 - Normal and Hardcore modes, chosen in New game (P1.6, ADR 0007). Base elements are now unlimited.
-- Tests: 32 core, 4 save, 8 server, and 34 browser tests, which run through a proxy path.
+- Tests: 43 core, 4 save, 8 server, and 34 browser tests, which run through a proxy path.
 - Content batch 3: 156 more items and 322 more recipes, for 173 and 337 in total.
 - The dock is a drawer that opens when you type or click the search box. Escape closes it and clears the filter.
 - Content batch 4: 179 more items and 585 more recipes, for 352 and 922 in total.
+- `npm run judge` asks an AI what a pair with no recipe makes, by a fixed set of rules, and can add the answer for review (ADR 0011). It can ask Claude (the default), OpenAI, Gemini, or OpenRouter. The game does not call it yet.
+- `npm run items` lists items and recipes in a short form, to read instead of the data files.
 - `npm run gaps` finds pairs that probably deserve a recipe, and `npm run add` puts a batch of ideas in the review queue (ADR 0010).
 - The review menu settles clashes: when a pair has more than one idea, one result is picked.
 - The review menu takes a custom suggestion for what a pair should make. The next sweep answers it with a new recipe.

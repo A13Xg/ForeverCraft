@@ -4,10 +4,10 @@ import { pairKey } from "./resolver.js";
 
 const MIN_LIKENESS = 0.4;
 const PER_ITEM = 3; // how often one item may appear in a list, so that no item takes it over
-const PLAIN_TAGS = ["source", "element"]; // these say nothing about what an item is like
+export const PLAIN_TAGS = ["source", "element"]; // these say nothing about what an item is like
 
 // Returns like(id): [[other id, 0 to 1], ...]. Shared tags count for more when few items have them.
-function likeness(items) {
+export function likeness(items) {
   const tagsOf = new Map(
     items.map((i) => [i.id, i.tags.filter((tag) => !PLAIN_TAGS.includes(tag))]),
   );

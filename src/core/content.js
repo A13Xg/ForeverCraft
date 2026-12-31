@@ -74,11 +74,11 @@ export function listSuggestions({ items, recipes, suggestions }) {
   });
 }
 
-const asRecipe = ({ id, inputs, output }, reviewed) => ({
+const asRecipe = ({ id, inputs, output, origin = "authored" }, reviewed) => ({
   id,
   inputs,
   output,
-  origin: "authored",
+  origin,
   reviewed,
 });
 
@@ -150,7 +150,8 @@ export function applyReview(content, { approve = [], deny = [], picks = {}, sugg
   };
 }
 
-// Adds a batch of ideas: { items: [item], recipes: [{ inputs, output }], none: [[id, id]], remove: [id] }.
+// Adds a batch of ideas: { items: [item], recipes: [{ inputs, output }], none: [[id, id]], remove: [id],
+// origin }. `origin` is "authored" unless the AI judge made the batch, which says "generated".
 // A recipe for a free pair waits for review. One for a taken pair becomes a clash. One that is already
 // there is skipped. One for a pair with a suggestion answers it: it replaces the recipe and any clash,
 // and waits for review. That can leave an old item with no way to make it, which removes the item. Any
@@ -159,10 +160,11 @@ export function applyReview(content, { approve = [], deny = [], picks = {}, sugg
 export function addBatch(content, batch) {
   const { items, recipes, clashes, none, suggestions } = { ...emptyReview(), ...content };
   const { items: newItems = [], recipes: ideas = [], none: empty = [], remove = [] } = batch;
+  const { origin = "authored" } = batch;
   const allItems = [
     ...items,
     ...newItems.map(({ id, name, emoji, tags = [], aliases = [] }) => {
-      return { id, name, emoji, tags, aliases, origin: "authored" };
+      return { id, name, emoji, tags, aliases, origin };
     }),
   ];
   const index = loadItems(allItems);
@@ -188,7 +190,7 @@ export function addBatch(content, batch) {
     const current = byPair.get(key);
     const isListed = nextClashes.some((c) => keyOf(c) === key && c.output === output);
     if (key in words) {
-      const recipe = asRecipe({ id: newId(), ...idea }, false);
+      const recipe = asRecipe({ id: newId(), ...idea, origin }, false);
       nextRecipes = nextRecipes.map((r) => (r === current ? recipe : r));
       nextClashes = nextClashes.filter((c) => keyOf(c) !== key);
       byPair.set(key, recipe);
@@ -201,7 +203,7 @@ export function addBatch(content, batch) {
       nextClashes.push({ id: newId(), ...idea });
       report.clashes.push({ ...idea, current: current.output });
     } else {
-      const recipe = asRecipe({ id: newId(), ...idea }, false);
+      const recipe = asRecipe({ id: newId(), ...idea, origin }, false);
       byPair.set(key, recipe);
       nextRecipes.push(recipe);
       report.added.push(idea);

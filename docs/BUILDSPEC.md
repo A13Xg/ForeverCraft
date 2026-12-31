@@ -76,6 +76,8 @@ ForeverCraft/
 │   │   ├── combine.js
 │   │   ├── modes.js         # depth and the Normal and Hardcore rules
 │   │   ├── content.js       # loading, batches, and review decisions
+│   │   ├── judge.js         # what the AI judge sees, and what its answer does
+│   │   ├── listing.js       # short text views of the content
 │   │   ├── sweep.js         # finds pairs that deserve a recipe
 │   │   └── resolver.js      # pairKey, resolveAuthored
 │   ├── data/
@@ -93,7 +95,9 @@ ForeverCraft/
 ├── scripts/
 │   ├── serve.js             # node:http static server for npm start and npm run admin
 │   ├── admin.js             # saves review decisions
+│   ├── items.js             # npm run items
 │   ├── gaps.js, add.js      # npm run gaps and npm run add
+│   ├── judge.js, judge/     # npm run judge, the judge's rules, and the AI providers
 │   └── content-files.js     # reads and writes the content files
 ├── test/
 │   ├── core/                # unit tests for src/core
@@ -209,8 +213,10 @@ Rules:
 | ---------------------- | --------------------------------------------- |
 | `npm start`            | Start the static server on `PORT` (default 3000) |
 | `npm run admin`        | The same server with the review menu, which writes to the files in `src/data` |
+| `npm run items`        | List items and recipes in a short form        |
 | `npm run gaps`         | List pairs that probably deserve a recipe     |
 | `npm run add -- FILE`  | Add a batch of ideas to the review queue      |
+| `npm run judge -- A B` | Ask the AI judge what a pair makes            |
 | `npm test`             | Same as `npm run test:quick`                  |
 | `npm run test:quick`   | Smoke suite (QS tests), run on every push     |
 | `npm run test:core`    | Core unit tests                               |
