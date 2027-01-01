@@ -1,15 +1,21 @@
 // Asks a model through the Chat Completions API, which OpenAI, Gemini, and OpenRouter all offer
 // (ADR 0011). The same single request and answer format as claude.js.
 import { answerSchema } from "../../src/core/judge.js";
-import { MAX_TOKENS, buildPrompt, parseAnswer } from "./prompt.js";
+import { buildPrompt, parseAnswer } from "./prompt.js";
 
-const TIMEOUT_MS = 120_000; // free models can be slow
+const MAX_TOKENS = 8000; // includes thinking. Free models think long, and a cut-off is no answer
 
-// `maxTokensField` and `extra` hold what differs between providers.
-export function buildRequest(content, inputs, { model, effort, maxTokensField, extra }) {
-  const { system, question } = buildPrompt(content, inputs);
+// Providers disagree on the name of the token limit, so `maxTokensField` holds it.
+// `maxModels` means that it takes a list of models and moves on by itself.
+export function buildRequest(
+  content,
+  inputs,
+  notes,
+  { models, effort, maxTokensField, maxModels },
+) {
+  const { system, question } = buildPrompt(content, inputs, notes);
   return {
-    model,
+    ...(maxModels ? { models } : { model: models[0] }),
     [maxTokensField]: MAX_TOKENS,
     reasoning_effort: effort,
     messages: [
@@ -20,7 +26,6 @@ export function buildRequest(content, inputs, { model, effort, maxTokensField, e
       type: "json_schema",
       json_schema: { name: "judgement", strict: true, schema: answerSchema(content.items) },
     },
-    ...extra,
   };
 }
 
@@ -28,7 +33,14 @@ export function buildRequest(content, inputs, { model, effort, maxTokensField, e
 export function parseResponse({ error, choices }) {
   const choice = choices?.[0];
   const failure = error ?? choice?.error;
-  if (failure) throw new Error(`the model failed: ${failure.message ?? failure.code}`);
+  if (failure) {
+    const status = Number(failure.code) || 502;
+    const details = JSON.stringify(failure);
+    throw Object.assign(new Error(`the model failed: ${failure.message ?? status}`), {
+      status,
+      details,
+    });
+  }
   if (choice?.message?.refusal) throw new Error("the model gave no usable answer (refusal)");
   if (choice?.finish_reason !== "stop") {
     throw new Error(`the model gave no usable answer (${choice?.finish_reason ?? "no choices"})`);
@@ -36,31 +48,32 @@ export function parseResponse({ error, choices }) {
   return parseAnswer(choice.message?.content);
 }
 
-export async function send(request, { apiKey, url }) {
+export async function send(request, { apiKey, url, timeoutMs }) {
   const reply = await fetch(url, {
     method: "POST",
     headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
     body: JSON.stringify(request),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   const text = await reply.text();
+  const fail = (reason) =>
+    Object.assign(new Error(`${reply.status} from ${new URL(url).host}: ${reason}`), {
+      status: reply.status,
+      details: text,
+    });
   let response;
   try {
     response = [JSON.parse(text)].flat()[0]; // Gemini wraps some errors in a list
   } catch {
-    throw new Error(`${reply.status} from ${new URL(url).host}, and the reply is not JSON`);
+    throw fail("the reply is not JSON");
   }
-  if (!reply.ok) {
-    throw new Error(
-      `${reply.status} from ${new URL(url).host}: ${response?.error?.message ?? "no reason given"}`,
-    );
-  }
+  if (!reply.ok) throw fail(response?.error?.message ?? "no reason given");
   const { usage = {} } = response;
   const { cached_tokens: cached = 0, cache_write_tokens: written = 0 } =
     usage.prompt_tokens_details ?? {};
   return {
     response,
-    model: response.model ?? request.model, // openrouter/free says here which model it picked
+    model: response.model ?? request.model ?? request.models[0], // the one that answered, which can be a fallback
     usage: {
       input: (usage.prompt_tokens ?? 0) - cached - written, // the total includes both
       cached,

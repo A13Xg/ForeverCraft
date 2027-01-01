@@ -1,63 +1,206 @@
-// Which AI the judge asks (ADR 0011). JUDGE_PROVIDER picks one of these, JUDGE_MODEL replaces its model,
-// and JUDGE_EFFORT sets how long it thinks. Each provider has its own key.
+// Which AIs the judge asks, and in which order (ADR 0011 and 0013). JUDGE_FALLBACK is one list of
+// provider/model. When one cannot answer, the next one is asked, whoever provides it.
+// JUDGE_EFFORT sets how long a model thinks, and JUDGE_TIMEOUT how many seconds it gets.
+import { BadAnswer } from "../../src/core/judge.js";
 import * as chat from "./chat.js";
 import * as claude from "./claude.js";
+import { createHealth } from "./health.js";
 
-const DEFAULT_PROVIDER = "anthropic";
 const DEFAULT_EFFORT = "low";
+const DEFAULT_TIMEOUT = 30; // seconds for each model
 
+// Good mid-range models, a different provider each time, then cheap ones, then free ones. Models without a
+// key are skipped. The same as the default in .env.example, which has other orders to choose from.
+const DEFAULT_ORDER = [
+  "anthropic/claude-sonnet-5-6",
+  "openai/gpt-6.2-sol",
+  "gemini/gemini-helium",
+  "openrouter/z-ai/glm-5.4",
+  "anthropic/claude-haiku-5-5",
+  "openai/gpt-6.1-terra",
+  "gemini/gemini-3.5-flash-lite",
+  "openrouter/deepseek/deepseek-v4.1-flash-1214",
+  "openrouter/z-ai/glm-5.3:free",
+  "openrouter/particle-ai/particle-1:free",
+  "openrouter/nvidia/nemotron-3.5-super-vl:free",
+  "openrouter/free",
+].join();
+
+// `modelsUrl` lists the models of a provider. health.js uses it to check them and the key.
 export const PROVIDERS = {
-  anthropic: { api: claude, keyName: "ANTHROPIC_API_KEY", model: "claude-opus-5-6" },
+  anthropic: {
+    api: claude,
+    keyName: "ANTHROPIC_API_KEY",
+    modelsUrl: "https://api.anthropic.com/v1/models",
+    authorize: (key) => ({ "x-api-key": key, "anthropic-version": "2023-06-01" }),
+  },
   openai: {
     api: chat,
     keyName: "OPENAI_API_KEY",
-    model: "gpt-6.2-sol",
     url: "https://api.openai.com/v1/chat/completions",
+    modelsUrl: "https://api.openai.com/v1/models",
     maxTokensField: "max_completion_tokens",
   },
   gemini: {
     api: chat,
     keyName: "GEMINI_API_KEY",
-    model: "gemini-helium",
     url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    modelsUrl: "https://generativelanguage.googleapis.com/v1beta/openai/models",
     maxTokensField: "max_completion_tokens",
   },
   openrouter: {
     api: chat,
     keyName: "OPENROUTER_API_KEY",
-    model: "openrouter/free", // picks a free model for each request
+    maxModels: 3, // it takes up to three in one request, and moves on by itself when one is full or down
     url: "https://openrouter.ai/api/v1/chat/completions",
-    maxTokensField: "max_tokens", // the free models list this one, not max_completion_tokens
-    // Without this, a model that ignores the answer format could get the request.
-    extra: { provider: { require_parameters: true } },
+    modelsUrl: "https://openrouter.ai/api/v1/models",
+    keyUrl: "https://openrouter.ai/api/v1/key",
+    maxTokensField: "max_tokens", // most free models list this one, not max_completion_tokens
+    // Do not add `require_parameters`: it shuts out models that take no effort level, such as Nemotron.
+    // OpenRouter already prefers hosts that support the answer format, and readAnswer checks the rest.
   },
 };
 
-export function chooseProvider(env = process.env) {
-  const name = env.JUDGE_PROVIDER || DEFAULT_PROVIDER;
-  if (!Object.hasOwn(PROVIDERS, name)) {
-    throw new Error(`Unknown JUDGE_PROVIDER: ${name}. Use ${Object.keys(PROVIDERS).join(", ")}.`);
+const OTHER_NAMES = { google: "gemini", claude: "anthropic" };
+
+// Reads the list into [provider name, model] pairs. Brackets and quotes, as in ["a/b", "c/d"], are fine too.
+function readOrder(env) {
+  if (!env.JUDGE_FALLBACK && (env.JUDGE_PROVIDER || env.JUDGE_MODEL)) {
+    throw new Error(
+      "JUDGE_PROVIDER and JUDGE_MODEL are now one list. See JUDGE_FALLBACK in .env.example",
+    );
   }
-  const provider = PROVIDERS[name];
-  return {
-    ...provider,
-    name,
-    model: env.JUDGE_MODEL || provider.model,
-    effort: env.JUDGE_EFFORT || DEFAULT_EFFORT,
-    apiKey: env[provider.keyName],
-  };
+  const entries = (env.JUDGE_FALLBACK || DEFAULT_ORDER)
+    .replace(/["'[\]]/g, "")
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean);
+  return [...new Set(entries)].map((entry) => {
+    const [first, ...rest] = entry.split("/");
+    const key = first.toLowerCase();
+    const name = Object.hasOwn(OTHER_NAMES, key) ? OTHER_NAMES[key] : key;
+    const model = rest.join("/");
+    if (!Object.hasOwn(PROVIDERS, name) || !model) {
+      const known = Object.keys(PROVIDERS).join(", ");
+      throw new Error(`JUDGE_FALLBACK needs provider/model, not ${entry}. Providers: ${known}`);
+    }
+    // Every model on OpenRouter has a maker in its name. Its own openrouter/free can be written short.
+    const isShort = name === "openrouter" && !model.includes("/");
+    return [name, isShort ? `openrouter/${model}` : model];
+  });
 }
 
-// Returns an ask function for judgePair. `onUsage` gets the token counts and the model of each request.
-export function createAsk(provider, { onUsage = () => {} } = {}) {
-  const { api, apiKey, keyName, name } = provider;
-  if (!apiKey) throw new Error(`${name} needs ${keyName}, in the environment or in .env`);
-  return async (content, inputs) => {
-    const { response, usage, model } = await api.send(
-      api.buildRequest(content, inputs, provider),
-      provider,
-    );
-    onUsage(usage, model);
-    return api.parseResponse(response);
+const isFree = (model) => model.endsWith(":free") || model === "openrouter/free";
+
+// Returns what to ask, in order: a provider with its settings, its key, and its models in order. Neighbours
+// with the same provider are joined, so that OpenRouter gets them in one request, but not free and paid ones:
+// without credits it would refuse them all. A provider can come back later in the list.
+export function chooseProviders(env = process.env) {
+  const seconds = Number(env.JUDGE_TIMEOUT || DEFAULT_TIMEOUT);
+  if (!(seconds > 0)) throw new Error("JUDGE_TIMEOUT must be a number of seconds above 0");
+  const chosen = [];
+  for (const [name, model] of readOrder(env)) {
+    const last = chosen.at(-1);
+    if (last?.name === name && isFree(last.models[0]) === isFree(model)) {
+      last.models.push(model);
+      continue;
+    }
+    chosen.push({
+      ...PROVIDERS[name],
+      name,
+      models: [model],
+      effort: env.JUDGE_EFFORT || DEFAULT_EFFORT,
+      timeoutMs: seconds * 1000,
+      apiKey: env[PROVIDERS[name].keyName],
+    });
+  }
+  if (!chosen.length) throw new Error("JUDGE_FALLBACK is empty");
+  return chosen;
+}
+
+// Whether the account has no credit. Anthropic says so with a 400.
+const isOutOfCredit = ({ status, message }) =>
+  status === 402 || (status === 400 && /credit balance/i.test(message));
+
+// Whether a model has reached its limit for a long time, and not only for a moment: free models are often
+// full, and providers also count by the minute. `details` is the whole error, where Gemini names the limit.
+function isAtLimit(err) {
+  if (isOutOfCredit(err)) return true;
+  if (err.status !== 429) return false;
+  const text = `${err.message} ${err.details ?? ""}`;
+  if (/per.?day|insufficient_quota/i.test(text)) return true;
+  return !/per.?min|per.?sec|temporar|upstream|shortly|overload/i.test(text);
+}
+
+// Whether the next model of the same provider may do better. Not when the key is refused, or there is no
+// credit left. Anything else can be the fault of one model: gone, full, down, too slow (then there is no
+// status), or a setting that it does not take.
+const isWorthMovingOn = (err) => err.status !== 401 && !isOutOfCredit(err);
+
+const limitError = () => Object.assign(new Error("every model is at its limit"), { isLimit: true });
+
+// The model that answered, as provider/model. OpenRouter picks one of the models it got, and may add a date
+// to its name. `openrouter/free` answers with the name of whatever model it picked.
+function nameServed({ name }, asked, answered) {
+  const longest = asked
+    .filter((m) => answered.startsWith(m.replace(/:free$/, "")))
+    .sort((a, b) => b.length - a.length)[0];
+  const model =
+    asked.length === 1 ? asked[0] : (longest ?? asked.find((m) => m === "openrouter/free"));
+  return `${name}/${model ?? answered}`;
+}
+
+// Returns an ask function for judgePair. `onUsage` gets the token counts and the model of each answer, and
+// `onFallback` gets the error and what is asked next. `health` knows which providers and models to skip, and
+// is told how it went. An answer that breaks the rules is not followed by another model: judgePair sends it
+// back with a note.
+export function createAsk(providers, options = {}) {
+  const { onUsage = () => {}, onFallback = () => {}, health = createHealth(providers) } = options;
+  if (!providers.some(({ apiKey }) => apiKey)) {
+    const keys = [...new Set(providers.map(({ keyName }) => keyName))].join(" or ");
+    throw new Error(`The judge needs ${keys}, in the environment or in .env`);
+  }
+  return async (content, inputs, notes) => {
+    const usable = await health.getUsable();
+    if (health.isAtLimit()) throw limitError();
+    if (!usable.length) throw new Error("no provider has a valid key and model");
+    const refused = new Set(); // a provider can be in the list more than once
+    for (const [p, provider] of usable.entries()) {
+      if (refused.has(provider.name)) continue;
+      const { api, models, maxModels = 1 } = provider;
+      for (let i = 0; i < models.length;) {
+        const settings = { ...provider, models: models.slice(i, i + maxModels) };
+        const request = api.buildRequest(content, inputs, notes, settings);
+        try {
+          const reply = await api.send(request, settings);
+          onUsage(reply.usage, reply.model);
+          const answer = api.parseResponse(reply.response);
+          health.setServed(nameServed(provider, settings.models, reply.model));
+          return answer;
+        } catch (err) {
+          if (err instanceof BadAnswer) throw err;
+          if (err.status === 401) {
+            health.refuseKey(provider); // it was fine at the start, but not any more
+            refused.add(provider.name);
+          }
+          if (isAtLimit(err)) {
+            health.rest(provider, isOutOfCredit(err) ? models.slice(i) : settings.models);
+          }
+          // OpenRouter reports an error after trying all the models it got, but it waits for a slow one.
+          if (!isWorthMovingOn(err)) i = models.length;
+          else i += err.status === undefined ? 1 : settings.models.length;
+          const following =
+            i < models.length
+              ? provider
+              : usable.slice(p + 1).find(({ name }) => !refused.has(name));
+          if (!following) {
+            if (health.isAtLimit()) throw limitError();
+            health.setDown();
+            throw err;
+          }
+          onFallback(err, `${following.name}/${following.models[following === provider ? i : 0]}`);
+        }
+      }
+    }
   };
 }

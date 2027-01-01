@@ -3,11 +3,14 @@
 // /core and /data are mapped by scripts/serve.js.
 import { loadContent } from "./core/content.js";
 import { computeDepths } from "./core/modes.js";
+import { createConnection } from "./connection.js";
+import { createJudge } from "./judge.js";
 import { freshState, parseSave, SAVE_KEY } from "./state.js";
 import { platform } from "./platform.js";
 import { mountAdmin } from "./ui/admin.js";
 import { mountGame } from "./ui/game.js";
 import { mountInfo } from "./ui/info.js";
+import { mountLights } from "./ui/lights.js";
 
 const live = document.getElementById("live-announcer");
 const announce = (msg) => {
@@ -24,10 +27,11 @@ async function getJson(path) {
 }
 
 async function start() {
-  const [itemJson, recipeJson, startJson] = await Promise.all([
+  const [itemJson, recipeJson, startJson, connection] = await Promise.all([
     getJson("./data/items/starter.json"),
     getJson("./data/recipes/starter.json"),
     getJson("./data/start.json"),
+    createConnection(),
   ]);
   const { items, book } = loadContent(itemJson, recipeJson);
   const depths = computeDepths(items, book);
@@ -47,9 +51,11 @@ async function start() {
     book,
     items,
     depths,
+    judge: createJudge(connection),
     announce,
     newState: (mode) => freshState(startJson, mode),
   });
+  mountLights({ connection });
   mountInfo({ admin: await mountAdmin({ itemJson, recipeJson, announce }), announce });
 }
 

@@ -625,3 +625,222 @@ test("QS-5 a custom suggestion sets a pair aside without approving or denying it
   };
   await withAdmin(page, suggest, { clashes });
 });
+
+// Opens a game whose judge gives `reply()` as its answer. The data is a copy, removed afterwards.
+async function openJudged(page, reply, options = {}) {
+  const dataDir = mkdtempSync(join(tmpdir(), "forevercraft-"));
+  cpSync("src/data", dataDir, { recursive: true });
+  const ask = async (...args) => reply(...args);
+  const server = await startProxy({ dataDir, ask, log: () => {}, ...options });
+  await seedSave(page, { inventory: { earth: 1, fire: 1, robot: 1 } });
+  await page.goto(`http://localhost:${server.address().port}/proxy/3000/`);
+  const close = () => {
+    server.close();
+    server.closeAllConnections();
+    rmSync(dataDir, { recursive: true });
+  };
+  return { dataDir, close };
+}
+const reasoned = (result) => ({ reason: "Because.", result });
+const ZORB = { kind: "new", name: "Zorb", also_called: [], emoji: "🗿", tags: ["fun"] };
+
+async function dropRobotOnEarth(page) {
+  await dragToPoint(page, dockTile(page, "Earth"), 500, 230);
+  await dragTo(page, dockTile(page, "Robot"), boardTile(page, "Earth"));
+}
+
+test("QS-5 a pair nobody has tried goes to the judge, and a new element is celebrated", async ({
+  page,
+}) => {
+  let answer;
+  const { dataDir, close } = await openJudged(page, () => new Promise((done) => (answer = done)));
+  try {
+    await dropRobotOnEarth(page);
+    await expect(boardTile(page, "Earth")).toHaveClass(/is-judging/);
+    // The item from the dock is shown beside the tile, and both work together.
+    await expect(page.locator(".partner.is-judging")).toContainText("Robot");
+    for (const word of ["Combining…", "Mixing…", "Testing…"]) {
+      await expect(page.locator(".label-judge")).toHaveText([word, word]);
+    }
+    await expect.poll(() => !!answer).toBe(true);
+    answer(reasoned(ZORB));
+
+    await expect(page.locator(".confetti").first()).toBeAttached();
+    await expect(page.locator(".label-new")).toHaveText("✨ First ever discovery");
+    await expect(boardTile(page, "Zorb")).toHaveCSS("border-style", "dashed");
+    await expect(boardTile(page, "Earth")).toHaveCount(0);
+    await expect(page.locator(".partner")).toHaveCount(0);
+    await expect(page.locator(".confetti")).toHaveCount(0); // it cleans up after itself
+    const recipes = JSON.parse(readFileSync(join(dataDir, "recipes/starter.json"), "utf8"));
+    expect(recipes.at(-1)).toMatchObject({ output: "zorb", origin: "generated", reviewed: false });
+
+    await page.reload();
+    await expect(boardTile(page, "Zorb")).toHaveCSS("border-style", "dashed");
+    await expect(dockTile(page, "Zorb")).toHaveCSS("border-style", "dashed");
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 the judge can answer with an element that exists, which gives it a new recipe", async ({
+  page,
+}) => {
+  const { close } = await openJudged(page, () => reasoned({ kind: "existing", id: "fire" }));
+  try {
+    await dropRobotOnEarth(page);
+    await expect(boardTile(page, "Fire")).toHaveCount(1);
+    await expect(page.locator(".label-new")).toHaveText("✨ New recipe");
+    await expect(boardTile(page, "Fire")).not.toHaveClass(/is-generated/);
+    await expect(page.locator(".confetti")).toHaveCount(0);
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 a tile waits for one answer at a time, and the focus stays where the player is", async ({
+  page,
+}) => {
+  const answers = [];
+  const { close } = await openJudged(page, () => new Promise((done) => answers.push(done)));
+  try {
+    const fire = boardTile(page, "Fire");
+    await dragToPoint(page, dockTile(page, "Fire"), 500, 230);
+    await dockTile(page, "Robot").press("Enter");
+    await fire.press("Enter");
+    await expect(fire).toHaveClass(/is-judging/);
+    await dragTo(page, dockTile(page, "Fire"), fire); // a second new pair, on the same tile
+    await expect(page.getByText("Still thinking about these.")).toBeAttached();
+    await expect(page.locator(".partner")).toHaveCount(1);
+    await expect.poll(() => answers.length).toBe(1);
+    await page.locator("#dock-search").focus();
+    answers[0](reasoned(ZORB));
+    await expect(boardTile(page, "Zorb")).toHaveCount(1);
+    await expect(page.locator("#dock-search")).toBeFocused();
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 trouble with the judge changes nothing, and nothing is asked twice", async ({
+  page,
+}) => {
+  let asked = 0;
+  const { close } = await openJudged(page, () => {
+    if (++asked === 1) throw new Error("offline");
+    return reasoned({ kind: "nothing" });
+  });
+  try {
+    await dropRobotOnEarth(page);
+    const failed = page.locator(".label-fail");
+    await expect(boardTile(page, "Earth")).toHaveClass(/is-unsure/); // an amber border, and no message
+    await expect(failed).toHaveCount(0);
+    await expect(boardTile(page, "Earth")).not.toHaveClass(/is-unsure/);
+    for (let i = 0; i < 2; i++) {
+      await dragTo(page, dockTile(page, "Robot"), boardTile(page, "Earth"));
+      await expect(failed).toHaveText("✕ Can't combine");
+      await expect(failed).toHaveCount(0);
+    }
+    expect(asked).toBe(2);
+    await expect(boardTile(page, "Earth")).toHaveCount(1);
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 a tile put away while the judge thinks stays away, and the recipe is kept", async ({
+  page,
+}) => {
+  let answer;
+  const { close } = await openJudged(page, () => new Promise((done) => (answer = done)));
+  try {
+    await dropRobotOnEarth(page);
+    await expect.poll(() => !!answer).toBe(true);
+    const { x, y } = await center(boardTile(page, "Earth"));
+    await page.mouse.click(x, y, { button: "right" }); // click() would wait for the pulse to stop
+    await expect(boardTile(page, "Earth")).toHaveCount(0);
+    await expect(page.locator(".partner")).toHaveCount(0);
+    answer(reasoned(ZORB));
+    await expect(page.getByText("Robot and Earth can now be combined.")).toBeAttached();
+    await expect(page.locator(".ws-tile")).toHaveCount(0);
+    await dropRobotOnEarth(page);
+    await expect(boardTile(page, "Zorb")).toHaveCount(1);
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 the lights show the network, the server, and the AI, with details in the info window", async ({
+  page,
+  context,
+}) => {
+  const status = { judge: true, state: "fallback", model: "gemini/two" };
+  const skipped = [{ what: "openai", problem: "OPENAI_API_KEY is not valid" }];
+  const health = { getStatus: () => ({ ...status, skipped }) };
+  const { close } = await openJudged(page, () => reasoned(ZORB), { health });
+  const light = (name) => page.locator(`#light-${name}`);
+  try {
+    await expect(light("network")).toHaveAccessibleName("Network: working");
+    await expect(light("server")).toHaveAccessibleName(/^Server: (working|slow) \(\d+ ms\)$/);
+    await expect(light("judge")).toHaveAccessibleName("AI: using a fallback: gemini/two");
+    await expect(light("judge")).toHaveText("◐");
+    await page.locator("#info-button").click();
+    await expect(page.locator("#info-skipped")).toHaveText(
+      "Skipped openai: OPENAI_API_KEY is not valid",
+    );
+    status.state = "down";
+    await page.getByRole("button", { name: "Close" }).click();
+    await page.locator("#info-button").click(); // opening it looks again
+    await expect(page.locator("#info-judge")).toHaveText(/✕ Not answering/);
+    await context.setOffline(true);
+    await expect(light("network")).toHaveText("✕");
+    await expect(light("server")).toHaveAccessibleName("Server: not reachable");
+    await context.setOffline(false);
+    await expect(light("network")).toHaveText("●");
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 at the limit of every model, pairs just do not combine, and only the lights say why", async ({
+  page,
+}) => {
+  let asked = 0;
+  const status = { judge: true, state: "ready", model: "openai/one", skipped: [] };
+  const health = { getStatus: () => status };
+  const { close } = await openJudged(
+    page,
+    () => {
+      asked++;
+      const retryAt = Date.now() + 6 * 3600_000;
+      const skipped = [{ what: "openai/one", problem: "limit reached", retryAt }];
+      Object.assign(status, { judge: false, state: "limit", model: null, retryAt, skipped });
+      throw Object.assign(new Error("every model is at its limit"), { isLimit: true });
+    },
+    { health },
+  );
+  try {
+    await dropRobotOnEarth(page);
+    const failed = page.locator(".label-fail");
+    await expect(boardTile(page, "Earth")).toHaveClass(/is-unsure/);
+    await expect(page.locator("#light-judge")).toHaveText("✕");
+    await expect(page.locator("#light-judge")).toHaveAttribute(
+      "title",
+      /^AI: limit reached, next try after \d/,
+    );
+    await expect(boardTile(page, "Earth")).not.toHaveClass(/is-unsure/);
+    await dragTo(page, dockTile(page, "Robot"), boardTile(page, "Earth"));
+    await expect(boardTile(page, "Earth")).toHaveClass(/is-unsure/);
+    await expect(failed).toHaveCount(0);
+    expect(asked).toBe(1); // the second time, nothing was sent
+
+    // Back online: the same pair is asked again.
+    Object.assign(status, { judge: true, state: "ready" });
+    await page.locator("#info-button").click();
+    await expect(page.locator("#info-skipped")).toContainText("openai/one: limit reached");
+    await page.getByRole("button", { name: "Close" }).click();
+    await dragTo(page, dockTile(page, "Robot"), boardTile(page, "Earth"));
+    await expect.poll(() => asked).toBe(2);
+  } finally {
+    close();
+  }
+});

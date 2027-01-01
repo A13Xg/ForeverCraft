@@ -28,7 +28,8 @@ export function mountDiscoveries({ state, book, items }) {
       return card;
     }
     setTileContent(card, item);
-    for (const text of recipesFor(item.id)) {
+    const about = item.origin === "generated" ? ["Thought up by the AI"] : [];
+    for (const text of [...about, ...recipesFor(item.id)]) {
       const line = document.createElement("span");
       line.className = "card-recipe";
       line.textContent = text;

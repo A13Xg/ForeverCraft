@@ -1,15 +1,19 @@
 // Short text views of the content, so nobody has to read the data files whole. Pure: no I/O.
 
-const pairText = ({ inputs }) => inputs.join(" + ");
-const recipeText = (recipe) => `${pairText(recipe)} = ${recipe.output}`;
+export const pairText = ({ inputs }) => inputs.join(" + ");
+export const recipeText = (recipe) => `${pairText(recipe)} = ${recipe.output}`;
 
-// One line for each item, with its tags. With `recipes`, also every pair that makes it.
-export function listItems({ items, recipes }, { recipes: withRecipes = false } = {}) {
-  const pairs = new Map(items.map((item) => [item.id, []]));
-  for (const recipe of recipes) pairs.get(recipe.output).push(pairText(recipe));
-  return items.map(({ id, tags }) => {
-    const makers = withRecipes && pairs.get(id).length ? ` = ${pairs.get(id).join(", ")}` : "";
-    return `${id} (${tags.join(", ")})${makers}`;
+// One line for each item, with its tags. With `recipes`, also every pair that makes it. With `aliases`, also
+// its other names.
+export function listItems(
+  { items, recipes },
+  { recipes: withRecipes = false, aliases: withAliases = false } = {},
+) {
+  const pairs = withRecipes ? Map.groupBy(recipes, ({ output }) => output) : new Map();
+  return items.map(({ id, tags, aliases = [] }) => {
+    const makers = pairs.has(id) ? ` = ${pairs.get(id).map(pairText).join(", ")}` : "";
+    const also = withAliases && aliases.length ? ` also ${aliases.join(", ")}` : "";
+    return `${id} (${tags.join(", ")})${also}${makers}`;
   });
 }
 

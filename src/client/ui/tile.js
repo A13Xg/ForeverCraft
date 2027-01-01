@@ -8,6 +8,7 @@ export function setTileContent(el, item) {
   const name = document.createElement("span");
   name.className = "name";
   name.textContent = item.name;
+  el.classList.toggle("is-generated", item.origin === "generated"); // thought up by the AI judge
   el.replaceChildren(emoji, name);
 }
 

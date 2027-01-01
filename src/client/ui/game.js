@@ -1,8 +1,10 @@
 // The game screen: workspace tiles, drag and drop, panning, keyboard play, and feedback.
 import { craft } from "../core/combine.js";
-import { countFree, rulesFor } from "../core/modes.js";
+import { computeDepths, countFree, rulesFor } from "../core/modes.js";
+import { pairKey } from "../core/resolver.js";
 import { CAP, SAVE_KEY, toSave } from "../state.js";
 import { platform } from "../platform.js";
+import { throwConfetti } from "./confetti.js";
 import { mountDock } from "./dock.js";
 import { mountDiscoveries } from "./discoveries.js";
 import { animate, setTileContent, trackPointer } from "./tile.js";
@@ -10,10 +12,21 @@ import { animate, setTileContent, trackPointer } from "./tile.js";
 const TILE = 112;
 const HALF = TILE / 2;
 const NUDGE = 24;
+const PARTNER = { x: 84, y: -20 }; // px from a tile to the copy beside it
 const SPARKS = 10;
+const WORKING = [
+  "Combining…",
+  "Mixing…",
+  "Testing…",
+  "Stirring…",
+  "Shaking…",
+  "Heating…",
+  "Tasting…",
+];
+const WORKING_MS = 650;
 const CLICK_SLOP = 4; // px of movement that still counts as a click
 
-export function mountGame({ state, book, items, depths, announce, newState }) {
+export function mountGame({ state, book, items, depths, judge, announce, newState }) {
   const $ = (id) => document.getElementById(id);
   const workspace = $("workspace");
   const canvas = $("canvas-layer");
@@ -29,6 +42,9 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   let selection = null; // { kind: "dock", id } or { kind: "board", uid }
   let bannerDismissed = false;
   const flashTimers = new WeakMap();
+  const partners = new WeakMap(); // a tile being judged, to the copy shown beside it
+  const thinking = new Set(); // pair keys the judge is thinking about
+  const madeNothing = new Set(); // pair keys it found no answer for, so it is not asked again
 
   const name = (id) => items.get(id).name;
   const getRules = () => rulesFor(state.mode, depths);
@@ -63,6 +79,8 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   function placeTile(el, t) {
     el.style.left = `${t.x}px`;
     el.style.top = `${t.y}px`;
+    const partner = partners.get(el);
+    if (partner) placeTile(partner, { x: t.x + PARTNER.x, y: t.y + PARTNER.y });
   }
 
   function createBoardTile(t) {
@@ -85,7 +103,9 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   function renderBoard() {
     const live = new Set(state.board.map((t) => t.uid));
     for (const el of canvas.querySelectorAll(".ws-tile")) {
-      if (!live.has(el.dataset.uid)) el.remove();
+      if (live.has(el.dataset.uid)) continue;
+      partners.get(el)?.remove();
+      el.remove();
     }
     for (const t of state.board) {
       if (!boardEl(t.uid)) canvas.append(createBoardTile(t));
@@ -100,6 +120,10 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   function renderPlaced() {
     renderBoard();
     dock.render();
+  }
+
+  function showTotal() {
+    $("banner-text").textContent = `You found all ${items.size} elements!`;
   }
 
   function renderBanner() {
@@ -188,19 +212,54 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
 
   // ---------- feedback ----------
 
-  function flash(el, className, labelClass, text, ms) {
-    clearTimeout(flashTimers.get(el));
-    el.querySelector(".label")?.remove();
+  function addLabel(el, className, text) {
     const label = document.createElement("span");
-    label.className = `label ${labelClass}`;
+    label.className = `label ${className}`;
     label.textContent = text;
     el.append(label);
+    return label;
+  }
+
+  // Ends the flash on a tile, if there is one.
+  function endFlash(el) {
+    clearTimeout(flashTimers.get(el));
+    el.querySelector(".label:not(.label-judge)")?.remove();
+    el.classList.remove("is-failing", "is-new", "is-unsure");
+  }
+
+  // Marks a tile for a moment, with a label when there is `text`.
+  function flash(el, className, ms, labelClass, text) {
+    endFlash(el);
+    void el.offsetWidth; // restart the animation
+    if (text) addLabel(el, labelClass, text);
     el.classList.add(className);
-    const timer = setTimeout(() => {
-      el.classList.remove(className);
-      label.remove();
-    }, ms);
-    flashTimers.set(el, timer);
+    flashTimers.set(
+      el,
+      setTimeout(() => endFlash(el), ms),
+    );
+  }
+
+  function showFailure(el, text) {
+    flash(el, "is-failing", 1000, "label-fail", `✕ ${text}`);
+  }
+
+  // The judge cannot say now whether two items combine. That is not the player's mistake, so the tiles only
+  // get an amber border for a moment. The lights say what is wrong.
+  function showUnsure(tiles, pair) {
+    for (const el of tiles) if (el.isConnected) flash(el, "is-unsure", 900);
+    announce(`${pair} do not combine right now.`);
+  }
+
+  // Shows an item from the dock beside the tile it was dropped on. It is only decoration.
+  function showPartner(target, id) {
+    const copy = document.createElement("div");
+    copy.className = "tile partner";
+    copy.setAttribute("aria-hidden", "true");
+    setTileContent(copy, items.get(id));
+    target.before(copy);
+    partners.set(target, copy);
+    placeTile(target, boardItem(target.dataset.uid));
+    return copy;
   }
 
   // Sparks fly out from the middle of a tile.
@@ -251,18 +310,31 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
 
   // ---------- actions ----------
 
+  // The tiles of a craft: the target, and the board tile dropped on it, if it was one.
+  const tilesOf = (target, sourceUid) => (sourceUid ? [target, boardEl(sourceUid)] : [target]);
+
   // Crafts aId with the item on target. sourceUid, when given, is a board tile that is used up too.
   // Returns true on success. On failure the target flashes and nothing changes.
-  function tryCraft(aId, target, { sourceUid, keyboard = false } = {}) {
+  // `found` is the kind of answer, when the AI judge has only just given one.
+  function tryCraft(aId, target, { sourceUid, keyboard = false, found } = {}) {
     const bId = target.dataset.item;
     const result =
       sourceUid || freeCount(aId) > 0
         ? craft(book, state.dock, [aId, bId], getRules())
         : { ok: false, reason: "insufficient", short: aId };
+    if (result.reason === "no-recipe" && !madeNothing.has(pairKey([aId, bId]))) {
+      if (judge.isOn) {
+        askJudge(aId, target, { sourceUid, keyboard });
+        return false;
+      }
+      if (judge.isOut) {
+        showUnsure(tilesOf(target, sourceUid), `${name(aId)} and ${name(bId)}`);
+        return false;
+      }
+    }
     if (!result.ok) {
       const isShort = result.reason === "insufficient";
-      const label = isShort ? `✕ Not enough ${name(result.short)}` : "✕ Can't combine";
-      flash(target, "is-failing", "label-fail", label, 1000);
+      showFailure(target, isShort ? `Not enough ${name(result.short)}` : "Can't combine");
       announce(
         isShort
           ? `Not enough ${name(result.short)} to combine.`
@@ -282,14 +354,98 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     const el = boardEl(placed.uid);
     burst(placed, result.isNew);
     if (result.isNew) {
-      flash(el, "is-new", "label-new", "✨ New discovery", 1800);
+      const isFirst = found === "new";
+      const label = isFirst ? "✨ First ever discovery" : "✨ New discovery";
+      flash(el, "is-new", isFirst ? 2600 : 1800, "label-new", label);
+      throwConfetti(canvas, { x: placed.x + HALF, y: placed.y + HALF }, isFirst ? 70 : 36);
       dock.reveal(result.output);
+    } else if (found && found !== "known") {
+      // Known means that another player was first.
+      flash(el, "is-made", 1800, "label-new", "✨ New recipe");
     } else {
       el.classList.add("is-made");
     }
     if (keyboard) el.focus();
     save();
     return true;
+  }
+
+  // Marks the tiles while the judge works, with a label that runs through WORKING. The words are only for
+  // show, because the game cannot see how far the judge is. Returns a function that takes the marks away.
+  function showWorking(tiles) {
+    const labels = tiles.map((el) => {
+      endFlash(el);
+      el.classList.add("is-judging");
+      return addLabel(el, "label-judge", WORKING[0]);
+    });
+    let step = 0;
+    const timer = setInterval(() => {
+      step++;
+      for (const label of labels) {
+        label.textContent = WORKING[step % WORKING.length];
+        animate(label, { opacity: [0.2, 1] }, { duration: 220 });
+      }
+    }, WORKING_MS);
+    return () => {
+      clearInterval(timer);
+      for (const label of labels) label.remove();
+      for (const el of tiles) el.classList.remove("is-judging");
+    };
+  }
+
+  // Adds what the judge found to the content of this page.
+  function learn({ item, recipe }) {
+    if (!items.has(item.id)) items.set(item.id, item);
+    book.set(pairKey(recipe.inputs), recipe);
+    for (const [id, depth] of computeDepths(items, book)) depths.set(id, depth);
+    showTotal();
+  }
+
+  // Asks the AI judge about a pair with no recipe, and crafts it when there is an answer. The player can
+  // go on playing, so the tiles may be gone by then. The recipe stays, ready for the next try.
+  async function askJudge(aId, target, { sourceUid, keyboard }) {
+    const bId = target.dataset.item;
+    const key = pairKey([aId, bId]);
+    const pair = `${name(aId)} and ${name(bId)}`;
+    const tiles = tilesOf(target, sourceUid);
+    // A tile waits for one answer at a time.
+    if (thinking.has(key) || tiles.some((el) => el.classList.contains("is-judging"))) {
+      return announce("Still thinking about these.");
+    }
+    thinking.add(key);
+    announce(`Nobody has combined ${pair} before. Thinking about it.`);
+    const partner = sourceUid ? null : showPartner(target, aId);
+    const stopWorking = showWorking(partner ? [...tiles, partner] : tiles);
+    const done = () => {
+      stopWorking();
+      partner?.remove();
+      partners.delete(target);
+    };
+    const isThere = () => tiles.every((el) => el.isConnected);
+    try {
+      const answer = await judge.ask([aId, bId]);
+      if (answer.output !== null) learn(answer);
+      done();
+      if (answer.output === null) {
+        madeNothing.add(key);
+        if (target.isConnected) showFailure(target, "Can't combine");
+        announce(`Can't combine ${pair}.`);
+      } else if (isThere()) {
+        // The player may be somewhere else by now, such as in the search box. Then the focus stays there.
+        const focused = document.activeElement;
+        const isWaiting = focused === document.body || tiles.includes(focused);
+        tryCraft(aId, target, { sourceUid, keyboard: keyboard && isWaiting, found: answer.kind });
+      } else {
+        renderAll();
+        announce(`${pair} can now be combined.`);
+      }
+    } catch (err) {
+      console.warn("no answer from the judge", err);
+      done();
+      showUnsure(tiles, pair); // not remembered, so the pair can be tried again
+    } finally {
+      thinking.delete(key);
+    }
   }
 
   function placeFromDock(id, { x, y }) {
@@ -421,7 +577,7 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
   // Says so on the tile when there is nothing left to copy.
   function canCopy(el, id) {
     if (freeCount(id) > 0) return true;
-    flash(el, "is-failing", "label-fail", `✕ No more ${name(id)}`, 1000);
+    showFailure(el, `No more ${name(id)}`);
     announce(`No more ${name(id)} to copy.`);
     return false;
   }
@@ -595,6 +751,6 @@ export function mountGame({ state, book, items, depths, announce, newState }) {
     workspace.focus();
   });
 
-  $("banner-text").textContent = `You found all ${items.size} elements!`;
+  showTotal();
   renderAll();
 }

@@ -12,6 +12,11 @@
   --outline-variant: #434655;
   --primary: #b4c5ff;
   --on-primary: #002a78;
+  --invented: #d9a6ff; /* anything from the AI judge */
+  --on-invented: #3a0a5c;
+  --celebrate: #ffd166;
+  --good: #7bd88f;
+  --slow: #ffb347; /* also for a pair the judge cannot answer now */
   --error: #ffb4ab;
   --error-container: #93000a;
   --on-error-container: #ffdad6;

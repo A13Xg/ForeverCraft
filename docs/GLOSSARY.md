@@ -28,9 +28,9 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 ## Judge
 
 - **Judge:** the AI step that decides the result of a pair that has no recipe.
-- **Tool:** a read-only lookup the judge may call, such as `search_items` or `get_recipes_for`.
+- **Look again:** the code finds a listed item that shares a name with the judge's new item, and asks the judge to choose (ADR 0012).
 - **Reuse:** the judge returns an existing item as the result. Stored as a recipe, not as a new item.
-- **Rejection:** the judge decides the pair makes nothing. Stored, so the pair is never judged again.
+- **Rejection:** the judge decides the pair makes nothing. The game remembers it until the server stops, and does not save it (ADR 0012).
 - **No result:** a pair with no recipe and no judge answer, for example when generation is off. Not an error.
 - **Confidence:** the judge's rating of its own answer: `high`, `medium`, or `low`.
 - **Review queue:** stored results waiting for a person to check. Includes every reuse, every low-confidence item, and rejections marked for review.
@@ -47,7 +47,7 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 - **Build letter:** the letter after the version number, for example the `a` in `1.2.34a`. Derived from the schema.
 - **Migration:** converting a save from an older schema to the current one.
 - **Backup:** a copy of a save taken before migration, named `backup_<saveName>_<exportTime>.fcbackup`.
-- **Connection lights:** the three status lights in FR-7. L1 is network, L2 is server and database, and L3 is the AI judge.
+- **Connection lights:** the three status lights in FR-7. L1 is network, L2 is server (and later its database), and L3 is the AI judge.
 
 ## Modes and progression
 

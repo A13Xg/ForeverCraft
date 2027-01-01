@@ -7,6 +7,7 @@
 // and replaces the old recipe. `"remove": ["id"]` accepts losing items that needed the old one.
 import { readFileSync } from "node:fs";
 import { addBatch } from "../src/core/content.js";
+import { recipeText } from "../src/core/listing.js";
 import { DATA_DIR, formatContent, parseTexts, readTexts, writeTexts } from "./content-files.js";
 
 const [file] = process.argv.slice(2);
@@ -18,18 +19,17 @@ try {
   const batch = JSON.parse(readFileSync(file, "utf8"));
   const { content, report } = addBatch(parseTexts(readTexts(DATA_DIR)), batch);
   writeTexts(DATA_DIR, formatContent(content));
-  const show = ({ inputs, output }) => `${inputs.join(" + ")} = ${output}`;
   console.log(`${batch.items?.length ?? 0} items and ${report.added.length} recipes to review`);
   console.log(`${report.clashes.length} clashes to settle`);
-  for (const clash of report.clashes) console.log(`  ${show(clash)}, now ${clash.current}`);
+  for (const clash of report.clashes) console.log(`  ${recipeText(clash)}, now ${clash.current}`);
   console.log(`${report.answered.length} suggestions answered`);
   for (const idea of report.answered) {
-    console.log(`  ${show(idea)}, was ${idea.was}, suggested: ${idea.word}`);
+    console.log(`  ${recipeText(idea)}, was ${idea.was}, suggested: ${idea.word}`);
   }
   if (report.removed.length)
     console.log(`Removed, with no recipe left: ${report.removed.join(", ")}`);
   console.log(`${report.skipped.length} already there`);
-  for (const idea of report.skipped) console.log(`  ${show(idea)}`);
+  for (const idea of report.skipped) console.log(`  ${recipeText(idea)}`);
   console.log(`${report.none.length} pairs marked as making nothing`);
 } catch (err) {
   console.error(`Nothing was added: ${err.message}`);

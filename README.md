@@ -54,7 +54,11 @@ Items are in `src/data/items/starter.json` and recipes in `src/data/recipes/star
 
 ### The AI judge
 
-The judge decides what a pair with no recipe makes. It is a first version that runs from the command line, and the game does not call it yet. It needs an API key: copy `.env.example` to `.env` and fill in the key of the provider you use. Claude also needs `npm install`. Git ignores `.env`. A variable that is already set wins over the file, so a deployment can use a secret instead. Each question is one request, which is paid except with a free model.
+The judge decides what a pair with no recipe makes. Combine such a pair in the game, and both tiles show "Combining…", "Mixing…", and so on until the answer comes. A new element gets confetti and keeps a dashed violet outline. It can be played with at once, and waits in the review menu like any other idea. If the judge finds an element that exists already, the pair becomes a new recipe for it.
+
+It needs an API key: copy `.env.example` to `.env` and fill in the key of each provider you use. The file also lists models with their prices. Claude also needs `npm install`. Git ignores `.env`. A variable that is already set wins over the file, so a deployment can use a secret instead. A question is one to three requests, which are paid except with a free model. The game asks at most `JUDGE_DAILY_LIMIT` times a day (200 by default), not counting fallbacks. With a key, `npm start` only listens on this computer, so that nobody else can use your key. Restart it after changing `.env`. Without a key, the game works as before.
+
+The judge also runs from the command line:
 
 ```
 npm run judge -- fox brick            # ask, and show the answer
@@ -62,18 +66,28 @@ npm run judge -- fox brick --save     # also add it to the game, waiting for rev
 npm run judge -- fox brick --prompt   # show what would be sent, without sending it
 ```
 
-`JUDGE_PROVIDER` picks who is asked:
+`JUDGE_FALLBACK` is one list of `provider/model`, in the order they are asked. It can mix `openrouter`, `anthropic`, `openai`, and `gemini`:
 
-| `JUDGE_PROVIDER`      | Key                  | Default model     |
-| --------------------- | -------------------- | ----------------- |
-| `anthropic` (default) | `ANTHROPIC_API_KEY`  | `claude-opus-5-6` |
-| `openai`              | `OPENAI_API_KEY`     | `gpt-6.2-sol`     |
-| `gemini`              | `GEMINI_API_KEY`     | `gemini-helium`   |
-| `openrouter`          | `OPENROUTER_API_KEY` | `openrouter/free` |
+```
+JUDGE_FALLBACK=["anthropic/claude-sonnet-5-6", "gemini/gemini-helium", "openrouter/z-ai/glm-5.3:free"]
+```
 
-`openrouter/free` picks a free model at random for each question, so its answers vary in quality. OpenRouter also reaches most other providers, by a model name from its site.
+`.env.example` holds ready-made orders. Put a `#` before the one in use, and remove it from another:
 
-The judge's rules are in `scripts/judge/rules.md`. `JUDGE_MODEL` changes the model, which must belong to the chosen provider. `JUDGE_EFFORT` changes how long it thinks (`low` by default), and not every model takes every level.
+| Order                       | What it does                                                                           |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| Balanced (the default)      | Mid-range paid models, a different provider each time, then cheap ones, then free ones |
+| Free only                   | Four free choices on OpenRouter                                                        |
+| Cheapest                    | Small paid models, then free ones                                                      |
+| Strongest                   | The top model of each provider first                                                   |
+| Mostly Claude/OpenAI/Gemini | Six models of one provider, two of others, then free ones                              |
+| One key for everything      | All of them through OpenRouter                                                         |
+
+**The default starts with paid models**, at about 1 to 2 cents for a question. Models without a key are skipped, and with only an OpenRouter key that leaves two paid ones before the free ones. Pick "Free only" to pay nothing. When a model is full, down, or slower than `JUDGE_TIMEOUT` seconds (30 by default), the next one is asked, and you pay the price of the one that answers. Free models can disappear, and may train on what you send.
+
+Keys and models are checked at startup, for free. What is not valid is skipped until you restart. Three lights next to the (i) show the network, the server, and the AI: ● is good, ◐ is a fallback, ▲ is slow, and ✕ is down. A model that has used up its quota or credit rests for six hours, or until you restart. When all of them rest, new pairs just do not combine, and the tiles get an amber border for a moment. Point at the AI light to see when it is tried again. The info window names the model that answers, and what was skipped and why.
+
+The judge's rules are in `scripts/judge/rules.md`, and ADR 0012 says how they were tested. `JUDGE_EFFORT` changes how long it thinks (`low` by default), and not every model takes every level.
 
 ## Where things are
 

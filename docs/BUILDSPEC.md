@@ -1,9 +1,9 @@
 # ForeverCraft — Build Specification
 
-Version: 0.1 (draft) · Owner: project lead · Last updated: 2026-12-30
+Version: 0.1 (draft) · Owner: project lead · Last updated: 2027-01-01
 
 ForeverCraft is a drag-and-drop crafting game. The **first vertical slice** ships as one target: a static web game with no server.
-Features outside the slice (desktop app, AI combinations, progression, save encryption) are specified in `docs/later/BUILDSPEC_FULL.md` and are not built yet.
+Features outside the slice (desktop app, progression, save encryption) are specified in `docs/later/BUILDSPEC_FULL.md` and are not built yet. The exceptions are AI combinations and the connection lights, which have a first version (ADR 0011 to 0013).
 
 ---
 
@@ -20,8 +20,8 @@ Features outside the slice (desktop app, AI combinations, progression, save encr
 **Non-goals (parked, see `docs/later/`)**
 
 1. Desktop app (Electron), multiplayer, accounts, cloud saves.
-2. AI-generated combinations, the registry, rate limits.
-3. Save encryption, export and import, save migrations, connection lights, version popup.
+2. The registry, and AI-generated combinations in a hosted game.
+3. Save encryption, export and import, save migrations, version check.
 4. XP and upgrades.
 5. Art, the full keyboard drawer, localization, mobile.
 
@@ -90,14 +90,17 @@ ForeverCraft/
 │       ├── main.js
 │       ├── platform.js
 │       ├── state.js          # game state, save parsing
-│       ├── ui/              # game, dock, tray-size, discoveries, info, admin, tile
+│       ├── judge.js         # asks the server about new pairs
+│       ├── connection.js    # watches the network, the server, and the AI
+│       ├── ui/              # game, dock, tray-size, discoveries, info, lights, admin, tile, confetti
 │       └── css/
 ├── scripts/
 │   ├── serve.js             # node:http static server for npm start and npm run admin
 │   ├── admin.js             # saves review decisions
 │   ├── items.js             # npm run items
 │   ├── gaps.js, add.js      # npm run gaps and npm run add
-│   ├── judge.js, judge/     # npm run judge, the judge's rules, and the AI providers
+│   ├── judge.js, judge/     # npm run judge, the rules, the AI providers, and POST /judge
+│   ├── request.js           # reads the JSON body of a request
 │   └── content-files.js     # reads and writes the content files
 ├── test/
 │   ├── core/                # unit tests for src/core
@@ -140,7 +143,7 @@ Rules:
 5. Unknown combinations return `null`. They are not errors.
 6. Only combinations that exist are stored. The full set of possible pairs is never stored.
 7. A recipe always makes exactly one item id, so `a + b` gives `c`.
-8. A recipe's `origin` is `authored` (generated recipes are parked, see `docs/later/`).
+8. A recipe's `origin` is `authored`, or `generated` when the AI judge made it (ADR 0011).
 9. Items tagged `source` are the base elements, at depth 0. Any other item's depth is one more than the deeper input of its first recipe that does not lead back to it (ADR 0004, ADR 0009). Loading fails if an item cannot be made from sources.
 
 ---
@@ -263,7 +266,7 @@ Build label: `MAJOR.MINOR.PATCH` plus a save-format letter, for example `1.2.34a
 | D-5  | Multiplayer model: host-authoritative server or peer-to-peer?                                           | Deferred                                                                                                                                                                                                                                                                                                                                                                                                       | Phase 6   |
 | D-6  | Target keyboard-only play in MVP, or later?                                                             | Keyboard search + mouse drag on workspace.<br />Mouse only play available as well.<br />Essentially hidden drawer, showing short row of recently used items, keyboard always starts searching. Automatically opens drawer and filters as you type. Sorting options available in the drawer/tray. Items have a section for alias/tags that will also be used here to help search. Keyboard only play deferred. | Phase 3   |
 | D-7  | Project license                                                                                         | LICENSE is all rights reserved for now; confirm before first public release                                                                                                                                                                                                                                                                                                                                                                    | Phase 6   |
-| D-8  | Which AI model and provider judges new combinations?                                                    | `NullJudge` (rejects everything) until chosen; check current provider docs at implementation time                                                                                                                                                                                                                                                                                                            | Phase 4 |
+| D-8  | Which AI model and provider judges new combinations?                                                    | Settled by ADR 0013: a list across four providers, from mid-range paid models to free ones                                                                                                                                                                                                                                                                                                            | Phase 4 |
 | D-9  | Registry storage for generated items: SQLite or JSON file?                                              | SQLite (atomic unique inserts need a database)                                                                                                                                                                                                                                                                                                                                                                 | Phase 4 |
 | D-10 | Desktop and offline: does generation run via an embedded host, a hosted service, or not at all offline? | Authored and cached results only when offline; hosted service when online                                                                                                                                                                                                                                                                                                                                      | Phase 4 |
 | D-11 | Is land counted (depth 0, start count 10) or an unlimited source? Earlier it was a source, but the depth-0 list now includes it. | Decided: counted when made from base resources (depth 1). Unlimited only if tagged `source`. | Phase 3 |

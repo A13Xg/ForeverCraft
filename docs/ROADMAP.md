@@ -50,8 +50,8 @@ Not part of the slice. Specs are in `docs/later/`.
 
 - Desktop app (Electron), installers, and desktop saves.
 - Save encryption, export and import, save migration, Save Status panel.
-- Connection lights, version check, and info popup.
-- AI-generated combinations in the game: the endpoint, a waiting state, rate limits, and the registry. The judge itself is started (ADR 0011).
+- Version check. The connection lights are in (ADR 0013).
+- AI-generated combinations for a hosted game: the registry, and limits for each player. The local game has them (ADR 0011 and 0012).
 - XP, upgrades, achievements, quests.
 - Art pipeline, the full keyboard drawer.
 - Release: hosting on Cloudflare (ADR 0006), license, auto-update, Steam.

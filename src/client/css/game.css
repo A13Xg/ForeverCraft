@@ -102,6 +102,36 @@ body {
   font-weight: 600;
 }
 
+/* ---- Connection lights ---- */
+.lights {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.light {
+  width: 14px;
+  color: var(--on-surface-variant);
+  text-align: center;
+}
+
+.light-good {
+  color: var(--good);
+}
+
+.light-fair {
+  color: var(--celebrate);
+}
+
+.light-slow {
+  color: var(--slow);
+}
+
+.light-bad {
+  color: var(--error);
+}
+
 /* ---- Controls ---- */
 .button,
 .field {
@@ -429,6 +459,96 @@ body {
   height: 8px;
   margin: -4px;
   background: var(--primary);
+}
+
+.confetti {
+  position: absolute;
+  z-index: 40;
+  width: 8px;
+  height: 14px;
+  margin: -7px -4px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.confetti-0 {
+  background: var(--primary);
+}
+
+.confetti-1 {
+  background: var(--celebrate);
+}
+
+.confetti-2 {
+  background: var(--invented);
+}
+
+.confetti-3 {
+  background: var(--error);
+}
+
+.confetti-4 {
+  background: var(--on-surface);
+}
+
+/* An element the AI judge thought up keeps its own outline, on the workspace, in the dock, and in
+   Discoveries. */
+.is-generated,
+.card.is-generated {
+  border: 2px dashed var(--invented);
+}
+
+/* While the judge thinks. */
+.tile.is-judging {
+  outline: 2px dashed var(--invented);
+  outline-offset: 4px;
+}
+
+/* An item from the dock, beside the tile it was dropped on. */
+.partner {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The judge cannot say now: an amber border, and no message. */
+.tile.is-unsure {
+  outline: 2px solid var(--slow);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile.is-judging {
+    animation: judging 800ms ease-in-out infinite alternate;
+  }
+
+  .tile.is-unsure {
+    animation: unsure 900ms ease-out;
+  }
+}
+
+@keyframes judging {
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+    outline-offset: 8px;
+  }
+}
+
+@keyframes unsure {
+  0%,
+  45%,
+  100% {
+    outline-color: transparent;
+  }
+  20%,
+  65% {
+    outline-color: var(--slow);
+  }
+}
+
+.label-judge {
+  background: var(--invented);
+  color: var(--on-invented);
 }
 
 .leaving {
@@ -807,6 +927,25 @@ body {
 .info-keys dd {
   margin: 0;
   color: var(--on-surface-variant);
+}
+
+.dialog .info-title {
+  margin: var(--gutter-md) 0 var(--gutter-sm);
+  font-size: 15px;
+}
+
+.info-keys dd {
+  overflow-wrap: anywhere;
+}
+
+.info-skipped {
+  margin: var(--gutter-sm) 0 0;
+  padding: 0;
+  color: var(--on-surface-variant);
+  font-size: 12px;
+  line-height: 18px;
+  list-style: none;
+  overflow-wrap: anywhere;
 }
 
 .dialog-small {

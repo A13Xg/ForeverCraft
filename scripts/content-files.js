@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { emptyReview } from "../src/core/content.js";
 
 export const DATA_DIR = resolve(fileURLToPath(new URL("..", import.meta.url)), "src/data");
+export const ENV_FILE = resolve(DATA_DIR, "../../.env"); // settings and keys, never in git
 const WIDTH = 100; // Prettier's printWidth
 const FILES = {
   items: "items/starter.json",

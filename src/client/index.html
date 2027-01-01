@@ -26,6 +26,11 @@
           <button id="discoveries-button" class="button" type="button">
             Discoveries <span id="discoveries-count" class="mono"></span>
           </button>
+          <div class="lights" role="group" aria-label="Connection">
+            <span id="light-network" class="light" role="img" aria-label="Network"></span>
+            <span id="light-server" class="light" role="img" aria-label="Server"></span>
+            <span id="light-judge" class="light" role="img" aria-label="AI"></span>
+          </div>
           <button id="info-button" class="button button-info" type="button" aria-label="About">
             i
           </button>
@@ -133,6 +138,16 @@
         <dt>Resize</dt>
         <dd>Drag the tray's top edge, or press + and −</dd>
       </dl>
+      <h2 class="info-title">Connection</h2>
+      <dl class="info-keys">
+        <dt>Network</dt>
+        <dd id="info-network"></dd>
+        <dt>Server</dt>
+        <dd id="info-server"></dd>
+        <dt>AI</dt>
+        <dd id="info-judge"></dd>
+      </dl>
+      <ul id="info-skipped" class="info-skipped" hidden></ul>
       <p id="info-admin" class="hint" hidden></p>
       <form method="dialog" class="dialog-actions">
         <button id="info-lock" class="button" type="button" hidden>Turn off admin</button>

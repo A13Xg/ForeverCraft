@@ -2,19 +2,9 @@
 // with `npm run admin`.
 import { applyReview } from "../src/core/content.js";
 import { formatContent, parseTexts, readTexts, writeTexts } from "./content-files.js";
+import { isJson, readBody } from "./request.js";
 
-const MAX_BODY = 1_000_000;
 const MAX_UNDO = 50;
-
-async function readBody(req) {
-  let body = "";
-  req.setEncoding("utf8"); // so a character split across two chunks stays whole
-  for await (const chunk of req) {
-    body += chunk;
-    if (body.length > MAX_BODY) throw new Error("request too large");
-  }
-  return JSON.parse(body);
-}
 
 // Returns a handler for POST /admin/review, with the decisions applyReview takes, and POST
 // /admin/undo. The handler returns [status, body].
@@ -42,10 +32,7 @@ export function createReviewer(dataDir) {
   }
 
   return async (req) => {
-    // A JSON body cannot be sent from another site without a preflight, which this server refuses.
-    if (!/^application\/json\b/.test(req.headers["content-type"] ?? "")) {
-      return [415, { error: "expected application/json" }];
-    }
+    if (!isJson(req)) return [415, { error: "expected application/json" }];
     try {
       const body = await readBody(req);
       if (req.url === "/admin/undo") undo();

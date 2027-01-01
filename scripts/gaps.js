@@ -5,6 +5,7 @@
 //   npm run gaps -- --limit 100           a longer list
 import { parseArgs } from "node:util";
 import { listSuggestions } from "../src/core/content.js";
+import { pairText, recipeText } from "../src/core/listing.js";
 import { findGaps } from "../src/core/sweep.js";
 import { DATA_DIR, parseTexts, readTexts } from "./content-files.js";
 
@@ -29,13 +30,12 @@ if (unknown.length) {
   process.exit(1);
 }
 
-const show = (recipe) => `${recipe.inputs.join(" + ")} = ${recipe.output}`;
 const suggestions = listSuggestions(content);
 if (suggestions.length) {
   console.log("Suggestions to answer, by adding a recipe for the pair:\n");
   for (const { inputs, now, word, match } of suggestions) {
     const known = match ? `  (there is an item for that: ${match})` : "";
-    console.log(`${show({ inputs, output: now }).padEnd(44)} suggested: ${word}${known}`);
+    console.log(`${recipeText({ inputs, output: now }).padEnd(44)} suggested: ${word}${known}`);
   }
   console.log("");
 }
@@ -44,12 +44,12 @@ console.log(
   `${unchecked} unchecked pairs${focus.length ? " with these items" : ""}. Best first:\n`,
 );
 for (const { inputs, because } of pairs) {
-  console.log(`${inputs.join(" + ").padEnd(32)} like ${show(because)}`);
+  console.log(`${pairText({ inputs }).padEnd(32)} like ${recipeText(because)}`);
 }
 if (results.length) console.log("\nPairs that might make these items:\n");
 for (const { inputs, makes, because, recheck } of results) {
-  const pair = `${inputs.join(" + ")} = ${makes}?`;
+  const pair = `${recipeText({ inputs, output: makes })}?`;
   console.log(
-    `${pair.padEnd(44)} like ${show(because)}${recheck ? "  (made nothing before)" : ""}`,
+    `${pair.padEnd(44)} like ${recipeText(because)}${recheck ? "  (made nothing before)" : ""}`,
   );
 }

@@ -2,11 +2,20 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 import { addBatch, applyReview, emptyReview } from "../../src/core/content.js";
-import { answerSchema, findPrecedents, judgePair, readAnswer } from "../../src/core/judge.js";
+import {
+  answerSchema,
+  describePair,
+  findPrecedents,
+  judgePair,
+  readAnswer,
+  settle,
+} from "../../src/core/judge.js";
 import * as chat from "../../scripts/judge/chat.js";
 import * as claude from "../../scripts/judge/claude.js";
-import { PROVIDERS, chooseProvider, createAsk } from "../../scripts/judge/providers.js";
+import { createHealth } from "../../scripts/judge/health.js";
+import { PROVIDERS, chooseProviders, createAsk } from "../../scripts/judge/providers.js";
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../../src/data/${path}/starter.json`, import.meta.url), "utf8"));
@@ -24,8 +33,14 @@ const game = {
   none: ["earth+earth"],
 };
 const pair = ["lava", "earth"];
+const START = ["earth", "steam"]; // a pair of the real game
 const answer = (result) => ({ reason: "Because.", result });
 const volcano = { kind: "new", name: "Volcano", emoji: "🌋", tags: ["hot"] };
+
+// Replies in the Chat Completions format: with any text, or with a good answer.
+const said = (content, model) =>
+  Response.json({ choices: [{ finish_reason: "stop", message: { content } }], model });
+const good = (model) => said(JSON.stringify(answer({ kind: "nothing" })), model);
 
 test("QS-2 a known pair never reaches the judge", async () => {
   const ask = () => assert.fail("asked");
@@ -56,8 +71,8 @@ test("QS-2 a generated item is playable at once, kept when approved, and gone wh
 test("QS-2 the judge can reuse an item or find nothing", () => {
   const reuse = readAnswer(game, pair, answer({ kind: "existing", id: "fire" }));
   assert.equal(addBatch(game, reuse.batch).content.items.length, 3);
-  const twin = readAnswer(game, pair, answer({ ...volcano, name: "LAVA" }));
-  assert.deepEqual([twin.kind, twin.output], ["existing", "lava"]);
+  const twin = readAnswer(game, pair, answer({ ...volcano, name: "FIRE" }));
+  assert.deepEqual([twin.kind, twin.output], ["existing", "fire"]);
   const nothing = readAnswer(game, pair, answer({ kind: "nothing" }));
   assert.equal(nothing.output, null);
   assert.deepEqual(addBatch(game, nothing.batch).content.none, ["earth+earth", "earth+lava"]);
@@ -69,16 +84,124 @@ test("QS-2 an answer that breaks a rule is refused", () => {
     { result: volcano },
     answer(undefined),
     answer({ kind: "existing", id: "nope" }),
+    answer({ kind: "existing", id: "lava" }), // one of the two inputs
+    answer({ ...volcano, name: "Lava" }),
+    answer({ ...volcano, name: 5 }),
     answer({ ...volcano, name: "" }),
     answer({ ...volcano, name: "x".repeat(31) }),
     answer({ ...volcano, name: "<b>Volcano</b>" }),
     answer({ ...volcano, emoji: "🌋🔥" }),
     answer({ ...volcano, emoji: "V" }),
+    answer({ ...volcano, emoji: ["🌋"] }),
     answer({ ...volcano, tags: [] }),
     answer({ ...volcano, tags: ["source"] }),
     answer({ ...volcano, tags: ["made-up"] }),
+    answer({ ...volcano, tags: 5 }),
   ];
   for (const a of bad) assert.throws(() => readAnswer(game, pair, a), Error, JSON.stringify(a));
+});
+
+test("QS-2 a new item is tidied before it is added", () => {
+  const messy = {
+    ...volcano,
+    name: "  snow  piñata ",
+    emoji: "❄", // without its last part, as models often write it
+    tags: ["hot", "made-up", "hot"],
+    also_called: ["Snow Pinatas", "Ice Piñata", "ice pinata", "??"],
+  };
+  const [made] = readAnswer(game, pair, answer(messy)).batch.items;
+  assert.deepEqual(made, {
+    id: "snow-pinata",
+    name: "Snow Pinata",
+    emoji: "❄️",
+    tags: ["hot"],
+    aliases: ["Ice Pinata"],
+  });
+});
+
+test("QS-2 a new item that the game already has under another spelling becomes a recipe for it", () => {
+  const output = (name) =>
+    readAnswer(real, START, answer({ ...volcano, name, tags: ["fun"] })).output;
+  for (const { id, name } of real.items) {
+    if (START.includes(id)) continue;
+    for (const spelling of [name.toUpperCase(), `The ${name}`, name.replaceAll(" ", "-")]) {
+      assert.equal(output(spelling), id, spelling);
+    }
+  }
+  const plurals = { Zombies: "zombie", Volcanoes: "volcano", Wolves: "wolf", Snowmen: "snowman" };
+  for (const [name, id] of Object.entries(plurals)) assert.equal(output(name), id);
+  assert.deepEqual([output("Glasses"), output("Glass")], ["glasses", "glass"]);
+});
+
+// Gives the answers one by one, and keeps the notes that came with each request.
+function script(...answers) {
+  const seen = [];
+  const ask = async (content, inputs, notes) => {
+    seen.push(notes.map(({ note }) => note));
+    return answers[seen.length - 1];
+  };
+  return { ask, seen };
+}
+const magma = { ...volcano, name: "Molten Rock", also_called: ["Lava"] };
+
+test("QS-2 the judge looks again when a new item may be in the game already", async () => {
+  const inputs = ["earth", "fire"];
+  const open = { ...game, recipes: [], none: [] };
+  const reuse = script(answer(magma), answer({ kind: "existing", id: "lava" }));
+  const found = await judgePair(open, inputs, reuse.ask);
+  assert.deepEqual([found.kind, found.output], ["existing", "lava"]);
+  assert.deepEqual(found.batch.items, []);
+  assert.equal(found.batch.recipes.length, 1);
+  assert.deepEqual([reuse.seen.length, reuse.seen[0]], [2, []]);
+  assert.match(reuse.seen[1][0], /- lava: Lava \(material, hot\)/);
+
+  const insist = script(answer(magma), answer(magma));
+  const kept = await judgePair(open, inputs, insist.ask);
+  assert.deepEqual([kept.kind, kept.output], ["new", "molten-rock"]);
+});
+
+test("QS-2 the judge gets two more tries, for a broken answer or a glued name", async () => {
+  const glued = answer({ ...volcano, name: "Earth Lava" });
+  const notes = [];
+  const third = script(glued, {}, answer(volcano));
+  const found = await judgePair(game, pair, third.ask, { onNote: (note) => notes.push(note) });
+  assert.equal(found.output, "volcano");
+  assert.match(notes[0], /only joins the names/);
+  assert.match(notes[1], /cannot be used: the answer has no reason/);
+
+  const never = script({}, {}, {}, answer(volcano));
+  await assert.rejects(judgePair(game, pair, never.ask), /no reason/);
+  assert.equal(never.seen.length, 3);
+  const late = script({}, {}, glued, answer(volcano));
+  await assert.rejects(judgePair(game, pair, late.ask), /no settled answer/);
+
+  let asked = 0;
+  const lost = () => Promise.reject(new Error(`offline ${++asked}`));
+  await assert.rejects(judgePair(game, pair, lost), /offline 1/); // no more tries for a lost connection
+});
+
+test("QS-2 an earlier answer and its note are in the next question", () => {
+  const [first, second] = [[], [{ answer: answer(volcano), note: "Look again." }]].map((notes) =>
+    describePair(game, pair, notes),
+  );
+  assert.ok(second.startsWith(first));
+  assert.match(second.slice(first.length), /"Volcano"[^]*Look again\./);
+});
+
+test("QS-2 an answer is fitted to what changed while the judge was thinking", () => {
+  const made = readAnswer(game, pair, answer(volcano));
+  const later = addBatch(game, {
+    ...made.batch,
+    recipes: [{ inputs: ["fire", "lava"], output: "volcano" }],
+  }).content;
+  const reused = settle(later, pair, made);
+  assert.deepEqual([reused.kind, reused.output, reused.batch.items], ["existing", "volcano", []]);
+  addBatch(later, reused.batch);
+
+  assert.equal(settle(addBatch(game, made.batch).content, pair, made).kind, "known");
+  const fire = readAnswer(game, pair, answer({ kind: "existing", id: "fire" }));
+  const without = { ...game, items: game.items.filter(({ id }) => id !== "fire") };
+  assert.throws(() => settle({ ...without, recipes: [] }, pair, fire), /was removed/);
 });
 
 test("QS-2 the judge sees a short list of close recipes", () => {
@@ -95,21 +218,20 @@ test("QS-2 the judge sees a short list of close recipes", () => {
   assert.ok(forWolf.some((key) => key.split("+").includes("fox")));
 });
 
-const requestFor = (inputs, env = {}) => {
-  const provider = chooseProvider(env);
-  return provider.api.buildRequest(real, inputs, provider);
+const CLAUDE = { JUDGE_FALLBACK: "anthropic/claude-opus-5-6" };
+const requestFor = (inputs, env) => {
+  const [provider] = chooseProviders(env);
+  return provider.api.buildRequest(real, inputs, [], provider);
 };
 
 test("QS-2 the request keeps its cached part the same for every pair", () => {
   const [one, two] = [
     ["fox", "brick"],
     ["sun", "wolf"],
-  ].map((p) => requestFor(p));
+  ].map((p) => requestFor(p, CLAUDE));
   assert.deepEqual(one.system, two.system);
   assert.notDeepEqual(one.messages, two.messages);
   assert.deepEqual([one.model, one.output_config.effort], ["claude-opus-5-6", "low"]);
-  assert.equal("fallbacks" in one, true);
-  assert.equal("fallbacks" in requestFor(pair, { JUDGE_MODEL: "claude-haiku-5-5" }), false);
 
   const reply = { stop_reason: "end_turn", content: [{ type: "text", text: '{"a":1}' }] };
   assert.deepEqual(claude.parseResponse(reply), { a: 1 });
@@ -118,23 +240,325 @@ test("QS-2 the request keeps its cached part the same for every pair", () => {
 });
 
 test("QS-2 each provider gets its own model, key, and settings", () => {
-  const models = { openai: "gpt-6.2-sol", gemini: "gemini-helium", openrouter: "openrouter/free" };
-  for (const [name, model] of Object.entries(models)) {
-    const request = requestFor(pair, { JUDGE_PROVIDER: name });
-    assert.deepEqual([request.model, request.reasoning_effort], [model, "low"]);
+  for (const name of ["openai", "gemini", "openrouter"]) {
+    const env = { JUDGE_FALLBACK: `${name}/maker/model` };
+    const request = requestFor(pair, env);
+    if (name === "openrouter") assert.deepEqual(request.models, ["maker/model"]);
+    else assert.equal(request.model, "maker/model");
+    assert.equal(request.reasoning_effort, "low");
     assert.equal(request.response_format.json_schema.strict, true);
-    assert.equal(request[PROVIDERS[name].maxTokensField], 4000);
-    assert.equal(request.provider?.require_parameters, name === "openrouter" ? true : undefined);
-    const own = { JUDGE_PROVIDER: name, JUDGE_MODEL: "other", JUDGE_EFFORT: "high" };
-    assert.deepEqual(
-      [requestFor(pair, own).model, requestFor(pair, own).reasoning_effort],
-      ["other", "high"],
-    );
+    assert.equal(request[PROVIDERS[name].maxTokensField], 8000);
+    assert.equal("provider" in request, false); // require_parameters would shut out Nemotron
+    assert.equal(requestFor(pair, { ...env, JUDGE_EFFORT: "high" }).reasoning_effort, "high");
     // Another provider's key does not count.
-    const noKey = chooseProvider({ JUDGE_PROVIDER: name, ANTHROPIC_API_KEY: "x" });
+    const noKey = chooseProviders({ ...env, ANTHROPIC_API_KEY: "x" });
     assert.throws(() => createAsk(noKey), new RegExp(PROVIDERS[name].keyName));
   }
-  assert.throws(() => chooseProvider({ JUDGE_PROVIDER: "toString" }), /Unknown JUDGE_PROVIDER/);
+});
+
+test("QS-2 a model that cannot answer is followed by the next, but a bad answer is not", async (t) => {
+  const settings = {
+    JUDGE_FALLBACK: "openai/one,openai/two,openai/three",
+    OPENAI_API_KEY: "k",
+  };
+  const failed = (status) => Response.json({ error: { message: "no" } }, { status });
+  let replies;
+  t.mock.method(globalThis, "fetch", async (_, { body }) => {
+    asked.push(JSON.parse(body).model);
+    return replies.shift()();
+  });
+  let asked;
+  const ask = (...list) => {
+    [replies, asked] = [list, []];
+    return createAsk(chooseProviders(settings))(game, pair, []);
+  };
+  const lost = () => {
+    throw new TypeError("fetch failed");
+  };
+
+  await ask(() => failed(429), lost, good);
+  assert.deepEqual(asked, ["one", "two", "three"]);
+  await assert.rejects(
+    ask(
+      () => failed(503),
+      () => failed(404),
+      () => failed(500),
+    ),
+    /500/,
+  );
+  await assert.rejects(
+    ask(() => failed(401), good),
+    /401/,
+  );
+  assert.deepEqual(asked, ["one"]);
+  await assert.rejects(
+    ask(() => said("Sure!"), good),
+    /not JSON/,
+  );
+  assert.deepEqual(asked, ["one"]);
+});
+
+test("QS-2 OpenRouter is asked for the rest of its list only when a model is too slow", async (t) => {
+  const asked = [];
+  let replies;
+  t.mock.method(globalThis, "fetch", async (_, { body }) => {
+    asked.push(JSON.parse(body).models);
+    return replies.shift()();
+  });
+  const slow = () => Promise.reject(new DOMException("too slow", "TimeoutError"));
+  const full = () => Response.json({ error: { message: "full" } }, { status: 429 });
+  const ask = createAsk(
+    chooseProviders({
+      OPENROUTER_API_KEY: "k",
+      JUDGE_FALLBACK: "openrouter/a/1,openrouter/a/2,openrouter/a/3",
+    }),
+  );
+  replies = [slow, full];
+  await assert.rejects(ask(game, pair, []), /full/);
+  assert.deepEqual(asked, [
+    ["a/1", "a/2", "a/3"],
+    ["a/2", "a/3"],
+  ]);
+});
+
+test("QS-2 the order is one list that can mix providers", () => {
+  const orderOf = (JUDGE_FALLBACK) =>
+    chooseProviders({ JUDGE_FALLBACK }).map(({ name, models }) => [name, models]);
+  const list =
+    '["Google/g-4", "Anthropic/haiku", "OpenRouter/a/one:free", "OpenRouter/free", "gemini/g-3"]';
+  assert.deepEqual(orderOf(list), [
+    ["gemini", ["g-4"]],
+    ["anthropic", ["haiku"]],
+    ["openrouter", ["a/one:free", "openrouter/free"]], // neighbours share a request
+    ["gemini", ["g-3"]],
+  ]);
+  assert.deepEqual(orderOf(" openai/a,openai/b , openai/a, "), [["openai", ["a", "b"]]]);
+  for (const bad of ["nope/model", "gemini", "gemini/", "toString/x"]) {
+    assert.throws(() => orderOf(bad), /needs provider\/model, not/, bad);
+  }
+  assert.throws(() => orderOf(","), /empty/);
+  assert.throws(() => chooseProviders({ JUDGE_TIMEOUT: "soon" }), /JUDGE_TIMEOUT/);
+  assert.throws(() => chooseProviders({ JUDGE_MODEL: "x" }), /now one list/); // the old settings
+});
+
+test("QS-2 the next provider is asked when one is full, slow, or refuses its key", async (t) => {
+  const asked = [];
+  const replies = {};
+  t.mock.method(globalThis, "fetch", async (url, { body }) => {
+    const { model, models } = JSON.parse(body);
+    asked.push(models ?? model);
+    return replies[new URL(url).host]();
+  });
+  const fail = (status) => () => Response.json({ error: { message: "no" } }, { status });
+  const providers = chooseProviders({
+    JUDGE_FALLBACK:
+      "openrouter/a/1,openrouter/a/2,openrouter/a/3,openrouter/free,anthropic/c,gemini/g,openai/o,gemini/h",
+    OPENROUTER_API_KEY: "k",
+    GEMINI_API_KEY: "k",
+    OPENAI_API_KEY: "k",
+  });
+  const steps = [];
+  let ask;
+  const run = async () => {
+    asked.length = steps.length = 0;
+    ask = createAsk(providers, { onFallback: (_, next) => steps.push(next) });
+    return ask(game, pair, []);
+  };
+  const [router, google, openai] = [
+    "openrouter.ai",
+    "generativelanguage.googleapis.com",
+    "api.openai.com",
+  ];
+
+  // Full everywhere on OpenRouter, which takes three models at a time. Anthropic has no key.
+  Object.assign(replies, { [router]: fail(503), [google]: fail(401), [openai]: good });
+  assert.equal((await run()).result.kind, "nothing");
+  assert.deepEqual(asked, [["a/1", "a/2", "a/3"], ["openrouter/free"], "g", "o"]);
+  assert.deepEqual(steps, ["openrouter/openrouter/free", "gemini/g", "openai/o"]);
+  // A key that is refused later on is skipped from then on.
+  asked.length = 0;
+  await ask(game, pair, []);
+  assert.deepEqual(asked, [["a/1", "a/2", "a/3"], ["openrouter/free"], "o"]);
+
+  // An error inside a successful reply counts too. A wrong key skips the rest of that provider.
+  const inside = () => Response.json({ error: { code: 503, message: "busy" } });
+  Object.assign(replies, { [router]: fail(401), [google]: inside });
+  await run();
+  assert.deepEqual(asked, [["a/1", "a/2", "a/3"], "g", "o"]);
+
+  replies[openai] = fail(500);
+  await assert.rejects(run(), /busy/);
+});
+
+test("QS-2 keys and models are checked at startup, and bad ones are skipped", async (t) => {
+  const providers = chooseProviders({
+    JUDGE_FALLBACK:
+      "openai/o,gemini/g,anthropic/gone,anthropic/haiku,openrouter/a/old:free,openrouter/a/new:free",
+    OPENAI_API_KEY: "k-openai",
+    GEMINI_API_KEY: "k-gemini",
+    ANTHROPIC_API_KEY: "k-anthropic",
+    OPENROUTER_API_KEY: "k-openrouter",
+  });
+  const reply = (status, body = {}) => Response.json(body, { status });
+  const haiku = "https://api.anthropic.com/v1/models/haiku";
+  const answers = {
+    "https://api.openai.com/v1/models/o": () => reply(401),
+    "https://generativelanguage.googleapis.com/v1beta/openai/models/g": () =>
+      reply(400, { error: { message: "Please pass a valid API key" } }),
+    "https://api.anthropic.com/v1/models/gone": () => reply(404),
+    [haiku]: () => reply(200),
+    "https://openrouter.ai/api/v1/key": () => reply(200),
+    "https://openrouter.ai/api/v1/models": () => reply(200, { data: [{ id: "a/new:free" }] }),
+  };
+  const fetched = t.mock.method(globalThis, "fetch", async (url) => answers[url]());
+  const health = createHealth(providers);
+  const checked = health.check();
+  assert.equal(health.getStatus().state, "checking");
+  await checked;
+  const usable = (await health.getUsable()).map(({ name, models }) => [name, models]);
+  assert.deepEqual(usable, [
+    ["anthropic", ["haiku"]],
+    ["openrouter", ["a/new:free"]],
+  ]);
+  const status = health.getStatus();
+  assert.deepEqual([status.judge, status.state], [true, "fallback"]);
+  assert.equal(status.model, "anthropic/haiku");
+  assert.equal(JSON.stringify(status).includes("k-"), false); // the game shows it, so no keys
+  assert.match(health.describe(), /Skipped gemini: GEMINI_API_KEY is not valid/);
+  const sent = fetched.mock.calls.map((call) => call.arguments).find(([url]) => url === haiku);
+  assert.equal(sent[1].headers["x-api-key"], "k-anthropic");
+
+  // Trouble with the check itself proves nothing about a key.
+  for (const url of Object.keys(answers)) answers[url] = () => Promise.reject(new Error("offline"));
+  const unsure = createHealth(providers);
+  await unsure.check();
+  assert.deepEqual([unsure.getStatus().state, (await unsure.getUsable()).length], ["ready", 4]);
+});
+
+test("QS-2 the status follows the answers: first choice, fallback, or down", async (t) => {
+  const providers = chooseProviders({
+    JUDGE_FALLBACK: "openai/one,gemini/two",
+    OPENAI_API_KEY: "k",
+    GEMINI_API_KEY: "k",
+  });
+  const full = () => Response.json({}, { status: 503 });
+  let replies;
+  t.mock.method(globalThis, "fetch", async () => replies.shift()());
+  const health = createHealth(providers);
+  const ask = createAsk(providers, { health });
+  const after = async (...list) => {
+    replies = list;
+    await ask(game, pair, []).catch(() => {});
+    const { state, model } = health.getStatus();
+    return [state, model];
+  };
+  assert.deepEqual(await after(good), ["ready", "openai/one"]);
+  assert.deepEqual(await after(full, good), ["fallback", "gemini/two"]);
+  assert.equal((await after(full, full))[0], "down");
+  assert.deepEqual(await after(good), ["ready", "openai/one"]);
+});
+
+test("QS-2 the status names the model that OpenRouter picked", async (t) => {
+  const served = async (list, model) => {
+    t.mock.method(globalThis, "fetch", async () => good(model));
+    const JUDGE_FALLBACK = list.map((m) => `openrouter/${m}`).join();
+    const providers = chooseProviders({ JUDGE_FALLBACK, OPENROUTER_API_KEY: "k" });
+    const health = createHealth(providers);
+    await createAsk(providers, { health })(game, pair, []);
+    return health.getStatus().model;
+  };
+  const free = ["a/one:free", "free"];
+  assert.equal(await served(free, "a/one:free"), "openrouter/a/one:free");
+  assert.equal(await served(free, "b/random:free"), "openrouter/openrouter/free");
+  assert.equal(await served(["a/x", "a/x-mini"], "a/x-mini-0101"), "openrouter/a/x-mini");
+});
+
+test("QS-2 the example file holds the default order, and others that end with free models", () => {
+  const example = readFileSync(new URL("../../.env.example", import.meta.url), "utf8");
+  const settings = parseEnv(example);
+  assert.equal(example.match(/^JUDGE_FALLBACK=/gm).length, 1); // one is in use
+  assert.deepEqual(chooseProviders(settings), chooseProviders({ ...settings, JUDGE_FALLBACK: "" }));
+  const orders = example
+    .match(/^#?JUDGE_FALLBACK=.+$/gm)
+    .map((line) => parseEnv(line.replace("#", "")));
+  assert.ok(orders.length > 5);
+  for (const order of orders) {
+    const chosen = chooseProviders(order);
+    const models = chosen.flatMap((p) => p.models.map((m) => `${p.name}/${m}`));
+    assert.equal(new Set(models).size, order.JUDGE_FALLBACK.split(",").length, "no doubles");
+    assert.equal(models.at(-1), "openrouter/openrouter/free");
+    assert.match(chosen.at(-1).models[0], /:free$/); // free and paid are never in one request
+  }
+});
+
+test("QS-2 when every model is at its limit, nobody is asked for six hours", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: 0 });
+  const providers = chooseProviders({
+    JUDGE_FALLBACK: "openai/one,gemini/two",
+    OPENAI_API_KEY: "k",
+    GEMINI_API_KEY: "k",
+  });
+  const no = (status, text) => () => Response.json({ error: { message: text } }, { status });
+  const quota = no(429, "You exceeded your current quota (insufficient_quota)");
+  const perDay = () =>
+    Response.json(
+      { error: { message: "Please retry in 30s", details: [{ quotaId: "RequestsPerDay" }] } },
+      { status: 429 },
+    );
+  let replies;
+  const fetched = t.mock.method(globalThis, "fetch", async () => replies.shift()());
+  const health = createHealth(providers);
+  const ask = createAsk(providers, { health });
+  const run = (...list) => {
+    replies = list;
+    return ask(game, pair, []);
+  };
+
+  // Full for a moment, or too many in a minute: both are asked again next time.
+  const busy = [no(429, "a/one is temporarily rate-limited upstream"), no(429, "5 per minute")];
+  await assert.rejects(run(...busy), (err) => !err.isLimit);
+  assert.equal(health.getStatus().state, "down");
+
+  // One at its limit is skipped, and the other goes on.
+  await run(quota, good);
+  await run(good);
+  assert.equal(fetched.mock.callCount(), 5);
+  assert.deepEqual(
+    [health.getStatus().state, health.getStatus().model],
+    ["fallback", "gemini/two"],
+  );
+
+  await assert.rejects(run(perDay), (err) => err.isLimit);
+  const { judge, state, model, retryAt, skipped } = health.getStatus();
+  assert.deepEqual([judge, state, model, retryAt], [false, "limit", null, 6 * 3600_000]);
+  assert.deepEqual(skipped[1], { what: "gemini/two", problem: "limit reached", retryAt });
+  await assert.rejects(run(), (err) => err.isLimit);
+  assert.equal(fetched.mock.callCount(), 6, "nothing is sent");
+
+  t.mock.timers.tick(6 * 3600_000);
+  assert.equal(health.getStatus().judge, true);
+  await run(good);
+  assert.equal(health.getStatus().state, "ready");
+});
+
+test("QS-2 without credits, paid models are skipped and free ones still answer", async (t) => {
+  const asked = [];
+  t.mock.method(globalThis, "fetch", async (_, { body }) => {
+    const { models } = JSON.parse(body);
+    asked.push(models);
+    return models[0].endsWith(":free")
+      ? good("a/3:free")
+      : Response.json({ error: { message: "no credits" } }, { status: 402 });
+  });
+  const providers = chooseProviders({
+    JUDGE_FALLBACK: ["a/1", "a/2", "a/3:free", "free"].map((m) => `openrouter/${m}`).join(),
+    OPENROUTER_API_KEY: "k",
+  });
+  await createAsk(providers)(game, pair, []);
+  assert.deepEqual(asked, [
+    ["a/1", "a/2"],
+    ["a/3:free", "openrouter/free"],
+  ]);
 });
 
 test("QS-2 the answer format only uses what every provider supports", () => {
@@ -178,7 +602,7 @@ test("QS-2 a chat reply is an answer only when it is whole", () => {
 });
 
 test("QS-2 a chat request sends the key, counts tokens once, and reports errors", async (t) => {
-  const provider = chooseProvider({ JUDGE_PROVIDER: "openrouter", OPENROUTER_API_KEY: "test-key" });
+  const providers = chooseProviders({ OPENROUTER_API_KEY: "test-key" });
   const body = {
     model: "some/model:free",
     choices: [
@@ -193,15 +617,15 @@ test("QS-2 a chat request sends the key, counts tokens once, and reports errors"
   let reply = () => Response.json(body);
   const fetched = t.mock.method(globalThis, "fetch", async () => reply());
   const seen = [];
-  const ask = createAsk(provider, { onUsage: (...args) => seen.push(args) });
-  assert.equal((await judgePair(game, pair, (c) => ask(c, pair))).kind, "nothing");
+  const ask = createAsk(providers, { onUsage: (...args) => seen.push(args) });
+  assert.equal((await judgePair(game, pair, ask)).kind, "nothing");
   const [url, { headers }] = fetched.mock.calls[0].arguments;
   assert.equal(url, "https://openrouter.ai/api/v1/chat/completions");
   assert.equal(headers.authorization, "Bearer test-key");
   assert.deepEqual(seen, [[{ input: 40, cached: 60, written: 0, output: 7 }, "some/model:free"]]);
 
   reply = () => Response.json([{ error: { message: "bad key" } }], { status: 400 });
-  await assert.rejects(ask(game, pair), /400 from openrouter.ai: bad key/);
+  await assert.rejects(ask(game, pair, []), /400 from openrouter.ai: bad key/);
   reply = () => new Response("<html>", { status: 502 });
-  await assert.rejects(ask(game, pair), /502 .* not JSON/);
+  await assert.rejects(ask(game, pair, []), /502 .* not JSON/);
 });

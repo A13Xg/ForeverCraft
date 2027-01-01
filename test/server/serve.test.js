@@ -78,16 +78,21 @@ test("QS-4 saving a review keeps the files' formatting", () => {
   }
 });
 
-test("QS-4 the admin server saves decisions and refuses bad requests", async (t) => {
+// A server with its own copy of the data. It stops, and the copy goes, when the test ends.
+async function startServer(t, options) {
   const dataDir = mkdtempSync(join(tmpdir(), "forevercraft-"));
   cpSync(new URL("../../src/data", import.meta.url), dataDir, { recursive: true });
-  const admin = createServer({ admin: true, dataDir });
-  await new Promise((r) => admin.listen(0, "127.0.0.1", r));
+  const own = createServer({ dataDir, log: () => {}, ...options });
+  await new Promise((r) => own.listen(0, "127.0.0.1", r));
   t.after(() => {
-    admin.close();
+    own.close();
     rmSync(dataDir, { recursive: true });
   });
-  const url = `http://127.0.0.1:${admin.address().port}`;
+  return { dataDir, url: `http://127.0.0.1:${own.address().port}` };
+}
+
+test("QS-4 the admin server saves decisions and refuses bad requests", async (t) => {
+  const { dataDir, url } = await startServer(t, { admin: true });
   const file = join(dataDir, "recipes/starter.json");
   const before = readFileSync(file, "utf8");
   assert.equal((await review(url, "{}", "text/plain")).status, 415);
@@ -110,4 +115,78 @@ test("QS-4 the admin server saves decisions and refuses bad requests", async (t)
   await review(url, JSON.stringify({ deny: [dust] }));
   writeFileSync(file, before);
   assert.equal((await undo()).status, 400, "undo never overwrites a later edit");
+});
+
+const ZORB = { kind: "new", name: "Zorb", also_called: [], emoji: "🗿", tags: ["fun"] };
+const PAIR = ["earth", "robot"];
+const post = (url, inputs, type = "application/json") =>
+  fetch(`${url}/judge`, {
+    method: "POST",
+    headers: { "Content-Type": type },
+    body: JSON.stringify({ inputs }),
+  });
+
+test("QS-4 the game has no judge without an AI key", async () => {
+  assert.deepEqual(await (await fetch(`${base}/judge/status`)).json(), {
+    judge: false,
+    state: "off",
+  });
+  assert.equal((await post(base, PAIR)).status, 405);
+});
+
+test("QS-4 the judge saves what it finds, and asks once for one pair", async (t) => {
+  let asked = 0;
+  const ask = async () => {
+    asked++;
+    await new Promise((r) => setTimeout(r, 30));
+    return { reason: "Because.", result: ZORB };
+  };
+  const { dataDir, url } = await startServer(t, { ask });
+  const status = await (await fetch(`${url}/judge/status`)).json();
+  assert.deepEqual([status.judge, status.state], [true, "ready"]);
+  assert.equal((await post(url, PAIR, "text/plain")).status, 415);
+  for (const inputs of [undefined, "earth", ["earth"], ["earth", "nope"]]) {
+    assert.equal((await post(url, inputs)).status, 400, String(inputs));
+  }
+  assert.equal(asked, 0);
+
+  const replies = await Promise.all([post(url, PAIR), post(url, [...PAIR].reverse())]);
+  const [one, two] = await Promise.all(replies.map((r) => r.json()));
+  assert.deepEqual(one, two);
+  assert.deepEqual([one.kind, one.output, one.item.origin], ["new", "zorb", "generated"]);
+  assert.deepEqual([one.recipe.inputs, one.recipe.reviewed], [PAIR, false]);
+  const saved = JSON.parse(readFileSync(join(dataDir, "recipes/starter.json"), "utf8"));
+  assert.deepEqual(saved.at(-1), one.recipe);
+  assert.equal((await (await post(url, PAIR)).json()).kind, "known");
+  assert.equal(asked, 1);
+});
+
+test("QS-4 nothing is remembered but not saved, and trouble stays in the log", async (t) => {
+  const logged = [];
+  let reply = async () => ({ reason: "No link.", result: { kind: "nothing" } });
+  let asked = 0;
+  const ask = (...args) => (asked++, reply(...args));
+  const options = { ask, dailyLimit: 3, log: (line) => logged.push(line) };
+  const { dataDir, url } = await startServer(t, options);
+  const files = () =>
+    ["items/starter", "recipes/starter", "review/no-result"]
+      .map((file) => readFileSync(join(dataDir, `${file}.json`), "utf8"))
+      .join("");
+  const before = files();
+  for (let i = 0; i < 2; i++) assert.equal((await (await post(url, PAIR)).json()).output, null);
+  assert.equal(asked, 1);
+
+  reply = () => Promise.reject(new Error("secret detail"));
+  for (let i = 0; i < 2; i++) {
+    const failed = await post(url, ["fire", "robot"]);
+    assert.deepEqual([failed.status, await failed.json()], [502, { error: "no answer" }]);
+  }
+  assert.match(logged.join(), /secret detail/);
+  const limited = await post(url, ["fire", "robot"]);
+  assert.deepEqual([limited.status, await limited.json()], [429, { error: "limit" }]);
+  assert.equal(asked, 3);
+  const status = await (await fetch(`${url}/judge/status`)).json();
+  assert.deepEqual([status.judge, status.state], [false, "limit"]); // so the game stops asking
+  assert.ok(status.retryAt > Date.now() && status.retryAt <= Date.now() + 24 * 3600_000);
+  assert.equal(files(), before);
 });

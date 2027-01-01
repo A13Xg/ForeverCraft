@@ -3,6 +3,7 @@
 Status: Proposed
 Date: 2026-12-30
 Supersedes: 0003, decisions 1 to 5
+Changed by: 0012 (up to three requests, and `nothing` is not saved by the game) and 0013 (one list of models across providers)
 
 ## Context
 
@@ -22,12 +23,13 @@ When a player combines a pair with no recipe, an AI judge decides the result. AD
 
 ## Consequences
 
-- An answer of `nothing` is saved in `no-result.json` and is not shown in the review menu.
+- An answer of `nothing` that is saved from the command line goes to `no-result.json`, and is not shown in the review menu.
 - A denied pair is asked again, and may get the same answer.
 - Adding an item changes the list, so the next request pays for the cached part again.
 - Past a few thousand items the list should be cut to the closest matches.
-- `openrouter/free` costs nothing, but picks a random model for each request and has daily limits. OpenRouter is told to use only models that support the answer format.
-- Follow-up: the server endpoint, one request at a time for each pair, rate and budget limits, and the waiting state in the game. Cloudflare Workers cannot write these files (ADR 0006), so a hosted version needs the registry.
+- The free models were chosen on 2026-12-31. GLM 5.3 and Particle-1 come first because they are the cleverest, but an [independent test](https://www.teamday.ai/blog/best-free-ai-models-openrouter-2026) found them often full. Nemotron 3.5 Super VL is the safety net: it answered 38 of 38 requests correctly there, but scores low on general intelligence (13 on the [Artificial Analysis index](https://artificialanalysis.ai/models/nemotron-3-5-super-vl)). Which one answers changes from question to question. A small trial of four pairs agreed with the order: GLM answered all four with a good idea in 3 to 7 seconds, Particle-1 three, and Nemotron said "nothing" three times and timed out once.
+- Free models have daily limits, may train on what is sent, and can disappear. The list in `.env.example` needs a check now and then.
+- The server endpoint, the limits, and the waiting state in the game are in ADR 0012. Cloudflare Workers cannot write these files (ADR 0006), so a hosted version needs the registry.
 
 ## Alternatives considered
 

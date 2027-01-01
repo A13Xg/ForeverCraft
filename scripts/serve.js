@@ -1,11 +1,17 @@
 // Local static server for the slice. Zero dependencies (node:http only).
-// With --admin it also saves review decisions (scripts/admin.js), and only listens on this computer.
+// With --admin it also saves review decisions (scripts/admin.js). With an AI key it also asks the judge
+// about new pairs (scripts/judge/service.js). Both change files, so then it only listens on this computer.
 // Maps: / -> src/client, /core/ -> src/core, /data/ -> src/data.
+import { existsSync } from "node:fs";
 import { createServer as createHttpServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createReviewer } from "./admin.js";
+import { ENV_FILE } from "./content-files.js";
+import { createHealth } from "./judge/health.js";
+import { chooseProviders, createAsk } from "./judge/providers.js";
+import { createJudge } from "./judge/service.js";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)), "src");
 
@@ -51,8 +57,17 @@ export function resolveFile(urlPath, dataDir = DATA) {
   return file;
 }
 
-export function createServer({ admin = false, dataDir = DATA } = {}) {
+// `ask` asks the AI about a pair (createAsk). Without it, a pair with no recipe makes nothing.
+export function createServer({
+  admin = false,
+  dataDir = DATA,
+  ask = null,
+  health,
+  dailyLimit,
+  log,
+} = {}) {
   const review = admin ? createReviewer(dataDir) : null;
+  const judge = ask ? createJudge({ dataDir, ask, health, dailyLimit, log }) : null;
   return createHttpServer(async (req, res) => {
     const headers = { "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff" };
     const sendJson = (status, body) =>
@@ -63,8 +78,12 @@ export function createServer({ admin = false, dataDir = DATA } = {}) {
           "Cache-Control": "no-store",
         })
         .end(JSON.stringify(body));
-    // The status answers either way, so the client can hide the menu without a failed request.
+    // The status answers either way, so the client knows what is on without a failed request.
     if (req.method === "GET" && req.url === "/admin/status") return sendJson(200, { admin });
+    if (req.method === "GET" && req.url === "/judge/status")
+      return sendJson(200, judge?.getStatus() ?? { judge: false, state: "off" });
+    if (judge && req.method === "POST" && req.url === "/judge")
+      return sendJson(...(await judge.handle(req)));
     if (admin && req.method === "POST" && ["/admin/review", "/admin/undo"].includes(req.url)) {
       return sendJson(...(await review(req)));
     }
@@ -100,12 +119,30 @@ export function createServer({ admin = false, dataDir = DATA } = {}) {
   });
 }
 
+// The settings of the judge, or none when there is no key or a setting is wrong. The game works without it.
+function judgeSettings() {
+  try {
+    const providers = chooseProviders();
+    if (!providers.some(({ apiKey }) => apiKey)) return {};
+    const onFallback = (err, next) => console.log(`${err.message}. Asking ${next} instead.`);
+    const dailyLimit = Number(process.env.JUDGE_DAILY_LIMIT) || undefined;
+    const health = createHealth(providers);
+    health.check().then(() => console.log(health.describe()));
+    return { ask: createAsk(providers, { onFallback, health }), health, dailyLimit };
+  } catch (err) {
+    console.log(`The AI judge is off: ${err.message}`);
+    return {};
+  }
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE); // keeps variables that are already set
   const port = Number(process.env.PORT) || 3000;
   const admin = process.argv.includes("--admin");
-  createServer({ admin }).listen(port, admin ? "127.0.0.1" : undefined, () => {
-    console.log(
-      `ForeverCraft running at http://localhost:${port}${admin ? " with the admin menu" : ""}`,
-    );
+  const settings = judgeSettings();
+  const extras = [admin && "the admin menu", settings.ask && "the AI judge"].filter(Boolean);
+  createServer({ admin, ...settings }).listen(port, extras.length ? "127.0.0.1" : undefined, () => {
+    const also = extras.length ? ` with ${extras.join(" and ")}` : "";
+    console.log(`ForeverCraft running at http://localhost:${port}${also}`);
   });
 }
