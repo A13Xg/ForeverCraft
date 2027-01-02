@@ -453,9 +453,13 @@ test("QS-5 right-click removes a tile and double-click copies it", async ({ page
   await dockTile(page, "Earth").click();
   await boardTile(page, "Earth").dblclick();
   await expect(boardTile(page, "Earth")).toHaveCount(2);
-  const a = await boardTile(page, "Earth").first().boundingBox();
-  const b = await boardTile(page, "Earth").last().boundingBox();
-  expect(Math.abs(a.x - b.x) >= 112 || Math.abs(a.y - b.y) >= 112).toBe(true);
+  // The copy slides out of the first tile, so they only lie apart after a moment.
+  const isApart = async () => {
+    const a = await boardTile(page, "Earth").first().boundingBox();
+    const b = await boardTile(page, "Earth").last().boundingBox();
+    return Math.abs(a.x - b.x) >= 112 || Math.abs(a.y - b.y) >= 112;
+  };
+  await expect.poll(isApart).toBe(true);
   await boardTile(page, "Earth").first().click({ button: "right" });
   await expect(boardTile(page, "Earth")).toHaveCount(1);
 });
