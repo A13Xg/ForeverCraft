@@ -29,8 +29,53 @@ body {
 #game-root {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: calc(100vh - var(--frame-top) - var(--frame));
   min-height: 480px;
+  margin: 0 var(--frame);
+}
+
+/* ---- Admin mode: a striped frame around the whole game ---- */
+body {
+  --frame: 0px;
+  --frame-top: 0px;
+}
+
+body.is-admin {
+  --frame: 10px;
+  --frame-top: 36px;
+
+  background: repeating-linear-gradient(-45deg, #f5b800 0 14px, #17130a 14px 28px) fixed;
+}
+
+.admin-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: var(--frame-top);
+}
+
+.admin-bar span,
+.admin-bar .button {
+  height: 28px;
+  padding: 0 14px;
+  border: 2px solid #fff;
+  border-radius: var(--radius-sm);
+  background: #7a0016;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.admin-bar .button {
+  background: #d90429;
+  cursor: pointer;
+}
+
+.admin-bar .button:hover {
+  background: #fff;
+  color: #b3001b;
 }
 
 /* ---- Workspace ---- */
@@ -126,18 +171,32 @@ body {
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 22px;
-  height: 22px;
+  width: 15px;
+  height: 15px;
   padding: 0;
   border: 1px solid var(--outline-variant);
   border-radius: 50%;
   background: var(--surface-container-high);
   color: var(--on-surface);
   font:
-    italic 700 13px/1 Georgia,
+    italic 700 10px/1 Georgia,
     serif;
   cursor: pointer;
   opacity: 0;
+  transition: opacity 120ms;
+}
+
+/* It is small to look at, but not to press. */
+.tile-info::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.tile-info:hover {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .ws-tile:hover .tile-info,
@@ -244,6 +303,102 @@ body {
   resize: vertical;
 }
 
+.answers-row {
+  margin: 0 0 var(--gutter-sm);
+}
+
+#answers-list {
+  overflow-y: auto;
+}
+
+.answer .answer-pair {
+  font-weight: 600;
+}
+
+.answer .review-kind {
+  display: block;
+}
+
+.answer-warning {
+  color: var(--slow);
+  font-size: 12px;
+}
+
+.answer-body {
+  padding: 0 12px var(--gutter-sm);
+  font-size: 13px;
+  user-select: text;
+}
+
+.answer-body p {
+  margin: 0 0 var(--gutter-sm);
+}
+
+.ideas {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ideas th,
+.ideas td {
+  padding: 6px var(--gutter-sm) 6px 0;
+  border-top: 1px solid var(--outline-variant);
+  text-align: left;
+  vertical-align: top;
+}
+
+.fit-strong {
+  color: var(--good);
+}
+
+.fit-fair {
+  color: var(--celebrate);
+}
+
+.fit-weak {
+  color: var(--on-surface-variant);
+}
+
+/* What happens while a model is asked, like a console. */
+.log {
+  margin-top: var(--gutter-sm);
+  padding: var(--gutter-sm) 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--on-surface-variant);
+  font: 400 12px/18px var(--font-mono);
+}
+
+.log ol {
+  max-height: 180px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.log li {
+  overflow-wrap: anywhere;
+}
+
+.log .is-approve {
+  color: var(--good);
+}
+
+.log .is-deny,
+.log .is-error {
+  color: var(--error);
+}
+
+.log .is-step {
+  color: var(--on-surface);
+}
+
+#helper-log-now {
+  margin: 0;
+  color: var(--primary);
+}
+
 .decided {
   display: flex;
   flex-wrap: wrap;
@@ -307,6 +462,19 @@ body {
 .field:hover {
   border-color: var(--outline);
   background: var(--surface-container-high);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color 120ms,
+      border-color 120ms,
+      transform 120ms var(--ease-pop);
+  }
+
+  .button:active:not(:disabled) {
+    transform: scale(0.94);
+  }
 }
 
 .button:disabled {
@@ -386,6 +554,138 @@ body {
   font-weight: 600;
 }
 
+/* ---- What the AI is working on ---- */
+.progress {
+  top: 64px;
+  left: 50%;
+  display: block;
+  width: 300px;
+  max-width: calc(100% - 2 * var(--gutter-md));
+  transform: translateX(-50%);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+  background: rgb(11 28 48 / 0.95);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.progress.is-open {
+  width: 400px;
+}
+
+#progress-toggle {
+  display: flex;
+  gap: var(--gutter-sm);
+  align-items: center;
+  width: 100%;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: 600 13px/18px var(--font-body);
+  cursor: pointer;
+}
+
+#progress-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+#progress-summary {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* It opens downwards, unlike the dock. */
+.progress .chevron {
+  margin-top: -3px;
+  transform: rotate(225deg);
+}
+
+.progress.is-open .chevron {
+  margin-top: 3px;
+  transform: rotate(45deg);
+}
+
+#progress-list {
+  display: flex;
+  gap: var(--gutter-xs);
+  margin: 0;
+  padding: 0 12px var(--gutter-sm);
+  list-style: none;
+}
+
+.progress-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress-row > span {
+  display: none;
+}
+
+.progress.is-open #progress-list {
+  display: grid;
+  gap: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.progress.is-open .progress-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--gutter-sm);
+}
+
+.progress.is-open .progress-row > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.progress-pair {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+.progress-stage {
+  color: var(--on-surface-variant);
+}
+
+.progress-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  margin-top: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--surface-container-highest);
+}
+
+.progress-fill {
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: inherit;
+  background: var(--invented);
+  transition:
+    transform 1s cubic-bezier(0.1, 0.6, 0.2, 1),
+    background-color 300ms;
+}
+
+.is-good .progress-fill {
+  background: var(--good);
+}
+
+.is-none .progress-fill {
+  background: var(--outline);
+}
+
+.is-bad .progress-fill {
+  background: var(--slow);
+}
+
 .counter {
   display: flex;
   align-items: center;
@@ -444,6 +744,26 @@ body {
     transform 140ms var(--ease-pickup);
 }
 
+/* The light behind the tiles. Both canvases are as large as the window, and the workspace cuts this one off. */
+#effects-behind {
+  position: absolute;
+  top: calc(-1 * var(--frame-top)); /* so that it covers the window, also in admin mode */
+  left: calc(-1 * var(--frame));
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* The canvas with the particles (ui/effects.js), above everything but the dialogs. */
+#effects {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* Without an emoji font first, some systems draw a few of them, such as ⚓, as plain symbols. */
 .emoji,
 .item-emoji {
@@ -486,22 +806,24 @@ body {
   box-shadow:
     0 18px 36px -8px rgb(0 0 0 / 0.55),
     0 4px 12px -2px rgb(0 0 0 / 0.35);
-  transform: scale(1.06) rotate(-2deg);
+  transform: scale(1.08) rotate(var(--tilt, 0deg)); /* --tilt: createSway in ui/motion.js */
   z-index: 30;
   cursor: grabbing;
 }
 
 .ws-tile.is-returning {
   transition:
-    left 180ms var(--ease-merge),
-    top 180ms var(--ease-merge);
+    left 320ms var(--ease-back),
+    top 320ms var(--ease-back);
 }
 
 .tile.is-drop-target {
   border-color: var(--primary);
   background: var(--surface-container-highest);
-  box-shadow: 0 0 0 2px var(--primary);
-  transform: scale(1.06);
+  box-shadow:
+    0 0 0 2px var(--primary),
+    0 0 28px rgb(180 197 255 / 0.35);
+  transform: scale(1.08);
 }
 
 .tile .emoji {
@@ -530,11 +852,11 @@ body {
   }
 
   .tile.is-failing .emoji {
-    animation: shake 320ms ease-out;
+    animation: shake 420ms ease-out;
   }
 
-  .tile.is-placed .emoji {
-    animation: pop 220ms var(--ease-pop);
+  .tile.is-drop-target .emoji {
+    animation: nod 520ms ease-in-out infinite alternate;
   }
 
   .label {
@@ -542,20 +864,28 @@ body {
   }
 }
 
+/* It dies down, like something that was hit. */
 @keyframes shake {
-  20%,
-  60% {
-    transform: translateX(-6px);
+  12% {
+    transform: translateX(-9px) rotate(-7deg);
   }
-  40%,
-  80% {
-    transform: translateX(6px);
+  32% {
+    transform: translateX(7px) rotate(6deg);
+  }
+  52% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  74% {
+    transform: translateX(3px) rotate(2deg);
   }
 }
 
-@keyframes pop {
+@keyframes nod {
   0% {
-    transform: scale(0.5);
+    transform: scale(1.1) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1.16) rotate(5deg);
   }
 }
 
@@ -577,83 +907,75 @@ body {
   }
 }
 
-/* First discovery: short bloom and a label. */
-@media (prefers-reduced-motion: no-preference) {
-  .tile.is-new {
-    animation: discovery-bloom 380ms ease-out;
-  }
+/* A new element has a border until it is used, or looked at in the dock (ui/fresh.js). It is dashed for one
+   that the AI judge thought up. It lies over the tile, so that it can fade without moving anything. */
+.is-fresh::after,
+.is-fading::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+}
 
-  .tile.is-made {
-    animation: discovery-bloom 240ms var(--ease-merge);
+.is-fresh::after {
+  border: 2px solid var(--primary);
+  box-shadow:
+    0 0 14px rgb(180 197 255 / 0.35),
+    inset 0 0 12px rgb(180 197 255 / 0.14);
+}
+
+.is-fresh.is-generated::after {
+  border: 2px dashed var(--invented);
+  box-shadow:
+    0 0 14px rgb(217 166 255 / 0.35),
+    inset 0 0 12px rgb(217 166 255 / 0.14);
+}
+
+/* --faded is how long ago it started, below zero, so that a tile that is drawn again goes on. */
+.is-fading {
+  --fade: 3000ms;
+}
+
+.is-fading::after {
+  animation: fade-away var(--fade) var(--faded, 0ms) ease-in forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-fading::before {
+    z-index: 1;
+    background: linear-gradient(
+        110deg,
+        transparent 40%,
+        rgb(255 255 255 / 0.1) 46%,
+        rgb(255 255 255 / 0.42) 50%,
+        rgb(255 255 255 / 0.1) 54%,
+        transparent 60%
+      )
+      no-repeat;
+    background-size: 300% 100%;
+    animation:
+      shimmer calc(var(--fade) / 2) var(--faded, 0ms) ease-in-out 2 both,
+      fade-away var(--fade) var(--faded, 0ms) ease-in forwards;
   }
 }
 
-@keyframes discovery-bloom {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.5;
+@keyframes fade-away {
+  100% {
+    opacity: 0;
   }
-  60% {
-    transform: scale(1.04);
-    opacity: 1;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
   }
   100% {
-    transform: scale(1);
-    opacity: 1;
+    background-position: 0 0;
   }
 }
 
-.spark {
-  position: absolute;
-  z-index: 25;
-  width: 6px;
-  height: 6px;
-  margin: -3px;
-  border-radius: 50%;
-  background: var(--outline);
-  pointer-events: none;
-}
-
-.spark-new {
-  width: 8px;
-  height: 8px;
-  margin: -4px;
-  background: var(--primary);
-}
-
-.confetti {
-  position: absolute;
-  z-index: 40;
-  width: 8px;
-  height: 14px;
-  margin: -7px -4px;
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-.confetti-0 {
-  background: var(--primary);
-}
-
-.confetti-1 {
-  background: var(--celebrate);
-}
-
-.confetti-2 {
-  background: var(--invented);
-}
-
-.confetti-3 {
-  background: var(--error);
-}
-
-.confetti-4 {
-  background: var(--on-surface);
-}
-
-/* An element the AI judge thought up keeps its own outline, on the workspace, in the dock, and in
-   Discoveries. */
-.is-generated,
+/* In Discoveries the outline of such an element stays. */
 .card.is-generated {
   border: 2px dashed var(--invented);
 }
@@ -681,6 +1003,11 @@ body {
     animation: judging 800ms ease-in-out infinite alternate;
   }
 
+  /* --heat goes from 0 to 1 with the stages of the AI (ui/game.js). */
+  .tile.is-judging .emoji {
+    animation: tremble 190ms linear infinite;
+  }
+
   .tile.is-unsure {
     animation: unsure 900ms ease-out;
   }
@@ -688,9 +1015,20 @@ body {
 
 @keyframes judging {
   100% {
-    opacity: 0.45;
+    opacity: 0.68;
     transform: scale(0.95);
     outline-offset: 8px;
+  }
+}
+
+@keyframes tremble {
+  25% {
+    transform: translate(calc(var(--heat, 0.2) * -3px), calc(var(--heat, 0.2) * 2px))
+      rotate(calc(var(--heat, 0.2) * -5deg));
+  }
+  75% {
+    transform: translate(calc(var(--heat, 0.2) * 3px), calc(var(--heat, 0.2) * -2px))
+      rotate(calc(var(--heat, 0.2) * 5deg));
   }
 }
 
@@ -712,6 +1050,7 @@ body {
 }
 
 .leaving {
+  z-index: 24;
   pointer-events: none;
 }
 
@@ -959,6 +1298,125 @@ body {
 }
 
 /* ---- Dialogs ---- */
+/* They rise a little as they open, and sink as they close. */
+@media (prefers-reduced-motion: no-preference) {
+  .dialog,
+  .dialog::backdrop {
+    transition:
+      opacity 180ms,
+      transform 220ms var(--ease-pickup),
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
+  }
+
+  .dialog:not([open]),
+  .dialog:not([open])::backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dialog:not([open]) {
+    transform: translateY(10px) scale(0.98);
+  }
+
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    .dialog[open] {
+      transform: translateY(14px) scale(0.97);
+    }
+  }
+
+  .progress {
+    transition: width 220ms var(--ease-pickup);
+    animation: progress-in 260ms var(--ease-pickup);
+  }
+
+  .item-emoji {
+    animation: float 3.6s ease-in-out infinite alternate;
+  }
+}
+
+/* The hint waits until the last tiles are gone. */
+@media (prefers-reduced-motion: no-preference) {
+  .empty-hint {
+    animation: hint-in 400ms 450ms backwards;
+  }
+}
+
+@keyframes hint-in {
+  0% {
+    opacity: 0;
+  }
+}
+
+@keyframes progress-in {
+  0% {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+@keyframes float {
+  100% {
+    translate: 0 -7px;
+  }
+}
+
+/* Lit in the colour of the element. */
+.dialog.item {
+  background:
+    radial-gradient(circle at 50% 84px, var(--glow, transparent), transparent 190px),
+    var(--surface-container-low);
+}
+
+.volume {
+  display: flex;
+  gap: var(--gutter-md);
+  align-items: center;
+  font-weight: 600;
+}
+
+.volume input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--primary);
+}
+
+#sound-button {
+  display: grid;
+  place-items: center;
+}
+
+#sound-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+#sound-button .speaker {
+  fill: currentcolor;
+  stroke: none;
+}
+
+#sound-button .muted,
+#sound-button.is-off .waves {
+  display: none;
+}
+
+#sound-button.is-off .muted {
+  display: inline;
+}
+
+#sound-button.is-off {
+  color: var(--on-surface-variant);
+}
 .dialog {
   width: min(400px, calc(100vw - 32px));
   padding: var(--gutter-lg);
@@ -1196,6 +1654,294 @@ body {
   max-height: min(800px, calc(100vh - 32px));
 }
 
+/* The title has a row of its own, above the buttons. */
+#admin-summary {
+  flex: 1 0 60%;
+}
+
+#admin-dialog .dialog-head .hint + .button {
+  margin-left: 0;
+}
+
+#build-close {
+  margin-left: auto;
+}
+
+#helper-preview .flow-warning:empty {
+  display: none;
+}
+
+#admin-dialog .dialog-head {
+  flex-wrap: wrap;
+  gap: var(--gutter-sm);
+}
+
+/* ---- Making a recipe by hand ---- */
+.build-form {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: var(--gutter-sm);
+  align-items: start;
+  margin-top: 12px;
+}
+
+.build-form label {
+  display: grid;
+  gap: var(--gutter-xs);
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.build-form .field,
+.build-row .field {
+  width: 100%;
+  min-width: 0;
+}
+
+.build-form .hint {
+  min-height: 16px;
+  font-weight: 400;
+}
+
+.build-form .hint.is-new {
+  color: var(--celebrate);
+}
+
+.build-form .hint.is-wrong {
+  color: var(--error);
+}
+
+.build-form .plus {
+  margin-top: 28px;
+}
+
+.build-form .button {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+/* How each new ingredient is made, and the pop-up to choose it. */
+.build-connections {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--gutter-xs);
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  list-style: none;
+}
+
+.build-connections:empty {
+  display: none;
+}
+
+.build-connections li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
+.connect-result {
+  height: 36px;
+  font-size: 16px;
+  line-height: 36px;
+}
+
+#connect-message {
+  color: var(--error);
+  font-size: 13px;
+  grid-column: 1 / -1;
+  min-height: 20px;
+  margin: 0;
+}
+
+.connect-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+#build-message {
+  flex: none;
+  min-height: 16px;
+}
+
+.build-preview {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* On a small screen the window scrolls, so that the plan never shrinks to nothing. */
+.build-preview:not(:empty) {
+  min-height: min(260px, 50vh);
+}
+
+.build-title {
+  margin: var(--gutter-sm) 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.build-preview > .review-kind {
+  margin: 0;
+}
+
+.build-list {
+  display: grid;
+  gap: var(--gutter-sm);
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build-entry {
+  padding: 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+}
+
+.build-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  gap: var(--gutter-sm);
+  align-items: center;
+  margin-top: 12px;
+}
+
+/* The elements that match what is typed. */
+.item-list {
+  position: fixed;
+  margin: 0;
+  padding: var(--gutter-xs);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  list-style: none;
+}
+
+.item-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+  padding: 3px var(--gutter-sm);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+}
+
+.item-option:hover,
+.item-option[aria-selected="true"] {
+  background: var(--surface-container-highest);
+}
+
+.item-option .emoji {
+  width: 24px;
+  font-size: 18px;
+}
+
+.item-more {
+  padding: 3px var(--gutter-sm);
+  color: var(--on-surface-variant);
+  font-size: 12px;
+}
+
+.build-ways {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--gutter-xs);
+}
+
+.build-effects {
+  margin-bottom: 12px;
+}
+
+.live-note ul {
+  margin: var(--gutter-xs) 0 0;
+  padding-left: 20px;
+}
+
+/* ---- Looking at what the helper decided ---- */
+.decision {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--gutter-sm);
+  padding: 2px 0;
+}
+
+.decision .field {
+  flex: none;
+  width: auto;
+  height: 28px;
+  padding: 0 var(--gutter-sm);
+  font-size: 12px;
+}
+
+.decision.is-changed {
+  color: var(--celebrate);
+}
+
+.fold-tools {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 12px;
+}
+
+.fold-tools .button,
+.button-check {
+  height: 26px;
+  padding: 0 var(--gutter-sm);
+  font-size: 12px;
+}
+
+.button-check {
+  color: var(--good);
+}
+
+.fold-inner {
+  margin: 0 12px 12px;
+}
+
+.sure {
+  position: fixed;
+  margin: 0;
+  padding: var(--gutter-sm);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  font-size: 13px;
+}
+
+.sure .button {
+  height: 26px;
+  margin-left: var(--gutter-xs);
+  padding: 0 10px;
+}
+
+.suggested {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: var(--gutter-md);
+  align-items: baseline;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--surface-container-high);
+}
+
+.suggested .name {
+  font-weight: 600;
+}
+
+/* In the auto-workflow what the helper said goes under the pair. */
+.flow .picks .review-kind {
+  grid-column: 1 / -1;
+}
+
 .button-quiet {
   border-color: transparent;
   background: none;
@@ -1273,6 +2019,24 @@ body {
   cursor: pointer;
 }
 
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-sm);
+}
+
+.pick label {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-replace {
+  flex: none;
+  height: 24px;
+  padding: 0 var(--gutter-sm);
+  font-size: 12px;
+}
+
 .picks input {
   flex: none;
   margin: 0;
@@ -1302,6 +2066,137 @@ body {
 
 .button-deny {
   color: var(--error);
+}
+
+/* ---- What is approved, and the icons ---- */
+.approved {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  outline: none;
+}
+
+.approved .field[type="search"] {
+  flex: none;
+  width: 100%;
+}
+
+.approved-more {
+  padding: 12px;
+  text-align: center;
+}
+
+.live-note,
+.live-warning {
+  margin: 0;
+  padding: var(--gutter-sm) 12px;
+  border: 1px solid var(--slow);
+  border-radius: var(--radius-sm);
+  background: rgb(255 179 71 / 0.1);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.live-warning {
+  grid-column: 1 / -1;
+}
+
+.live-warning ul {
+  margin: var(--gutter-xs) 0 var(--gutter-sm);
+  padding-left: 20px;
+}
+
+.button-danger,
+.review-actions .button-danger {
+  border-color: transparent;
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.icon-button {
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* It opens a list, so it has an arrow. */
+.icon-button {
+  position: relative;
+}
+
+.icon-button::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -1px;
+  border: 5px solid transparent;
+  border-top-color: var(--primary);
+  border-bottom-width: 0;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  border-color: var(--primary);
+  background: var(--surface-container-highest);
+}
+
+.icon-picker {
+  position: fixed;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  height: 380px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+.icon-picker:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+}
+
+.icon-picker .field {
+  flex: none;
+  width: 100%;
+}
+
+.icon-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  align-content: start;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.icon-choice {
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.icon-choice:hover,
+.icon-choice:focus-visible {
+  background: var(--surface-container-highest);
+}
+
+.icon-choice.is-now {
+  border-color: var(--primary);
 }
 
 /* Hundreds of rows, so their buttons stay calm. */
@@ -1639,7 +2534,7 @@ kbd {
   position: fixed;
   z-index: 100;
   pointer-events: none;
-  transform: scale(1.05);
+  transform: scale(1.08) rotate(var(--tilt, 0deg));
   box-shadow:
     0 18px 36px -8px rgb(0 0 0 / 0.55),
     0 4px 12px -2px rgb(0 0 0 / 0.35);
@@ -1665,6 +2560,10 @@ kbd {
     transition: none;
     transform: none;
   }
+
+  .progress-fill {
+    transition: none;
+  }
 }
 
 /* Narrow windows: drop the hints and the wordmark before the controls. */
@@ -1684,6 +2583,10 @@ kbd {
 
   .hud-right {
     right: var(--gutter-md);
+  }
+
+  .progress {
+    top: 56px;
   }
 }
 
@@ -1727,9 +2630,44 @@ kbd {
     grid-column: 1;
   }
 
+  .build-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .build-form .plus {
+    margin: 0;
+    justify-self: center;
+  }
+
+  .suggested {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .hud-right {
     top: 56px;
     left: var(--gutter-md);
     right: auto;
+  }
+
+  /* The search gets the room next to the button, and the rest goes below. */
+  #dock {
+    padding-inline: var(--gutter-md);
+  }
+
+  .dock-bar {
+    flex-wrap: wrap;
+    gap: var(--gutter-sm);
+  }
+
+  #dock-search {
+    flex: 1 1 calc(100% - 130px);
+  }
+
+  .zoom {
+    margin-left: auto;
+  }
+
+  .progress {
+    top: 96px;
   }
 }

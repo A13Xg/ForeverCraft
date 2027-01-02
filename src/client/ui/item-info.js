@@ -1,4 +1,5 @@
 // The pop-up about one element: what it is, and the recipes the player knows for it (FR-17).
+import { colorsOf } from "./effects.js";
 import { animate, make } from "./tile.js";
 
 export function mountItemInfo({ state, book, items }) {
@@ -19,6 +20,7 @@ export function mountItemInfo({ state, book, items }) {
   return function show(id, from) {
     const item = items.get(id);
     $("item-emoji").textContent = item.emoji;
+    dialog.style.setProperty("--glow", `rgb(${colorsOf(item.emoji)[0]} / 0.26)`);
     $("item-name").textContent = item.name;
     $("item-tags").textContent = item.tags.join(" · ");
     $("item-description").textContent = item.description ?? "";

@@ -11,6 +11,8 @@ import { mountAdmin } from "./ui/admin.js";
 import { mountGame } from "./ui/game.js";
 import { mountInfo } from "./ui/info.js";
 import { mountLights } from "./ui/lights.js";
+import { mountSoundControl } from "./ui/sound-control.js";
+import { createSounds } from "./ui/sounds.js";
 
 const live = document.getElementById("live-announcer");
 const announce = (msg) => {
@@ -46,17 +48,23 @@ async function start() {
     console.warn(`Dropped unknown items from the save: ${restored.dropped.join(", ")}`);
   }
   const state = restored ?? freshState(startJson);
+  const sounds = createSounds();
+  let admin;
   mountGame({
     state,
+    sounds,
     book,
     items,
     depths,
     judge: createJudge(connection),
     announce,
     newState: (mode) => freshState(startJson, mode),
+    onLearned: () => admin?.refresh(),
   });
+  mountSoundControl({ sounds, announce });
   mountLights({ connection });
-  mountInfo({ admin: await mountAdmin({ itemJson, recipeJson, announce }), announce });
+  admin = await mountAdmin({ announce });
+  mountInfo({ admin, announce });
 }
 
 start().catch((err) => {

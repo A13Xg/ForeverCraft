@@ -43,10 +43,15 @@ Do not write one for routine choices, such as naming a variable.
 | 0013 | One fallback list across providers, and a check of the keys | Proposed | 2027-01-01 |
 | 0014 | A log of the judge's ideas, and paths back from them | Proposed | 2027-01-02 |
 | 0015 | An AI that helps with the review | Proposed | 2027-01-02 |
+| 0016 | Effects and sound without files or libraries | Proposed | 2027-01-02 |
+| 0017 | A daring tone for the AI | Proposed | 2027-01-02 |
+| 0018 | Changing what is approved | Proposed | 2027-01-02 |
+| 0019 | Making or replacing a recipe by hand | Proposed | 2027-01-02 |
+| 0020 | A report of duplicates | Proposed | 2027-01-02 |
 
 ## Planned initial records
 
-These choices are already made in the specs. Each would get a short ADR, numbered from 0016:
+These choices are already made in the specs. Each would get a short ADR, numbered from 0021:
 
 1. Plain JavaScript with ES modules, no TypeScript yet (revisit at P3.6).
 2. Static client with a zero-dependency local server for the slice, Electron for desktop later, one shared client.

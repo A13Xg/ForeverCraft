@@ -13,8 +13,14 @@
     <link rel="stylesheet" href="css/game.css" />
   </head>
   <body>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <div id="admin-bar" class="admin-bar" hidden>
+      <span>Admin mode</span>
+      <button id="admin-exit" class="button" type="button">Exit admin mode</button>
+    </div>
     <div id="game-root">
       <main id="workspace" aria-label="Crafting workspace" tabindex="0">
+        <canvas id="effects-behind" aria-hidden="true"></canvas>
         <div id="canvas-layer"></div>
         <p id="empty-hint" class="empty-hint" hidden>
           <strong>Drag an element here</strong>
@@ -34,6 +40,13 @@
           <button id="info-button" class="button button-info" type="button" aria-label="About">
             i
           </button>
+          <button id="sound-button" class="button button-info" type="button" aria-label="Sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="speaker" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+              <path class="waves" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" />
+              <path class="muted" d="m15.5 9.5 5 5m0-5-5 5" />
+            </svg>
+          </button>
         </header>
         <div class="hud hud-right">
           <button id="admin-button" class="button" type="button" hidden>
@@ -50,6 +63,18 @@
             <span id="workspace-counter">0 / 100</span>
           </div>
         </div>
+        <section id="progress" class="hud progress" aria-label="What the AI is working on" hidden>
+          <button
+            id="progress-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="progress-list"
+          >
+            <span id="progress-summary"></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <ol id="progress-list"></ol>
+        </section>
         <div id="banner" class="banner" hidden>
           <span id="banner-text"></span>
           <button id="banner-new-game" class="button button-primary" type="button">New game</button>
@@ -152,11 +177,17 @@
         <dd>Double-click, or Ctrl+drag</dd>
         <dt>Remove</dt>
         <dd>Right-click, or drop it on the tray</dd>
+        <dt>About</dt>
+        <dd>Middle-click, or the small i</dd>
         <dt>Search</dt>
         <dd>Start typing; Escape clears it</dd>
         <dt>Resize</dt>
         <dd>Drag the tray's top edge, or press + and −</dd>
       </dl>
+      <label class="volume">
+        <span>Sound</span>
+        <input id="info-volume" type="range" min="0" max="100" step="5" />
+      </label>
       <h2 class="info-title">Connection</h2>
       <dl class="info-keys">
         <dt>Network</dt>
@@ -201,11 +232,15 @@
         <button id="admin-flow-button" class="button button-primary" type="button">
           ▶ Auto-workflow
         </button>
+        <button id="admin-new" class="button" type="button">New recipe</button>
+        <button id="admin-approved-button" class="button" type="button">Approved</button>
+        <button id="admin-suggested-button" class="button" type="button">Suggested</button>
+        <button id="answers-button" class="button" type="button">Answers</button>
         <button id="helper-button" class="button" type="button">Helper</button>
         <button id="admin-undo" class="button" type="button">Undo</button>
         <button class="button" type="submit">Close</button>
       </form>
-      <p class="hint review-help">
+      <p id="admin-help" class="hint review-help">
         <kbd>A</kbd> approve, <kbd>1</kbd> <kbd>2</kbd> pick a result, <kbd>D</kbd> deny,
         <kbd>S</kbd> suggest something else, <kbd>Z</kbd> undo, <kbd>←</kbd> <kbd>→</kbd> move.
         Unticked recipes and everything denied are removed from the game.
@@ -218,8 +253,166 @@
         hidden
       ></section>
       <ul id="admin-list" class="review-list"></ul>
-      <datalist id="admin-names"></datalist>
+      <section
+        id="admin-approved"
+        class="approved"
+        tabindex="-1"
+        aria-label="Approved elements"
+        hidden
+      >
+        <p class="live-note">
+          <strong>⚠ Everything here is in players' games.</strong>
+          Removing a recipe can break others, and take elements away from players who have them.
+        </p>
+        <input
+          id="approved-search"
+          class="field"
+          type="search"
+          placeholder="Search by name or ingredient"
+          aria-label="Search the approved elements"
+          autocomplete="off"
+        />
+        <ul id="approved-list" class="review-list"></ul>
+        <p id="approved-empty" class="hint" hidden>Nothing approved matches your search.</p>
+      </section>
+      <section id="admin-suggested" class="approved" aria-label="Suggestions" hidden>
+        <p class="hint">
+          What you suggested for a pair, until a sweep answers it. The game keeps the current result
+          until then.
+        </p>
+        <ul id="suggested-list" class="review-list"></ul>
+        <p id="suggested-empty" class="hint" hidden>No suggestions are waiting.</p>
+      </section>
+      <div id="icon-picker" class="icon-picker" popover aria-label="Pick an icon">
+        <input
+          id="icon-search"
+          class="field"
+          type="search"
+          placeholder="Search, or paste any emoji"
+          aria-label="Search icons"
+          autocomplete="off"
+        />
+        <p id="icon-note" class="live-note" hidden>
+          ⚠ This element is in players' games. They see the new icon when they load the game again.
+          Nothing breaks.
+        </p>
+        <div id="icon-grid" class="icon-grid"></div>
+        <p id="icon-empty" class="hint" hidden>No icon has that name. You can paste one.</p>
+      </div>
       <p id="admin-message" class="hint review-message"></p>
+    </dialog>
+
+    <dialog id="build-dialog" class="dialog dialog-wide" aria-labelledby="build-title">
+      <div class="dialog-head">
+        <h2 id="build-title">New recipe</h2>
+        <button id="build-close" class="button" type="button">Close</button>
+      </div>
+      <p id="build-note" class="hint"></p>
+      <form id="build-form" class="build-form">
+        <label>
+          Item 1
+          <input
+            id="build-first"
+            class="field"
+            type="text"
+            maxlength="30"
+            required
+            autocomplete="off"
+          />
+          <span class="hint"></span>
+        </label>
+        <span class="plus">+</span>
+        <label>
+          Item 2
+          <input
+            id="build-second"
+            class="field"
+            type="text"
+            maxlength="30"
+            required
+            autocomplete="off"
+          />
+          <span class="hint"></span>
+        </label>
+        <span class="plus">=</span>
+        <label>
+          Result
+          <input
+            id="build-result"
+            class="field"
+            type="text"
+            maxlength="30"
+            required
+            autocomplete="off"
+          />
+          <span class="hint"></span>
+        </label>
+        <ul id="build-connections" class="build-connections"></ul>
+        <button id="build-plan" class="button button-primary" type="submit">Show the plan</button>
+      </form>
+      <p id="build-message" class="hint" role="status"></p>
+      <div id="build-preview" class="build-preview"></div>
+    </dialog>
+
+    <dialog id="connect-dialog" class="dialog" aria-labelledby="connect-title">
+      <div class="dialog-head">
+        <h2 id="connect-title">Connection recipe</h2>
+      </div>
+      <p class="hint">
+        Pick two elements that are in the game. Your other recipe stays as it is underneath.
+      </p>
+      <form id="connect-form" class="build-form">
+        <label>
+          Item 1
+          <input id="connect-first" class="field" type="text" maxlength="30" autocomplete="off" />
+          <span class="hint"></span>
+        </label>
+        <span class="plus">+</span>
+        <label>
+          Item 2
+          <input id="connect-second" class="field" type="text" maxlength="30" autocomplete="off" />
+          <span class="hint"></span>
+        </label>
+        <span class="plus">=</span>
+        <label>
+          Result
+          <output id="connect-result" class="connect-result"></output>
+          <span class="hint is-new">New, will be created</span>
+        </label>
+        <p id="connect-message" role="status"></p>
+        <div class="review-actions connect-actions">
+          <button id="connect-cancel" class="button" type="button">Cancel</button>
+          <button id="connect-save" class="button button-primary" type="submit">
+            Use this connection
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="answers-dialog" class="dialog dialog-wide" aria-labelledby="answers-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="answers-title">Answers of the AI</h2>
+        <span id="answers-summary" class="hint" role="status"></span>
+        <button id="answers-refresh" class="button" type="button">Refresh</button>
+        <button class="button" type="submit">Close</button>
+      </form>
+      <div class="helper-row answers-row">
+        <select id="answers-filter" class="field" aria-label="Which answers">
+          <option value="all">All answers</option>
+          <option value="made">Made something</option>
+          <option value="nothing">Can't combine</option>
+          <option value="dropped">Nothing, despite a good idea</option>
+        </select>
+        <input
+          id="answers-search"
+          class="field"
+          type="search"
+          placeholder="Search"
+          aria-label="Search the answers"
+          autocomplete="off"
+        />
+      </div>
+      <div id="answers-list"></div>
     </dialog>
 
     <dialog id="helper-dialog" class="dialog dialog-wide" aria-labelledby="helper-title">
@@ -232,9 +425,14 @@
           <h3>1. Ask an AI</h3>
           <p class="hint">
             Ask a model here, or give the list to any AI chat: the instructions are inside. Start
-            with 50 and check the answers before you do more.
+            with 50 and check the answers before you do more. Recipes marked unsure can go through
+            the same questions again with a stronger model.
           </p>
           <div class="helper-row">
+            <select id="helper-which" class="field" aria-label="Which recipes">
+              <option value="new">Not looked at yet</option>
+              <option value="again">Marked unsure</option>
+            </select>
             <select id="helper-amount" class="field" aria-label="How many recipes">
               <option value="50">Next 50</option>
               <option value="100">Next 100</option>
@@ -246,8 +444,17 @@
           </div>
           <div id="helper-ask-row" class="helper-row" hidden>
             <select id="helper-model" class="field" aria-label="Model"></select>
+            <select id="helper-effort" class="field" aria-label="Thinking">
+              <option value="low">Quick thinking</option>
+              <option value="medium">Normal thinking</option>
+              <option value="high">Deep thinking</option>
+            </select>
             <button id="helper-ask" class="button button-primary" type="button">Ask</button>
-            <span class="hint">Uses your API key. Paid models cost money for every 50.</span>
+            <span class="hint">Uses your API key. Strong models and deep thinking cost more.</span>
+          </div>
+          <div id="helper-log" class="log" hidden>
+            <ol id="helper-log-lines" tabindex="0" aria-label="Log of the questions"></ol>
+            <p id="helper-log-now"></p>
           </div>
         </section>
         <section>
@@ -269,13 +476,44 @@
           <h3>3. What the helper decided</h3>
           <details id="helper-approved" class="fold">
             <summary>Auto-approved: <span id="helper-approved-count"></span></summary>
-            <ul id="helper-approved-list" class="fold-body"></ul>
+            <div class="fold-tools">
+              <button id="helper-approved-all" class="button button-quiet" type="button">
+                ✓ Acknowledge all
+              </button>
+            </div>
+            <ul id="helper-approved-list" class="fold-body" aria-label="Auto-approved"></ul>
+            <details id="helper-approved-seen" class="fold fold-inner">
+              <summary>Reviewed: <span id="helper-approved-seen-count"></span></summary>
+              <ul
+                id="helper-approved-seen-list"
+                class="fold-body"
+                aria-label="Auto-approved, reviewed"
+              ></ul>
+            </details>
           </details>
           <details id="helper-denied" class="fold">
             <summary>Auto-denied: <span id="helper-denied-count"></span></summary>
-            <ul id="helper-denied-list" class="fold-body"></ul>
+            <div class="fold-tools">
+              <button id="helper-denied-all" class="button button-quiet" type="button">
+                ✓ Acknowledge all
+              </button>
+            </div>
+            <ul id="helper-denied-list" class="fold-body" aria-label="Auto-denied"></ul>
+            <details id="helper-denied-seen" class="fold fold-inner">
+              <summary>Reviewed: <span id="helper-denied-seen-count"></span></summary>
+              <ul
+                id="helper-denied-seen-list"
+                class="fold-body"
+                aria-label="Auto-denied, reviewed"
+              ></ul>
+            </details>
           </details>
         </section>
+      </div>
+      <div id="helper-sure" class="sure" popover aria-labelledby="helper-sure-text">
+        <span id="helper-sure-text"></span>
+        <button id="helper-sure-yes" class="button button-primary" type="button">Yes</button>
+        <button id="helper-sure-no" class="button" type="button">No</button>
       </div>
       <p id="helper-message" class="hint" role="status"></p>
     </dialog>

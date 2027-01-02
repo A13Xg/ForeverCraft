@@ -1,6 +1,6 @@
 # ForeverCraft — Roadmap
 
-Last updated: 2026-12-30 · Active deliverable: **P1.7**
+Last updated: 2027-01-02 · Active deliverable: **P1.7**
 
 This roadmap covers only the **first vertical slice**: a browser page where a player drags items together, sees results, and keeps progress after a reload. Everything else is parked in `docs/later/ROADMAP_FULL.md` and is not planned here until the slice is done.
 
@@ -38,10 +38,14 @@ Risks: drag-and-drop differs across browsers (only Chromium is tested so far), a
 
 Not started. The order is a proposal until the slice is closed.
 
-1. **Preview deployment** — Cloudflare Pages (ADR 0006). Needs a small copy step, because `/core` and `/data` live outside `src/client`, and a `_headers` file. It lets other people playtest.
-2. **Save export and import** — before asking anyone to invest time in a save.
-3. **Paths back from unused ideas** — a command that finds a better pair for the judge's other ideas, with at most one new element in between (ADR 0014). The log is in; the command waits until there are enough ideas in it.
-4. **Split the content into category files** (ADR 0001), now that there are more than 300 items.
+1. **Benchmark every model in use** — an in-depth, targeted test of each model in `JUDGE_FALLBACK` and `REVIEW_MODELS`, to make sure that not even the last fallback pollutes the data. Every model gets the same fixed set of pairs, on a copy of the data: obvious links, jokes and references, dark ones (ADR 0017), pairs that should make nothing, and traps such as an element that is listed under another name.
+   - Measure: bad results that would be saved, pairs wrongly marked as making nothing, duplicates of listed elements, poor emoji and tags, unusable answers, refusals, and speed and cost. For the review helper: wrong approvals and denials.
+   - `openrouter/free` picks a random model each time, so it cannot be vouched for. Decide whether it stays.
+   - Done when each model has a score against a bar set beforehand, and those below it are out of the default lists or their answers are kept out of the data until a person approves them.
+2. **Preview deployment** — Cloudflare Pages (ADR 0006). Needs a small copy step, because `/core` and `/data` live outside `src/client`, and a `_headers` file. It lets other people playtest.
+3. **Save export and import** — before asking anyone to invest time in a save.
+4. **Paths back from unused ideas** — a command that finds a better pair for the judge's other ideas, with at most one new element in between (ADR 0014). The log is in; the command waits until there are enough ideas in it.
+5. **Split the content into category files** (ADR 0001), now that there are more than 300 items.
 
 ---
 

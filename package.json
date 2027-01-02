@@ -15,6 +15,7 @@
     "gaps": "node scripts/gaps.js",
     "add": "node scripts/add.js",
     "judge": "node scripts/judge.js",
+    "duplicates": "node scripts/duplicates.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

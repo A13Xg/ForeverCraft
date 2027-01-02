@@ -8,7 +8,7 @@
 // - denied: recipes that the review helper took out, with `why`, until a person has looked (ADR 0015).
 // A recipe's `reviewed` is false while it waits, true when a person approved it, and "auto" when the helper did.
 // Nothing records what a person denied, and no record stops an idea from being suggested again.
-import { loadItems } from "./items.js";
+import { loadItems, readEmoji } from "./items.js";
 import { loadRecipes } from "./recipes.js";
 import { pairKey } from "./resolver.js";
 
@@ -24,10 +24,10 @@ const MAX_WORD = 40;
 export const isPending = (recipe) => !recipe.reviewed;
 export const isAuto = (recipe) => recipe.reviewed === "auto";
 
-const keyOf = (recipe) => pairKey(recipe.inputs);
+export const keyOf = (recipe) => pairKey(recipe.inputs);
 
 // Ids that can be made from the sources with these recipes.
-function reachable(items, recipes) {
+export function reachable(items, recipes) {
   const found = new Set(items.filter((i) => i.tags.includes("source")).map((i) => i.id));
   for (let size = -1; size !== found.size;) {
     size = found.size;
@@ -37,7 +37,7 @@ function reachable(items, recipes) {
 }
 
 // Drops everything that can no longer be made, and whatever refers to it.
-function prune({ items, recipes, clashes, none, suggestions, denied }) {
+export function prune({ items, recipes, clashes, none, suggestions, denied }) {
   const found = reachable(items, recipes);
   const isKept = (ids) => ids.every((id) => found.has(id));
   const isUsable = ({ inputs, output }) => isKept([...inputs, output]);
@@ -79,7 +79,7 @@ export function listSuggestions({ items, recipes, suggestions }) {
   });
 }
 
-const asRecipe = ({ id, inputs, output, origin = "authored" }, reviewed) => ({
+export const asRecipe = ({ id, inputs, output, origin = "authored" }, reviewed) => ({
   id,
   inputs,
   output,
@@ -87,18 +87,35 @@ const asRecipe = ({ id, inputs, output, origin = "authored" }, reviewed) => ({
   reviewed,
 });
 
+// Returns a function that gives the next free recipe id each time.
+export function recipeNumbers({ recipes, clashes, denied }) {
+  const used = [...recipes, ...clashes, ...denied].map((r) => Number(r.id.slice(2)) || 0);
+  let number = Math.max(0, ...used);
+  return () => `r-${String(++number).padStart(4, "0")}`;
+}
+
 // Applies review decisions.
 // - approve, deny: lists of recipe ids.
 // - picks: { [pair key]: item id, or null for none of them }, to settle clashes.
 // - suggest: { [pair key]: word, or null to take it back }. This neither approves nor denies.
 // - auto: { approve, deny, leave }, each { [recipe id]: why }, from the review helper. `leave` keeps a recipe
-//   waiting for a person, with what the helper said.
+//   waiting for a person, with what the helper said. From the second time on, `looks` counts how often.
+// - icons: { [item id]: emoji }, to change how an item looks.
+// - acknowledge: ids of what the helper approved or denied, and a person has looked at. They get `seen`.
 // - restore: a list of ids in `denied`, to put back as approved.
 // Denied recipes are removed, and so is every item that can no longer be made, with the recipes that
 // used it. When a denied recipe had a clashing idea, that idea takes the free pair and waits for review.
 // Returns the new content, plus removed: { items, recipes }, without changing the input.
 export function applyReview(content, decisions) {
-  const { approve = [], deny = [], picks = {}, suggest = {}, restore = [] } = decisions;
+  const {
+    approve = [],
+    deny = [],
+    picks = {},
+    suggest = {},
+    restore = [],
+    icons = {},
+    acknowledge = [],
+  } = decisions;
   const auto = { approve: {}, deny: {}, leave: {}, ...decisions.auto };
   const {
     items,
@@ -116,8 +133,14 @@ export function applyReview(content, decisions) {
   const unknown = [
     ...[...approve, ...deny, ...byHelper].filter((id) => !known.has(id)),
     ...restore.filter((id) => !old.some((r) => r.id === id)),
+    ...acknowledge.filter((id) => ![...recipes.filter(isAuto), ...old].some((r) => r.id === id)),
   ];
   if (unknown.length) throw new Error(`unknown recipe: ${unknown.join(", ")}`);
+  for (const [id, emoji] of Object.entries(icons)) {
+    if (!items.some((item) => item.id === id)) throw new Error(`unknown item: ${id}`);
+    if (!emoji || readEmoji(emoji) !== emoji)
+      throw new Error(`not one emoji: ${JSON.stringify(emoji)}`);
+  }
   const approved = new Set(approve);
   const denied = new Set([...deny, ...Object.keys(auto.deny)]);
   const losers = [];
@@ -165,8 +188,10 @@ export function applyReview(content, decisions) {
     if (!isPending(r)) throw new Error(`${r.id} is reviewed already`);
   }
   added.push(...old.filter((r) => restore.includes(r.id)).map((r) => asRecipe(r, true)));
+  const isSeen = new Set(acknowledge);
+  const look = (r) => (isSeen.has(r.id) ? { ...r, seen: true } : r);
   const records = [
-    ...old.filter((r) => !restore.includes(r.id)),
+    ...old.filter((r) => !restore.includes(r.id)).map(look),
     ...recipes
       .filter((r) => r.id in auto.deny)
       .map(({ id, inputs, output, origin }) => ({
@@ -190,11 +215,16 @@ export function applyReview(content, decisions) {
   const decide = (r) => {
     if (approved.has(r.id)) return asRecipe(r, true);
     if (r.id in auto.approve) return { ...asRecipe(r, "auto"), why: auto.approve[r.id] };
-    return r.id in auto.leave ? { ...r, why: auto.leave[r.id] } : r;
+    if (!(r.id in auto.leave)) return look(r);
+    const looks = r.why ? { looks: (r.looks ?? 1) + 1 } : {};
+    return { ...r, why: auto.leave[r.id], ...looks };
   };
   const stays = new Set([...next.items, ...next.recipes]);
   return {
     ...next,
+    items: next.items.map((item) =>
+      Object.hasOwn(icons, item.id) ? { ...item, emoji: icons[item.id] } : item,
+    ),
     recipes: next.recipes.map(decide),
     removed: {
       items: items.filter((item) => !stays.has(item)),
@@ -232,11 +262,7 @@ export function addBatch(content, batch) {
   const words = { ...suggestions };
   const replaced = new Set(); // outputs that lost a recipe to a suggestion
   const report = { added: [], clashes: [], answered: [], removed: [], skipped: [], none: [] };
-  let number = Math.max(
-    0,
-    ...[...recipes, ...clashes, ...denied].map((r) => Number(r.id.slice(2)) || 0),
-  );
-  const newId = () => `r-${String(++number).padStart(4, "0")}`;
+  const newId = recipeNumbers({ recipes, clashes, denied });
 
   for (const { inputs, output } of ideas) {
     if (inputs?.length !== 2) throw new Error(`a recipe for ${output} must have two inputs`);

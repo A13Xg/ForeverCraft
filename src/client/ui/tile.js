@@ -19,7 +19,7 @@ export function setTileContent(el, item) {
   el.replaceChildren(emoji, name);
 }
 
-const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+export const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Runs a decorative animation, then calls onDone. Skips straight to onDone under reduced motion.
 export function animate(el, keyframes, options, onDone) {

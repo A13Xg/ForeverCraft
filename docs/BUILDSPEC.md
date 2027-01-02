@@ -78,6 +78,9 @@ ForeverCraft/
 │   │   ├── content.js       # loading, batches, and review decisions
 │   │   ├── judge.js         # what the AI judge sees, and what its answer does
 │   │   ├── review.js        # the review helper: its list, and the checks on the answers
+│   │   ├── build.js         # making a recipe by hand, and what has to be created for it
+│   │   ├── names.js         # names that are nearly the same, and the search by name
+│   │   ├── duplicates.js    # elements that may be the same thing
 │   │   ├── listing.js       # short text views of the content
 │   │   ├── sweep.js         # finds pairs that deserve a recipe
 │   │   └── resolver.js      # pairKey, resolveAuthored
@@ -85,6 +88,7 @@ ForeverCraft/
 │   │   ├── items/starter.json     # split by category when content grows (ADR 0001)
 │   │   ├── recipes/starter.json
 │   │   ├── start.json       # the starting items
+│   │   ├── emoji.json       # the icons to pick from, with their names
 │   │   └── review/          # clashes, no-result, suggestions, auto-denied, and the log of ideas (ADR 0010, 0014, 0015)
 │   └── client/
 │       ├── index.html
@@ -93,12 +97,13 @@ ForeverCraft/
 │       ├── state.js          # game state, save parsing
 │       ├── judge.js         # asks the server about new pairs
 │       ├── connection.js    # watches the network, the server, and the AI
-│       ├── ui/              # game, dock, tray-size, discoveries, info, lights, admin, tile, confetti
+│       ├── ui/              # the board, dock, and windows, the admin menu (admin, builder, connect, approved, helper, answers), and effects and sounds
 │       └── css/
 ├── scripts/
 │   ├── serve.js             # node:http static server for npm start and npm run admin
 │   ├── admin.js             # saves review decisions
 │   ├── items.js             # npm run items
+│   ├── duplicates.js        # npm run duplicates
 │   ├── gaps.js, add.js      # npm run gaps and npm run add
 │   ├── judge.js, judge/     # npm run judge, the rules, the AI providers, and POST /judge
 │   ├── request.js           # reads the JSON body of a request
@@ -188,10 +193,14 @@ Rules:
 - **FR-12 New game.** The player picks a mode and confirms. Counts, discoveries, and the workspace are reset. The mode is fixed for that game.
 - **FR-13 End state.** A banner appears when every item is found. A game cannot run dry, because the base elements are unlimited.
 - **FR-14 Modes** (ADR 0007). **Normal:** every item is unlimited, with no counts. **Hardcore:** depth 0 is unlimited. Everything else is counted, and each craft yields `max(1, 11 − depth)` copies: 10 at depth 1, 9 at depth 2, and 1 from depth 10.
-- **FR-15 Review** (ADR 0009). With `npm run admin`, and after five quick clicks on the logo in the info window and the access code, a menu lists every recipe that has not been reviewed, grouped by item, to approve, deny, or undo. The auto-workflow shows one element at a time, with a ticked box for each recipe. Unticked and denied recipes are removed from the data, with the items that nothing else can make. No record of them is kept. Clashes come first: each shows a pair with its possible results, and only the one that is picked stays. A custom word sets a pair aside for the next sweep, without approving or denying it.
-- **FR-16 Sweep** (ADR 0010). `npm run gaps` suggests free pairs from similar items, and `npm run add` puts a batch of ideas in the review queue.
-- **FR-17 Element pop-up.** The (i) on a workspace tile, or a card in Discoveries, opens an animated pop-up with the element, its description, and two folded lists: the recipes found for it with the number still undiscovered, and what it makes. A recipe counts as found when both inputs are.
-- **FR-18 Review helper** (ADR 0015). The admin menu asks a model about waiting recipes, or exports them as JSON for any AI chat, and takes the answers after a check. Its decisions are marked as automatic, and a person can overrule them.
+- **FR-15 Review** (ADR 0009). With `npm run admin`, and after five quick clicks on the logo in the info window and the access code, a menu lists every recipe that has not been reviewed, grouped by item, to approve, deny, or undo. The auto-workflow shows one element at a time, with a ticked box for each recipe. Unticked and denied recipes are removed from the data, with the items that nothing else can make. No record of them is kept. Clashes come first: each shows a pair with its possible results, and only the one that is picked stays. A custom word sets a pair aside for the next sweep, without approving or denying it. The icon of an element opens a list to pick another one. What is approved has its own list with a search, and each change there first says what it does to players (ADR 0018). Admin mode has a striped frame and a button to leave it. A recipe can be made or replaced by name: the AI describes and connects what does not exist yet, and the whole plan is shown before it is saved. A missing ingredient can also get a connection recipe from two existing elements first (ADR 0019).
+- **FR-16 Sweep** (ADR 0010). `npm run gaps` suggests free pairs from similar items, and `npm run add` puts a batch of ideas in the review queue. `npm run duplicates` reports elements that may be the same thing, and what would have to be remapped, without changing anything (ADR 0020).
+- **FR-17 Element pop-up.** The (i) on a workspace tile, a middle-click anywhere on a tile, or a card in Discoveries, opens an animated pop-up with the element, its description, and two folded lists: the recipes found for it with the number still undiscovered, and what it makes. A recipe counts as found when both inputs are.
+- **FR-18 Review helper** (ADR 0015). The admin menu asks a model about waiting recipes, or exports them as JSON for any AI chat, and takes the answers after a check. Its decisions are marked as automatic, and a person can overrule them. Recipes that it marked unsure can go through the same questions again, with a stronger model. Its decisions can be changed before they are saved, and acknowledged afterwards.
+- **FR-19 Progress.** While the AI works on new pairs, a small panel at the top shows a bar for each, which moves with the stages of the request. It expands to show the stage, the model, and the time.
+- **FR-20 Answers.** The admin menu lists what the AI answered for each pair, newest first, with its reason, the model, and every idea with its fit. It can be filtered and searched.
+- **FR-21 Effects and sound** (ADR 0016). Each action has its own motion, particles, and sound. They never delay the game or change it. Under reduced motion there are no particles and nothing moves. Sound can be turned off, and the choice is remembered in `fc.sound`.
+- **FR-22 New elements.** A newly found element has a border in the dock and on the workspace, dashed when the AI thought it up. It stays, also after a reload, until the element is used in a craft or looked at in the dock. Then it shimmers and fades over 3 seconds.
 - **Item metadata:** items may carry optional fields `aliases` (alternative names, used for search and display only) and `introduced` (the build that first created the item). Optional fields do not change the save schema. Readers ignore unknown fields.
 
 ---
@@ -221,6 +230,7 @@ Rules:
 | `npm run admin`        | The same server with the review menu, which writes to the files in `src/data` |
 | `npm run items`        | List items and recipes in a short form        |
 | `npm run gaps`         | List pairs that probably deserve a recipe     |
+| `npm run duplicates`   | Report elements that may be the same thing    |
 | `npm run add -- FILE`  | Add a batch of ideas to the review queue      |
 | `npm run judge -- A B` | Ask the AI judge what a pair makes            |
 | `npm test`             | Same as `npm run test:quick`                  |

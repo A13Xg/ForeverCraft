@@ -38,5 +38,6 @@
 
   --ease-pickup: cubic-bezier(0.2, 0, 0, 1);
   --ease-merge: cubic-bezier(0.2, 0, 0, 1);
+  --ease-back: cubic-bezier(0.3, 1.35, 0.5, 1); /* goes a little too far, and comes back */
   --ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);
 }

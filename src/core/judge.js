@@ -1,7 +1,9 @@
 // The AI judge's rules in code (ADR 0011): what it is shown, the shape of its answer, and what an answer
 // does to the content. Pure: no I/O. The caller passes in the function that asks the model.
+import { readEmoji } from "./items.js";
 import { pairText, recipeText } from "./listing.js";
 import { pairKey } from "./resolver.js";
+import { isSameStem } from "./names.js";
 import { PLAIN_TAGS, likeness } from "./sweep.js";
 
 const MAX_NAME = 30;
@@ -17,7 +19,7 @@ const MAX_ROUNDS = 3; // requests for one pair, with the lookups and corrections
 export class BadAnswer extends Error {}
 
 // The tags a new item may have: those in use. `source` is left out because it makes an item unlimited.
-const allowedTags = (items) =>
+export const allowedTags = (items) =>
   [...new Set(items.flatMap((item) => item.tags))].filter((t) => !PLAIN_TAGS.includes(t)).sort();
 
 // The JSON schema of an answer. Each result has its own fields, so an answer cannot mix them.
@@ -102,29 +104,29 @@ export function describePair(content, inputs, notes = []) {
   ].join("\n\n");
 }
 
-// The emoji as it should be stored, or null when the text is not exactly one emoji.
-function readEmoji(text) {
-  if (typeof text !== "string") return null;
-  const isOne = (candidate) => /^\p{RGI_Emoji}$/v.test(candidate);
-  return [text.trim(), `${text.trim()}\uFE0F`].find(isOne) ?? null; // models often leave out the last part
-}
-
 const readText = (text) => (typeof text === "string" ? text.trim().replace(/\s+/g, " ") : "");
 
 // Tidies a name the model wrote, or returns "" when it cannot be used.
-function readName(text) {
+export function readName(text) {
   if (typeof text !== "string") return "";
   let name = text
     .normalize("NFD")
     .replace(/\p{M}/gu, "") // piñata is written pinata
     .replace(/’/g, "'")
     .replace(/\s+/g, " ")
-    .replace(/^[ '-]+|[ '-]+$/g, "");
+    .replace(/^[ '/-]+|[ '/-]+$/g, "");
   if (name === name.toLowerCase()) name = name.replace(/(^|[ -])[a-z]/g, (c) => c.toUpperCase());
   const isFine =
-    name.length <= MAX_NAME && /^[A-Za-z0-9 '-]+$/.test(name) && /[A-Za-z]{2}/.test(name);
+    name.length <= MAX_NAME && /^[A-Za-z0-9 '/-]+$/.test(name) && /[A-Za-z]{2}/.test(name);
   return isFine ? name : "";
 }
+
+// The id of a new item, such as 9-11-attack for 9/11 Attack.
+export const idOf = (name) =>
+  name
+    .toLowerCase()
+    .replace(/'/g, "")
+    .replace(/[ /-]+/g, "-");
 
 // A name reduced to what matters for comparing: "The Fire-Truck" and "firetruck" are the same.
 const plain = (name) =>
@@ -145,22 +147,25 @@ const PLURALS = [
 const singulars = (name) =>
   PLURALS.filter(([end]) => end.test(plain(name))).map(([end, to]) => plain(name).replace(end, to));
 
-const isSame = (a, b) =>
+export const isSame = (a, b) =>
   plain(a) === plain(b) || singulars(a).includes(plain(b)) || singulars(b).includes(plain(a));
 
 // The listed item with this name or id. An exact name wins, so that "Glasses" is not taken for glass.
-const sameName = (items, name) =>
+export const sameName = (items, name) =>
   items.find((item) => [item.name, item.id].some((known) => plain(known) === plain(name))) ??
   items.find((item) => isSame(item.name, name));
 
-const byAlias = (items, name) =>
+export const byAlias = (items, name) =>
   items.filter((item) => (item.aliases ?? []).some((alias) => isSame(alias, name)));
 
-// Listed items that may be the same thing as a new one: a name of one is another name of the other. These
+// Listed items that may be the same thing as a new one: a name of one is another name of the other, or the same
+// word in another form, such as Fly and Flying. These
 // can also be different things, such as the bark of a tree and of a dog, so the judge has to look.
-const findLookalikes = (items, { name, aliases }) =>
+export const findLookalikes = (items, { name, aliases }) =>
   items.filter((item) =>
-    [name, ...aliases].some((n) => isSame(item.name, n) || byAlias([item], n).length),
+    [name, ...aliases].some(
+      (n) => isSame(item.name, n) || byAlias([item], n).length || isSameStem(item.name, n),
+    ),
   );
 
 // True for a name that only joins the two inputs, such as "Ghost Guitar". Some of those exist, so it is
@@ -225,7 +230,7 @@ export function readAnswer({ items }, inputs, answer) {
     if (other && ![name, ...aliases].some((known) => isSame(known, other))) aliases.push(other);
   }
   const item = {
-    id: name.toLowerCase().replace(/'/g, "").replace(/[ -]+/g, "-"),
+    id: idOf(name),
     name,
     emoji,
     tags: tags.slice(0, MAX_TAGS),
@@ -287,9 +292,23 @@ function findDoubt({ items, recipes }, inputs, item, seen) {
   return null;
 }
 
+// Asks once more when the judge answers `nothing` but rated an idea fair or strong, or returns null. It may
+// say `nothing` again, so no pair is pushed into a result.
+function findDropped(content, inputs, answer, seen) {
+  if (seen.has(findDropped)) return null;
+  const good = readIdeas(content, answer).filter(
+    ({ name, listed, fit }) =>
+      ["strong", "fair"].includes(fit) && !inputs.includes(listed) && !isSame(name, "nothing"),
+  );
+  if (!good.length) return null;
+  seen.add(findDropped);
+  const list = good.map(({ name, fit }) => `"${name}" (${fit})`).join(", ");
+  return `You answered \`nothing\`, but an idea rated fair or strong passes all four tests: ${list}. If it really passes them, answer with the best one. If not, rate it weak and answer with \`nothing\` again.`;
+}
+
 // Decides what a pair makes. A pair that already has an answer never reaches the model.
-// `ask(content, inputs, notes)` resolves to the model's answer. An answer that breaks a rule, or a new item
-// that may be in the game already, goes back to the model with a note, up to MAX_ROUNDS requests in all.
+// `ask(content, inputs, notes)` resolves to the model's answer. An answer that breaks a rule, a new item that
+// may be in the game already, or `nothing` in spite of a good idea, goes back to the model with a note, up to MAX_ROUNDS requests in all.
 // `onNote` gets each note. Rejects when the model cannot be reached, or never gives an answer that holds.
 export async function judgePair(content, inputs, ask, { onNote = () => {} } = {}) {
   const known = lookUp(content, inputs);
@@ -302,8 +321,12 @@ export async function judgePair(content, inputs, ask, { onNote = () => {} } = {}
     try {
       answer = await ask(content, inputs, notes);
       const result = readAnswer(content, inputs, answer);
-      if (result.kind !== "new") return result;
-      note = findDoubt(content, inputs, result.batch.items[0], seen);
+      if (result.kind === "existing") return result;
+      if (result.kind === "nothing") {
+        note = round < MAX_ROUNDS && findDropped(content, inputs, answer, seen);
+      } else {
+        note = findDoubt(content, inputs, result.batch.items[0], seen);
+      }
       if (!note) return result;
       if (round === MAX_ROUNDS) throw new BadAnswer(`no settled answer: ${note}`);
     } catch (err) {

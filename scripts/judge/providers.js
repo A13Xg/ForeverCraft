@@ -27,6 +27,17 @@ const DEFAULT_ORDER = [
   "openrouter/free",
 ].join();
 
+// Models that reason well, for a second pass of the review helper. The admin picks one by hand, so nothing
+// here is asked by itself. The same as the default in .env.example.
+const STRONG_MODELS = [
+  "anthropic/claude-opus-5-6",
+  "openai/gpt-6.3-astra",
+  "gemini/gemini-4-carbon",
+  "openrouter/anthropic/claude-opus-5.6",
+  "openrouter/openai/gpt-6.3-astra",
+  "gemini/gemini-helium", // the best one that is free
+].join();
+
 // `modelsUrl` lists the models of a provider. health.js uses it to check them and the key.
 export const PROVIDERS = {
   anthropic: {
@@ -65,13 +76,13 @@ export const PROVIDERS = {
 const OTHER_NAMES = { google: "gemini", claude: "anthropic" };
 
 // Reads the list into [provider name, model] pairs. Brackets and quotes, as in ["a/b", "c/d"], are fine too.
-function readOrder(env) {
+function readOrder(env, setting, fallback) {
   if (!env.JUDGE_FALLBACK && (env.JUDGE_PROVIDER || env.JUDGE_MODEL)) {
     throw new Error(
       "JUDGE_PROVIDER and JUDGE_MODEL are now one list. See JUDGE_FALLBACK in .env.example",
     );
   }
-  const entries = (env.JUDGE_FALLBACK || DEFAULT_ORDER)
+  const entries = (env[setting] || fallback)
     .replace(/["'[\]]/g, "")
     .split(",")
     .map((entry) => entry.trim())
@@ -83,7 +94,7 @@ function readOrder(env) {
     const model = rest.join("/");
     if (!Object.hasOwn(PROVIDERS, name) || !model) {
       const known = Object.keys(PROVIDERS).join(", ");
-      throw new Error(`JUDGE_FALLBACK needs provider/model, not ${entry}. Providers: ${known}`);
+      throw new Error(`${setting} needs provider/model, not ${entry}. Providers: ${known}`);
     }
     // Every model on OpenRouter has a maker in its name. Its own openrouter/free can be written short.
     const isShort = name === "openrouter" && !model.includes("/");
@@ -96,11 +107,15 @@ const isFree = (model) => model.endsWith(":free") || model === "openrouter/free"
 // Returns what to ask, in order: a provider with its settings, its key, and its models in order. Neighbours
 // with the same provider are joined, so that OpenRouter gets them in one request, but not free and paid ones:
 // without credits it would refuse them all. A provider can come back later in the list.
-export function chooseProviders(env = process.env) {
+export function chooseProviders(
+  env = process.env,
+  setting = "JUDGE_FALLBACK",
+  fallback = DEFAULT_ORDER,
+) {
   const seconds = Number(env.JUDGE_TIMEOUT || DEFAULT_TIMEOUT);
   if (!(seconds > 0)) throw new Error("JUDGE_TIMEOUT must be a number of seconds above 0");
   const chosen = [];
-  for (const [name, model] of readOrder(env)) {
+  for (const [name, model] of readOrder(env, setting, fallback)) {
     const last = chosen.at(-1);
     if (last?.name === name && isFree(last.models[0]) === isFree(model)) {
       last.models.push(model);
@@ -115,9 +130,13 @@ export function chooseProviders(env = process.env) {
       apiKey: env[PROVIDERS[name].keyName],
     });
   }
-  if (!chosen.length) throw new Error("JUDGE_FALLBACK is empty");
+  if (!chosen.length) throw new Error(`${setting} is empty`);
   return chosen;
 }
+
+// The extra models that the review helper offers for a second pass.
+export const chooseStrong = (env = process.env) =>
+  chooseProviders(env, "REVIEW_MODELS", STRONG_MODELS);
 
 // Whether the account has no credit. Anthropic says so with a 400.
 const isOutOfCredit = ({ status, message }) =>
@@ -155,8 +174,9 @@ function nameServed({ name }, asked, answered) {
   return `${name}/${model ?? answered}`;
 }
 
-// Returns an ask function for judgePair. It calls `onServed` with the provider/model that answered. `onUsage` gets the token counts and the model of each answer, and
-// `onFallback` gets the error and what is asked next. `health` knows which providers and models to skip, and
+// Returns an ask function for judgePair, with `ask.text` for other questions. It calls `onServed` with the provider/model that answered, and
+// `onStage` with { stage, model }: "sent", "thinking", and "answering", again for each model that it asks.
+// `onUsage` gets the token counts and the model of each answer, and `onFallback` gets the error and what is asked next. `health` knows which providers and models to skip, and
 // is told how it went. An answer that breaks the rules is not followed by another model: judgePair sends it
 // back with a note.
 export function createAsk(providers, options = {}) {
@@ -165,7 +185,8 @@ export function createAsk(providers, options = {}) {
     const keys = [...new Set(providers.map(({ keyName }) => keyName))].join(" or ");
     throw new Error(`The judge needs ${keys}, in the environment or in .env`);
   }
-  return async (content, inputs, notes, onServed = () => {}) => {
+  // `build(api, settings)` makes the request for a provider.
+  async function run(build, onServed = () => {}, onStage = () => {}) {
     const usable = await health.getUsable();
     if (health.isAtLimit()) throw limitError();
     if (!usable.length) throw new Error("no provider has a valid key and model");
@@ -175,10 +196,13 @@ export function createAsk(providers, options = {}) {
       const { api, models, maxModels = 1 } = provider;
       for (let i = 0; i < models.length;) {
         const settings = { ...provider, models: models.slice(i, i + maxModels) };
-        const request = api.buildRequest(content, inputs, notes, settings);
+        const request = build(api, settings);
+        const report = (stage) =>
+          onStage({ stage, model: `${provider.name}/${settings.models[0]}` });
         let reply;
         try {
-          reply = await api.send(request, settings);
+          report("sent");
+          reply = await api.send(request, settings, report);
           onUsage(reply.usage, reply.model);
           const answer = api.parseResponse(reply.response);
           const served = nameServed(provider, settings.models, reply.model);
@@ -211,5 +235,11 @@ export function createAsk(providers, options = {}) {
         }
       }
     }
-  };
+  }
+  const ask = (content, inputs, notes, ...listeners) =>
+    run((api, settings) => api.buildRequest(content, inputs, notes, settings), ...listeners);
+  // Any other question, as { system, question, schema }, to the same models.
+  ask.text = (question, ...listeners) =>
+    run((api, settings) => api.buildTextRequest(question, settings), ...listeners);
+  return ask;
 }

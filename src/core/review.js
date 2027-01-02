@@ -9,9 +9,10 @@ const MAX_REASON = 60;
 const LIMIT = 100;
 
 const INTRO =
-  "You help review recipes for ForeverCraft, a crafting game for all ages where two elements make a third.";
+  "You help review recipes for ForeverCraft, a crafting game with a twist, where two elements make a third.";
 const RULES = [
-  "`approve`: most people would see at once why the two make this. It can be physical, a place, a saying, a pun, or a joke. Jokes are as welcome as literal answers.",
+  "`approve`: most people would see at once why the two make this. It can be physical, a place, a saying, a pun, a joke, or a reference to history or pop culture. Jokes are as welcome as literal answers.",
+  "Outlandish, edgy, dark, and taboo results are part of the game: Airplane + Tower = 9/11 Attack is an `approve`. Judge the link and not the subject, and never answer `deny` or `unsure` only because a subject is touchy. The exception is contempt for a group of people or for victims: answer `unsure`.",
   "`deny`: only obvious nonsense or a mistake, such as Water + Fire = Lava or Air + Land = Toaster. Dull, weak, or far-fetched is not a reason to deny. Nor is knowing a better result: answer `unsure` and name it in the reason.",
   "`unsure`: everything else. A person looks at these, so use it whenever you hesitate.",
   "`reason`: at most six words, such as: Against physics. No link to either element. Much weaker than its other recipes. Well-known phrase.",
@@ -44,12 +45,16 @@ function describe({ items }) {
   });
 }
 
-// What the helper has not looked at yet, as a list to fill in. Recipes for the same element stand together,
-// so that they can be compared. `most` limits how many, and `ids` picks some.
-export function exportReview(content, { most = Infinity, ids = null } = {}) {
+// What the helper has not looked at yet, as a list to fill in. With `again` it is what it was unsure about, and
+// what it looked at least comes first. The list does not say so: a model gets the same question every time,
+// so that an earlier opinion cannot steer it. Recipes for the same element stand together, so that they can
+// be compared. `most` limits how many, and `ids` picks some, looked at or not.
+export function exportReview(content, { most = Infinity, ids = null, again = false } = {}) {
   const text = describe(content);
-  const open = findOpen(content).filter((r) => !r.why && (!ids || ids.includes(r.id)));
-  const groups = Map.groupBy(open, ({ output }) => output);
+  const open = findOpen(content)
+    .filter((r) => (ids ? ids.includes(r.id) : Boolean(r.why) === again))
+    .sort((a, b) => (a.looks ?? 1) - (b.looks ?? 1));
+  const groups = Map.groupBy(open, ({ output, looks = 1 }) => `${looks} ${output}`);
   const recipes = [...groups.values()]
     .flat()
     .slice(0, most)

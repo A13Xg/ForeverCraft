@@ -19,13 +19,15 @@ More than 1,100 recipes wait for a review. Most are plainly fine, and a few are 
 7. **A list is not trusted.** An entry that is missing, double, unknown, not filled in, or that no longer matches the game changes nothing, and is exported again.
 
 8. **The admin picks the model, and only that one is asked.** There is no fallback, so the decisions of one list have one source and no other model costs money. A question holds up to 50 recipes. When one fails or is stopped, the answers before it are kept. These questions do not count for `JUDGE_DAILY_LIMIT`, because each one is started by hand.
+9. **What it was unsure about can go through it again,** usually with a stronger model that thinks longer. `REVIEW_MODELS` lists models that are only offered here. The prompt and the question are the same as in the first pass, and nothing tells the model that there was one, so an earlier opinion cannot steer it. `looks` in the data counts the passes, and the recipes with the fewest come first.
 
 ## Consequences
 
-- Recipes that the helper left alone show what it said, and are not exported again.
+- Recipes that the helper left alone show what it said, and are only exported again when the admin picks "Marked unsure".
 - Auto-approved recipes no longer wait in the review menu, but are listed in the helper.
 - On the day of this decision three elements were past the limit: Fear (18 of 10), Restaurant (12 of 10), and Trophy (11 of 10).
 - The depth comes from the first recipe of an element, so the limit can shift a little when that one goes.
+- While a model is asked, closing the review menu does not load the game again, because that would lose the answers. It happens the next time that the menu closes.
 
 ## Alternatives considered
 

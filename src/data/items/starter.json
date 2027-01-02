@@ -1800,26 +1800,6 @@
     "origin": "authored"
   },
   {
-    "id": "vine",
-    "name": "Vine",
-    "emoji": "🍇",
-    "tags": ["plant", "food"],
-    "aliases": ["Grapes"],
-    "introduced": "0.0.00",
-    "description": "A climbing plant, and a handy way to swing.",
-    "origin": "authored"
-  },
-  {
-    "id": "wine",
-    "name": "Wine",
-    "emoji": "🍷",
-    "tags": ["food", "drink"],
-    "aliases": [],
-    "introduced": "0.0.00",
-    "description": "Grape juice that became a grown-up.",
-    "origin": "authored"
-  },
-  {
     "id": "beer",
     "name": "Beer",
     "emoji": "🍺",
@@ -1947,16 +1927,6 @@
     "aliases": [],
     "introduced": "0.0.00",
     "description": "Orange, crunchy, and the pride of every snowman.",
-    "origin": "authored"
-  },
-  {
-    "id": "salad",
-    "name": "Salad",
-    "emoji": "🥗",
-    "tags": ["food"],
-    "aliases": [],
-    "introduced": "0.0.00",
-    "description": "A bowl full of good intentions.",
     "origin": "authored"
   },
   {
@@ -3606,6 +3576,375 @@
     "tags": ["animal", "water", "fun"],
     "aliases": ["Fish School", "Shoal"],
     "description": "Hundreds of swimmers, and not one bit of homework.",
+    "origin": "generated"
+  },
+  {
+    "id": "flood",
+    "name": "Flood",
+    "emoji": "🌊",
+    "tags": ["water", "weather"],
+    "aliases": ["Deluge", "Flash Flood"],
+    "description": "Water overflowing onto dry land after too much rain.",
+    "origin": "generated"
+  },
+  {
+    "id": "quicksand",
+    "name": "Quicksand",
+    "emoji": "🕳️",
+    "tags": ["material", "water"],
+    "aliases": ["Quaking Bog"],
+    "description": "Sand so soaked with water that it swallows whatever steps on it.",
+    "origin": "generated"
+  },
+  {
+    "id": "traffic-jam",
+    "name": "Traffic Jam",
+    "emoji": "🚗",
+    "tags": ["vehicle", "place", "fun"],
+    "aliases": ["Gridlock", "Congestion"],
+    "description": "A road so packed with cars that nothing moves at all.",
+    "origin": "generated"
+  },
+  {
+    "id": "global-warming",
+    "name": "Global Warming",
+    "emoji": "🌡️",
+    "tags": ["weather", "hot", "place"],
+    "aliases": ["Greenhouse Effect", "Climate Change"],
+    "description": "The planet heating up, like a greenhouse with the windows shut.",
+    "origin": "generated"
+  },
+  {
+    "id": "grow-light",
+    "name": "Grow Light",
+    "emoji": "💡",
+    "tags": ["technology", "plant", "tool"],
+    "aliases": ["Plant Light"],
+    "description": "A lamp that helps plants grow, even when the sun is away.",
+    "origin": "generated"
+  },
+  {
+    "id": "frog",
+    "name": "Frog",
+    "emoji": "🐸",
+    "tags": ["animal", "water"],
+    "aliases": [],
+    "description": "A small jumper that croaks and waits for a kiss.",
+    "origin": "generated"
+  },
+  {
+    "id": "oasis",
+    "name": "Oasis",
+    "emoji": "🌴",
+    "tags": ["place", "water"],
+    "aliases": [],
+    "description": "A calm spot of water and green in a dry, hot desert.",
+    "origin": "generated"
+  },
+  {
+    "id": "watering-hole",
+    "name": "Watering Hole",
+    "emoji": "🦒",
+    "tags": ["water", "animal", "place"],
+    "aliases": ["Water Hole"],
+    "description": "The jungle's favorite drinking spot, always crowded at dusk.",
+    "origin": "generated"
+  },
+  {
+    "id": "sushi-platter",
+    "name": "Sushi Platter",
+    "emoji": "🍣",
+    "tags": ["food"],
+    "aliases": [],
+    "description": "A whole spread of sushi pieces arranged on a tray.",
+    "origin": "generated"
+  },
+  {
+    "id": "algae-bloom",
+    "name": "Algae Bloom",
+    "emoji": "🦠",
+    "tags": ["life", "water"],
+    "aliases": [],
+    "description": "When extra light hits still water, the green stuff takes over.",
+    "origin": "generated"
+  },
+  {
+    "id": "dead-zone",
+    "name": "Dead Zone",
+    "emoji": "🟤",
+    "tags": ["water", "life"],
+    "aliases": ["Hypoxia"],
+    "description": "A stretch of water stripped of oxygen where nothing can live.",
+    "origin": "generated"
+  },
+  {
+    "id": "dead-frog",
+    "name": "Dead Frog",
+    "emoji": "🐸",
+    "tags": ["animal", "spooky"],
+    "aliases": [],
+    "description": "A frog that drifted into water with no oxygen.",
+    "origin": "generated"
+  },
+  {
+    "id": "mass-die-off",
+    "name": "Mass Die-Off",
+    "emoji": "💀",
+    "tags": ["spooky", "animal", "water"],
+    "aliases": ["Animal Die-Off"],
+    "description": "Whole herds found dead around the last water for miles.",
+    "origin": "generated"
+  },
+  {
+    "id": "bog-bodies",
+    "name": "Bog Bodies",
+    "emoji": "🪦",
+    "tags": ["spooky", "water", "place"],
+    "aliases": ["Peat Mummy"],
+    "description": "Ancient dead preserved in a bog, never fully gone.",
+    "origin": "generated"
+  },
+  {
+    "id": "ashes",
+    "name": "Ashes",
+    "emoji": "🔥",
+    "tags": ["material", "spooky"],
+    "aliases": [],
+    "description": "What remains after fire has done its worst.",
+    "origin": "generated"
+  },
+  {
+    "id": "ash-mud",
+    "name": "Ash Mud",
+    "emoji": "🌫️",
+    "tags": ["material", "spooky"],
+    "aliases": ["Lye", "Lye Water"],
+    "description": "Slick grey muck left after a fire, worse than plain mud.",
+    "origin": "generated"
+  },
+  {
+    "id": "brick-wall",
+    "name": "Brick Wall",
+    "emoji": "🧱",
+    "tags": ["building", "material"],
+    "aliases": ["Wall"],
+    "description": "A solid wall built from bricks held together with mud.",
+    "origin": "generated"
+  },
+  {
+    "id": "vulture",
+    "name": "Vulture",
+    "emoji": "🦅",
+    "tags": ["animal", "spooky"],
+    "aliases": ["Scavenger"],
+    "description": "Soars over the canopy, first to find anything that stops moving.",
+    "origin": "generated"
+  },
+  {
+    "id": "dam",
+    "name": "Dam",
+    "emoji": "⚓",
+    "tags": ["building", "water"],
+    "aliases": ["Levee", "Barrier"],
+    "description": "A massive barrier holding back raging waters.",
+    "origin": "generated"
+  },
+  {
+    "id": "food-poisoning",
+    "name": "Food Poisoning",
+    "emoji": "🤢",
+    "tags": ["food", "life"],
+    "aliases": ["Foodborne Illness", "Food Intoxication"],
+    "description": "Bad seafood left in the heat makes you very sick.",
+    "origin": "generated"
+  },
+  {
+    "id": "iron-stomach",
+    "name": "Iron Stomach",
+    "emoji": "🛡️",
+    "tags": ["life", "animal"],
+    "aliases": ["Cast-Iron Stomach", "Strong Stomach", "Iron Gut"],
+    "description": "A digestive system that shrugs off spoiled and toxic food.",
+    "origin": "generated"
+  },
+  {
+    "id": "fragile-peace",
+    "name": "Fragile Peace",
+    "emoji": "🕊️",
+    "tags": ["feeling"],
+    "aliases": [],
+    "description": "A peace so delicate that a single wrong move could shatter it.",
+    "origin": "generated"
+  },
+  {
+    "id": "cremation",
+    "name": "Cremation",
+    "emoji": "⚱️",
+    "tags": ["spooky", "event"],
+    "aliases": ["Cremated Remains"],
+    "description": "A body returned to ashes by fire instead of buried in the ground.",
+    "origin": "generated"
+  },
+  {
+    "id": "lovesick",
+    "name": "Lovesick",
+    "emoji": "🤢",
+    "tags": ["feeling", "food"],
+    "aliases": ["Lovesickness"],
+    "description": "Not a stomach bug but a heartache that no medicine cures.",
+    "origin": "generated"
+  },
+  {
+    "id": "immunity",
+    "name": "Immunity",
+    "emoji": "🛡️",
+    "tags": ["life"],
+    "aliases": ["Resistance"],
+    "description": "Resistance to disease and toxins.",
+    "origin": "generated"
+  },
+  {
+    "id": "megacity",
+    "name": "Megacity",
+    "emoji": "🏙️",
+    "tags": ["building", "place"],
+    "aliases": ["Metropolis", "Urban Area"],
+    "description": "An enormous and sprawling urban center.",
+    "origin": "generated"
+  },
+  {
+    "id": "epidemic",
+    "name": "Epidemic",
+    "emoji": "🦠",
+    "tags": ["life", "spooky", "event"],
+    "aliases": ["Outbreak", "Plague"],
+    "description": "A rapidly spreading disease sweeping through a dense population.",
+    "origin": "generated"
+  },
+  {
+    "id": "plague-zone",
+    "name": "Plague Zone",
+    "emoji": "☣️",
+    "tags": ["place", "spooky", "life"],
+    "aliases": ["Contaminated Area", "Hot Zone"],
+    "description": "An isolated area overwhelmed by disease.",
+    "origin": "generated"
+  },
+  {
+    "id": "reservoir",
+    "name": "Reservoir",
+    "emoji": "🏞️",
+    "tags": ["water", "place", "building"],
+    "aliases": ["Artificial Lake", "Water Storage"],
+    "description": "A large artificial lake created by a dam holding back water.",
+    "origin": "generated"
+  },
+  {
+    "id": "reservoir-fog",
+    "name": "Reservoir Fog",
+    "emoji": "🌁",
+    "tags": ["weather", "place", "water"],
+    "aliases": ["Water Fog", "Lake Fog"],
+    "description": "Dense fog hanging low over a body of water.",
+    "origin": "generated"
+  },
+  {
+    "id": "contaminated-fog",
+    "name": "Contaminated Fog",
+    "emoji": "☣️",
+    "tags": ["weather", "spooky", "water"],
+    "aliases": ["Toxic Fog", "Plague Fog"],
+    "description": "An eerie, dangerous mist carrying disease and decay.",
+    "origin": "generated"
+  },
+  {
+    "id": "ghost-town",
+    "name": "Ghost Town",
+    "emoji": "🏚️",
+    "tags": ["place", "building", "spooky"],
+    "aliases": ["Abandoned Town", "Ruins"],
+    "description": "An eerie settlement left completely deserted after a disaster.",
+    "origin": "generated"
+  },
+  {
+    "id": "contaminated-reservoir",
+    "name": "Contaminated Reservoir",
+    "emoji": "☠️",
+    "tags": ["water", "place", "spooky"],
+    "aliases": ["Toxic Reservoir", "Polluted Reservoir"],
+    "description": "A water storage facility poisoned by a mass die-off.",
+    "origin": "generated"
+  },
+  {
+    "id": "plague-town",
+    "name": "Plague Town",
+    "emoji": "🏚️",
+    "tags": ["place", "spooky", "life"],
+    "aliases": ["Plague Village"],
+    "description": "A town left empty and silent by a deadly plague.",
+    "origin": "generated"
+  },
+  {
+    "id": "toxic-relationship",
+    "name": "Toxic Relationship",
+    "emoji": "💔",
+    "tags": ["feeling", "spooky"],
+    "aliases": ["Toxic Love", "Toxic Romance"],
+    "description": "A romance that is bad for you, like breathing plague fog with your heart.",
+    "origin": "generated"
+  },
+  {
+    "id": "walking-on-eggshells",
+    "name": "Walking on Eggshells",
+    "emoji": "🥚",
+    "tags": ["feeling"],
+    "aliases": ["On Eggshells"],
+    "description": "Careful tiptoeing around someone's moods to avoid a blow-up.",
+    "origin": "generated"
+  },
+  {
+    "id": "chain-reaction",
+    "name": "Chain Reaction",
+    "emoji": "💥",
+    "tags": ["force", "technology"],
+    "aliases": [],
+    "description": "A series of reactions where each burst triggers the next.",
+    "origin": "generated"
+  },
+  {
+    "id": "earthquake",
+    "name": "Earthquake",
+    "emoji": "🏚️",
+    "tags": ["force", "event"],
+    "aliases": ["Quake", "Tremor"],
+    "description": "Sudden shaking of the ground from energy released inside the earth.",
+    "origin": "generated"
+  },
+  {
+    "id": "bubble-bath",
+    "name": "Bubble Bath",
+    "emoji": "🛁",
+    "tags": ["water", "fun"],
+    "aliases": ["Soapy Bath", "Foam Bath"],
+    "description": "A relaxing bath filled with heaps of fluffy foam.",
+    "origin": "generated"
+  },
+  {
+    "id": "vape",
+    "name": "Vape",
+    "emoji": "💨",
+    "tags": ["technology", "tool"],
+    "aliases": ["E-Cigarette", "Vape Pen", "Electronic Cigarette"],
+    "description": "Small device that heats liquid into vapor for inhaling.",
+    "origin": "generated"
+  },
+  {
+    "id": "bong",
+    "name": "Bong",
+    "emoji": "🫧",
+    "tags": ["tool", "fun"],
+    "aliases": ["Water Pipe", "Water Bong"],
+    "description": "A pipe that pulls vapor or smoke through water.",
     "origin": "generated"
   }
 ]

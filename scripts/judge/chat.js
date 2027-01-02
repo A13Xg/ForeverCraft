@@ -51,14 +51,49 @@ export function parseResponse({ error, choices }) {
   return parseAnswer(choice.message?.content);
 }
 
-export async function send(request, { apiKey, url, timeoutMs }) {
+// Puts a streamed reply together in the form of a whole one. An error can also come halfway.
+async function readStream(body, onStage) {
+  const whole = { choices: [] };
+  const message = { content: "" };
+  let rest = "";
+  const read = (line) => {
+    const data = line.startsWith("data:") ? line.slice(5).trim() : "";
+    if (!data || data === "[DONE]") return;
+    const { model, usage, error, choices } = JSON.parse(data);
+    if (model) whole.model = model;
+    if (usage) whole.usage = usage;
+    if (error) whole.error = error;
+    const choice = choices?.[0];
+    if (!choice) return;
+    whole.choices[0] ??= { message };
+    if (choice.finish_reason) whole.choices[0].finish_reason = choice.finish_reason;
+    if (choice.error) whole.choices[0].error = choice.error;
+    const { content, refusal } = choice.delta ?? {};
+    if (refusal) message.refusal = (message.refusal ?? "") + refusal;
+    if (!content) return;
+    if (!message.content) onStage("answering");
+    message.content += content;
+  };
+  for await (const part of body.pipeThrough(new TextDecoderStream())) {
+    const lines = (rest + part).split("\n");
+    rest = lines.pop();
+    lines.forEach(read);
+  }
+  read(rest);
+  return whole;
+}
+
+// Streams the answer, so `onStage` hears when the model starts "thinking" and when it starts "answering".
+export async function send(request, { apiKey, url, timeoutMs }, onStage = () => {}) {
   const reply = await fetch(url, {
     method: "POST",
     headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
-    body: JSON.stringify(request),
+    body: JSON.stringify({ ...request, stream: true, stream_options: { include_usage: true } }),
     signal: AbortSignal.timeout(timeoutMs),
   });
-  const text = await reply.text();
+  const isStream = reply.ok && reply.headers.get("content-type")?.includes("text/event-stream");
+  if (isStream) onStage("thinking");
+  const text = isStream ? "" : await reply.text(); // an error comes whole
   const fail = (reason) =>
     Object.assign(new Error(`${reply.status} from ${new URL(url).host}: ${reason}`), {
       status: reply.status,
@@ -66,8 +101,10 @@ export async function send(request, { apiKey, url, timeoutMs }) {
     });
   let response;
   try {
-    response = [JSON.parse(text)].flat()[0]; // Gemini wraps some errors in a list
-  } catch {
+    // Gemini wraps some errors in a list.
+    response = isStream ? await readStream(reply.body, onStage) : [JSON.parse(text)].flat()[0];
+  } catch (err) {
+    if (isStream) throw err;
     throw fail("the reply is not JSON");
   }
   if (!reply.ok) throw fail(response?.error?.message ?? "no reason given");

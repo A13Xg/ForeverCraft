@@ -15,7 +15,12 @@ import {
 import * as chat from "../../scripts/judge/chat.js";
 import * as claude from "../../scripts/judge/claude.js";
 import { createHealth } from "../../scripts/judge/health.js";
-import { PROVIDERS, chooseProviders, createAsk } from "../../scripts/judge/providers.js";
+import {
+  PROVIDERS,
+  chooseProviders,
+  chooseStrong,
+  createAsk,
+} from "../../scripts/judge/providers.js";
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../../src/data/${path}/starter.json`, import.meta.url), "utf8"));
@@ -125,6 +130,32 @@ test("QS-2 an idea that the judge itself rates weak never wins", async () => {
   assert.match(seen[1], /rated this idea weak/);
   const stubborn = judgePair(game, pair, async () => weak[0]);
   await assert.rejects(stubborn, /weak/, "nothing is saved when it insists");
+});
+
+test("QS-2 nothing in spite of a good idea is asked about once, and may stay nothing", async () => {
+  const nothing = (...ideas) => ({
+    ...answer({ kind: "nothing" }),
+    ideas: ideas.map(([name, fit, listed = ""]) => ({ name, listed, fit, link: "Because." })),
+  });
+  const dropped = nothing(["Volcano", "fair"]);
+  const changed = script(dropped, answer(volcano));
+  const notes = [];
+  const made = await judgePair(game, pair, changed.ask, { onNote: (note) => notes.push(note) });
+  assert.equal(made.output, "volcano");
+  assert.match(notes[0], /"Volcano" \(fair\)/);
+
+  const stays = script(dropped, dropped, answer(volcano));
+  assert.equal((await judgePair(game, pair, stays.ask)).kind, "nothing");
+  assert.equal(stays.seen.length, 2);
+  const last = script({}, {}, dropped); // no requests left to ask again
+  assert.equal((await judgePair(game, pair, last.ask)).kind, "nothing");
+
+  // An idea that cannot be the answer is no reason to ask: weak, "nothing", or one of the inputs.
+  const fine = script(
+    nothing(["Volcano", "weak"], ["Nothing", "strong"], ["Input", "fair", pair[0]]),
+  );
+  assert.equal((await judgePair(game, pair, fine.ask)).kind, "nothing");
+  assert.equal(fine.seen.length, 1);
 });
 
 test("QS-2 a new item is tidied before it is added", () => {
@@ -265,6 +296,18 @@ test("QS-2 the request keeps its cached part the same for every pair", () => {
   assert.deepEqual(claude.parseResponse(reply), { a: 1 });
   assert.throws(() => claude.parseResponse({ ...reply, stop_reason: "refusal" }), /refusal/);
   assert.throws(() => claude.parseResponse({ stop_reason: "end_turn", content: [] }), /empty/);
+});
+
+test("QS-2 a name can have a slash, as in 9/11 Attack", () => {
+  const { batch } = readAnswer(game, pair, answer({ ...volcano, name: "9/11 Attack" }));
+  assert.deepEqual([batch.items[0].id, batch.items[0].name], ["9-11-attack", "9/11 Attack"]);
+});
+
+test("QS-2 the review helper has its own list of strong models", () => {
+  const own = chooseStrong({ REVIEW_MODELS: "openai/big", JUDGE_FALLBACK: "openai/small" });
+  assert.deepEqual(own[0].models, ["big"]);
+  assert.ok(chooseStrong({}).length > 1);
+  assert.throws(() => chooseStrong({ REVIEW_MODELS: "big" }), /REVIEW_MODELS needs/);
 });
 
 test("QS-2 each provider gets its own model, key, and settings", () => {
@@ -668,6 +711,59 @@ test("QS-2 a chat reply is an answer only when it is whole", () => {
   for (const [response, message] of bad) {
     assert.throws(() => chat.parseResponse(response), message);
   }
+});
+
+// A streamed reply, cut into small pieces to show that lines may break anywhere.
+function streamed(chunks) {
+  const text = [": PROCESSING", ...chunks.map((c) => `data: ${JSON.stringify(c)}`), "data: [DONE]"];
+  const bytes = new TextEncoder().encode(`${text.join("\r\n\r\n")}\r\n\r\n`);
+  const body = new ReadableStream({
+    start(controller) {
+      for (let i = 0; i < bytes.length; i += 7) controller.enqueue(bytes.slice(i, i + 7));
+      controller.close();
+    },
+  });
+  return new Response(body, { headers: { "content-type": "text/event-stream" } });
+}
+
+test("QS-2 a streamed reply is put together, and each stage is reported", async (t) => {
+  const delta = (content) => ({ model: "one", choices: [{ delta: { content } }] });
+  const text = JSON.stringify({ ...answer({ kind: "nothing" }), reason: "Größe 🗿" });
+  const usage = { prompt_tokens: 10, completion_tokens: 4 };
+  const whole = [
+    { model: "one", choices: [{ delta: { role: "assistant", content: "" } }] },
+    delta(text.slice(0, 9)),
+    delta(text.slice(9)),
+    { model: "one", choices: [{ delta: {}, finish_reason: "stop" }] },
+    { model: "one", choices: [], usage },
+  ];
+  const broken = [delta("{"), { error: { code: 502, message: "lost it" }, choices: [] }];
+  const replies = [broken, whole, whole.slice(0, 2)];
+  const fetched = t.mock.method(globalThis, "fetch", async () => streamed(replies.shift()));
+  const providers = chooseProviders({
+    JUDGE_FALLBACK: "openai/one,gemini/two",
+    OPENAI_API_KEY: "k",
+    GEMINI_API_KEY: "k",
+  });
+  const stages = [];
+  const used = [];
+  const ask = createAsk(providers, { onUsage: (u) => used.push(u) });
+  const reply = await ask(game, pair, [], undefined, ({ stage, model }) =>
+    stages.push(`${stage} ${model}`),
+  );
+  assert.equal(reply.reason, "Größe 🗿");
+  assert.deepEqual(stages, [
+    "sent openai/one",
+    "thinking openai/one",
+    "answering openai/one",
+    "sent gemini/two",
+    "thinking gemini/two",
+    "answering gemini/two",
+  ]);
+  assert.deepEqual(used.at(-1), { input: 10, cached: 0, written: 0, output: 4 });
+  assert.equal(JSON.parse(fetched.mock.calls[0].arguments[1].body).stream, true);
+  // One that stops halfway is not an answer.
+  await assert.rejects(createAsk(providers.slice(0, 1))(game, pair, []), /no usable answer/);
 });
 
 test("QS-2 a chat request sends the key, counts tokens once, and reports errors", async (t) => {

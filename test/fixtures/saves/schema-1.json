@@ -2,12 +2,32 @@
   "schema": 1,
   "mode": "hardcore",
   "saved": "2026-12-23T10:42:10Z",
-  "inventory": { "earth": 9, "fire": 10, "water": 10, "air": 9, "dust": 1 },
+  "inventory": {
+    "earth": 9,
+    "fire": 10,
+    "water": 10,
+    "air": 9,
+    "dust": 1
+  },
+  "fresh": ["earth"],
   "workspace": {
     "items": [
-      { "uid": "u1", "item": "earth", "x": 120.5, "y": 88 },
-      { "uid": "u2", "item": "dust", "x": 240, "y": 90 }
+      {
+        "uid": "u1",
+        "item": "earth",
+        "x": 120.5,
+        "y": 88
+      },
+      {
+        "uid": "u2",
+        "item": "dust",
+        "x": 240,
+        "y": 90
+      }
     ],
-    "view": { "x": -40, "y": 12 }
+    "view": {
+      "x": -40,
+      "y": 12
+    }
   }
 }

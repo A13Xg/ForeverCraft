@@ -23,6 +23,14 @@ test("QS-3 a save without a mode continues as normal", () => {
   assert.equal(parseSave({ ...save, mode: "other" }, items), null);
 });
 
+test("QS-3 the marks on new elements are kept, and never make a save fail", () => {
+  const save = fixture();
+  assert.deepEqual(parseSave({ ...save, fresh: ["earth", "retired", 7] }, items).fresh, ["earth"]);
+  for (const fresh of [undefined, "earth", null]) {
+    assert.deepEqual(parseSave({ ...save, fresh }, items).fresh, []);
+  }
+});
+
 test("QS-3 an unknown schema or malformed save is rejected", () => {
   assert.equal(parseSave({ ...fixture(), schema: 2 }, items), null);
   assert.equal(parseSave({ ...fixture(), inventory: { earth: -1 } }, items), null);

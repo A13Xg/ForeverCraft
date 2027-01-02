@@ -10,7 +10,7 @@ The judge thinks of up to three ideas for a pair and the game uses one. Computer
 ## Decision
 
 1. **Every idea is kept.** When a pair is settled, one line goes to `src/data/review/ideas.jsonl`: the pair, the kind of result and its output, the reason, the model, and each idea with its link, its fit (`strong`, `fair`, or `weak`), and the listed element it is, if any. Code checks that element, because models name ids that do not exist.
-2. **The player still gets one result,** and nothing in the game reads the log.
+2. **The player still gets one result,** and nothing in the game reads the log. Only the Answers window in the admin menu shows it.
 3. **Looking back is a command, not part of playing** (planned, not built). It takes the best unused ideas and first looks for a pair of existing elements. Only when none fits may it add elements in between.
 4. **At most one element in between, to start.** Compass + Satellite = GPS and then GPS + Santa = Santa Tracker is allowed. A path that needs a second new element is dropped. This can grow when the results are good.
 5. **Each step has to make sense on its own,** by the same four tests (ADR 0012). Code refuses loops and pairs that are taken. A path waits for review as one group, and is not playable before that.

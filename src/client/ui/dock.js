@@ -26,6 +26,8 @@ export function mountDock({
   onPointerDown,
   onKeyDown,
   onQuickPlace,
+  onLook,
+  decorate,
 }) {
   const dock = document.getElementById("dock");
   const toggle = document.getElementById("dock-toggle");
@@ -68,6 +70,7 @@ export function mountDock({
     );
     tile.classList.toggle("is-selected", getSelectedId() === item.id);
     setTileContent(tile, item);
+    decorate(tile, item.id);
     if (count !== Infinity) {
       const badge = document.createElement("span");
       badge.className = "dock-count";
@@ -80,13 +83,25 @@ export function mountDock({
     return tile;
   }
 
+  // Looking at an element: the mouse moves over it, or it is pressed or reached with Tab. A tile that only
+  // appears under a resting mouse does not count, and neither does one that something is dragged over.
+  const look = (e) => {
+    const tile = e.target.closest(".dock-tile");
+    if (tile) onLook(tile.dataset.item);
+  };
+  tray.addEventListener("pointerdown", look);
+  tray.addEventListener("pointermove", (e) => {
+    if (e.buttons === 0 && (e.movementX || e.movementY)) look(e);
+  });
+  tray.addEventListener("keyup", (e) => e.key === "Tab" && look(e));
+
   // Rebuilds the tray, keeping keyboard focus and scroll position.
   function render() {
     // Normal mode has no counts, so sorting by count means nothing there.
     countSort.hidden = countSort.disabled = isNormal();
     if (isNormal() && sort.value === "count") sort.value = "found";
     hint.textContent = isNormal()
-      ? "Double-click a tile to copy it, right-click to remove it."
+      ? "Double-click copies a tile, right-click removes it, middle-click tells more."
       : "Copies on the workspace count. Double-click copies, right-click removes.";
     const focused = tray.contains(document.activeElement) && document.activeElement.dataset.item;
     const { scrollTop } = tray;
@@ -149,6 +164,7 @@ export function mountDock({
   return {
     render,
     close,
+    tileFor,
     reveal: (id) => tileFor(id)?.scrollIntoView({ block: "nearest", inline: "nearest" }),
   };
 }

@@ -12,7 +12,7 @@ The slice saves the player's state in the browser only. The save is plain JSON i
 | ------ | ------------------------ |
 | Web    | `localStorage` key `fc.save` |
 
-Two other keys hold settings, not progress: `fc.ui` (element size and tray heights) and `fc.admin` (whether the review menu is unlocked). Losing them does no harm.
+Other keys hold settings, not progress: `fc.ui` (element size and tray heights), `fc.admin` (whether the review menu is unlocked), `fc.sound` (volume), and `fc.progress` (whether the progress panel is open). Losing them does no harm.
 
 ## 3. Payload (schema 1)
 
@@ -22,6 +22,7 @@ Two other keys hold settings, not progress: `fc.ui` (element size and tray heigh
   "mode": "hardcore",
   "saved": "2026-12-23T10:42:10Z",
   "inventory": { "earth": 1, "fire": 1, "water": 1, "air": 1, "mud": 9 },
+  "fresh": ["mud"],
   "workspace": {
     "items": [
       { "uid": "i1", "item": "earth", "x": 120.5, "y": 88.0 },
@@ -40,7 +41,8 @@ Field notes:
 4. `workspace.items` holds placed items. `uid` is unique within one save. Positions are in workspace units, not pixels.
 5. `workspace.view` is the pan position. Optional; defaults to 0, 0.
 6. An item is discovered when its id is a key in `inventory`, even at count 0.
-7. Item ids must match `^[a-z0-9][a-z0-9-]{0,63}$`.
+7. `fresh` lists the new items that the player has not used or looked at yet. They have a border. Optional; what is not a known id in it is ignored.
+8. Item ids must match `^[a-z0-9][a-z0-9-]{0,63}$`.
 
 ## 4. Load rules
 

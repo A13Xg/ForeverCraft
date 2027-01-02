@@ -3,17 +3,27 @@
 // It needs a server started with `npm run admin`, and the code from the info window (info.js).
 import { applyReview, groupClashes, isPending, listSuggestions } from "../core/content.js";
 import { pairKey } from "../core/resolver.js";
+import { applyDecision } from "../core/build.js";
+import { mountAnswers } from "./answers.js";
+import { mountApproved } from "./approved.js";
+import { mountBuilder } from "./builder.js";
 import { mountHelper } from "./helper.js";
+import { mountIconPicker } from "./icon-picker.js";
+import { addItemList } from "./item-field.js";
 import { make, setTileContent } from "./tile.js";
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-export async function mountAdmin({ itemJson, recipeJson, announce }) {
+// A better recipe in the words of the helper, such as "Better: Pipe + Water = Bong", without the words around it.
+const BETTER =
+  /(?:^|[:.;,]\s*)(?:(?:should be|better|rather|maybe|use|try)\s+)?([\w' /-]+?) \+ ([\w' /-]+?) = ([\w' /-]+?)(?=\s+(?:is|instead|would|fits)\b|[.;,:!]|$)/i;
+
+export async function mountAdmin({ announce }) {
   const status = await fetch("./admin/status").then(
     (res) => (res.ok ? res.json() : {}),
     () => ({}),
   );
-  if (!status.admin) return { isAvailable: false, show() {} };
+  if (!status.admin) return { isAvailable: false, show() {}, refresh() {} };
 
   const $ = (id) => document.getElementById(id);
   const button = $("admin-button");
@@ -21,22 +31,37 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
   const list = $("admin-list");
   const flow = $("admin-flow");
   const flowButton = $("admin-flow-button");
+  const approvedPanel = $("admin-approved");
+  const approvedButton = $("admin-approved-button");
+  const suggestedPanel = $("admin-suggested");
+  const suggestedButton = $("admin-suggested-button");
   const undoButton = $("admin-undo");
   const message = $("admin-message");
 
-  const getReview = (file, empty) =>
-    fetch(`./data/review/${file}.json`).then((res) => (res.ok ? res.json() : empty));
-  const [clashes, suggestions, denied] = await Promise.all([
-    getReview("clashes", []),
-    getReview("suggestions", {}),
-    getReview("auto-denied", []),
-  ]);
-  let content = { items: itemJson, recipes: recipeJson, clashes, suggestions, denied };
+  // Everything to review, as it is on the server now.
+  async function load() {
+    const get = async (file, empty) => {
+      const res = await fetch(`./data/${file}.json`);
+      if (res.ok) return res.json();
+      if (empty) return empty;
+      throw new Error(`could not load ${file}: ${res.status}`);
+    };
+    const [items, recipes, clashes, suggestions, denied] = await Promise.all([
+      get("items/starter"),
+      get("recipes/starter"),
+      get("review/clashes", []),
+      get("review/suggestions", {}),
+      get("review/auto-denied", []),
+    ]);
+    return { items, recipes, clashes, suggestions, denied };
+  }
+  let content = await load();
   let isFlow = false;
+  let view = "review"; // or "approved" or "suggested", instead of what waits for a review
   let position = 0; // which queued element is current
   let busy = false;
   let changed = false; // the running game no longer matches the data
-  const history = []; // { content, key, title } from before each decision, newest last
+  const history = []; // { key, title } of each decision, newest last
   const unticked = new Set(); // recipe ids
 
   const itemOf = (id) => content.items.find((item) => item.id === id);
@@ -101,10 +126,29 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
 
   // ---------- rendering ----------
 
+  // Opens the recipe in the builder. When the helper named a better one, that one is filled in.
+  function createReplace(recipe) {
+    const title = `${pairName(recipe)} = ${name(recipe.output)}`;
+    const replace = make("button", "button button-quiet pick-replace", "Replace…");
+    replace.type = "button";
+    replace.setAttribute("aria-label", `Replace ${title}`);
+    replace.addEventListener("click", () => {
+      const better = recipe.why?.match(BETTER);
+      const names = better
+        ? better.slice(1).map((text) => text.trim())
+        : [...recipe.inputs, recipe.output].map(name);
+      const note = recipe.why ? ` The helper said: ${recipe.why}` : "";
+      openBuilder({ recipe, names, note: `This replaces ${title}.${note}` });
+    });
+    return replace;
+  }
+
   // A ticked box for each way to make the element.
-  function createPicks(pending, onChange, createLabel) {
+  const helperNote = ({ why }) => (why ? `Helper: ${why}` : "");
+  function createPicks(pending, onChange, createLabel, noteOf = helperNote) {
     const picks = make("div", "picks");
     for (const recipe of pending) {
+      const row = make("div", "pick");
       const label = make("label");
       const box = make("input");
       box.type = "checkbox";
@@ -116,8 +160,10 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
         onChange?.();
       });
       label.append(box, ...createLabel(recipe));
-      if (recipe.why) label.append(make("span", "review-kind", `Helper: ${recipe.why}`));
-      picks.append(label);
+      const note = noteOf(recipe);
+      if (note) label.append(make("span", "review-kind", note));
+      row.append(label, createReplace(recipe));
+      picks.append(row);
     }
     return picks;
   }
@@ -137,8 +183,21 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     return actions;
   }
 
-  const kindOf = (id) =>
-    content.recipes.some((r) => r.output === id && !isPending(r)) ? "New recipes" : "New element";
+  const isLive = (id) => content.recipes.some((r) => r.output === id && !isPending(r));
+  const kindOf = (id) => (isLive(id) ? "New recipes" : "New element");
+
+  const createIconButton = mountIconPicker({
+    getItems: () => content.items,
+    onPick: (item, emoji) =>
+      commit(
+        { icons: { [item.id]: emoji } },
+        item.id,
+        item.name,
+        () => `${item.name} is now ${emoji}.`,
+      ),
+  });
+  const replaceIcon = (el, id) =>
+    el.querySelector(".emoji").replaceWith(createIconButton(itemOf(id), isLive(id)));
 
   // One button for each result a pair could have, and one for none of them.
   function createChoices(clash) {
@@ -179,7 +238,7 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     field.placeholder = "Custom result";
     field.autocomplete = "off";
     field.setAttribute("aria-label", `Suggest what ${label} should make`);
-    field.setAttribute("list", "admin-names");
+    addItemList(field, () => content.items);
     const send = make("button", "button", "Suggest");
     send.type = "submit";
     form.append(field, send);
@@ -264,6 +323,7 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     card.tabIndex = -1;
     const subject = make("div", "review-subject has-emoji");
     setTileContent(subject, itemOf(id));
+    replaceIcon(subject, id);
     subject.append(make("span", "review-kind", kindOf(id)));
     const { open, form } = createSuggest(entry);
     const actions = createActions(id);
@@ -306,6 +366,7 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     }
     const hero = make("div", "flow-hero");
     setTileContent(hero, itemOf(id));
+    replaceIcon(hero, id);
     hero.append(make("span", "review-kind", kindOf(id)));
 
     const warning = make("p", "flow-warning");
@@ -335,6 +396,25 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     flow.replaceChildren(hero, picks, warning, customFor(groups[position]), actions);
   }
 
+  // Every suggestion that waits for a sweep. Only to look at, to see when a sweep is worth it.
+  function renderSuggested(waiting) {
+    $("admin-summary").textContent =
+      `${plural(waiting.length, "pair waits", "pairs wait")} for a sweep`;
+    $("suggested-list").replaceChildren(
+      ...waiting.map(({ inputs, now, word, match }) => {
+        const row = make("li", "suggested");
+        row.append(
+          make("span", "name", pairName({ inputs })),
+          make("span", "review-kind", `Makes ${name(now)} now`),
+          make("span", "waiting-word", word),
+          make("span", "review-kind", match ? `${name(match)} is in the game` : ""),
+        );
+        return row;
+      }),
+    );
+    $("suggested-empty").hidden = waiting.length > 0;
+  }
+
   function render() {
     const groups = queue();
     position = Math.max(0, Math.min(position, groups.length - 1));
@@ -350,11 +430,26 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     const waiting = listSuggestions(content);
     if (waiting.length) $("admin-summary").textContent += `, ${waiting.length} suggested`;
     undoButton.disabled = history.length === 0;
-    dialog.classList.toggle("is-flow", isFlow);
     flowButton.textContent = isFlow ? "Back to list" : "▶ Auto-workflow";
     flowButton.classList.toggle("button-primary", !isFlow);
-    list.hidden = isFlow;
-    flow.hidden = !isFlow;
+    const isReview = view === "review";
+    flowButton.hidden = !isReview;
+    approvedButton.textContent = view === "approved" ? "Back to review" : "Approved";
+    suggestedButton.textContent =
+      view === "suggested" ? "Back to review" : `Suggested ${waiting.length}`;
+    $("admin-title").textContent = {
+      review: "Review",
+      approved: "Approved",
+      suggested: "Suggested",
+    }[view];
+    $("admin-help").hidden = !isReview;
+    approvedPanel.hidden = view !== "approved";
+    suggestedPanel.hidden = view !== "suggested";
+    list.hidden = isFlow || !isReview;
+    flow.hidden = !isFlow || !isReview;
+    dialog.classList.toggle("is-flow", isFlow && isReview);
+    if (view === "approved") return ($("admin-summary").textContent = approved.render());
+    if (view === "suggested") return renderSuggested(waiting);
     if (isFlow) return renderFlow(groups);
     const scroll = list.scrollTop;
     list.replaceChildren(...groups.map(createCard), ...waiting.map(createWaitingCard));
@@ -362,7 +457,10 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
   }
 
   // Focus stays inside the dialog so the keys keep working after a card goes away.
-  const focusCurrent = () => (isFlow ? flow : (list.children[position] ?? undoButton)).focus();
+  const focusCurrent = () =>
+    view === "approved"
+      ? approvedPanel.focus()
+      : (isFlow ? flow : (list.children[position] ?? undoButton)).focus();
 
   // ---------- actions ----------
 
@@ -375,10 +473,11 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     const isSaved = await post("./admin/review", plan);
     busy = false;
     if (!isSaved) return false;
-    const { removed, ...next } = applyReview(content, plan);
-    history.push({ content, key, title });
-    content = next;
-    if (removed.recipes.length || plan.restore) changed = true;
+    const { removed, ...next } = applyDecision(content, plan);
+    history.push({ key, title });
+    // The server numbers new recipes itself, and may have had others in the meantime.
+    content = (plan.build && (await load().catch(() => null))) || next;
+    if (removed.recipes.length || plan.restore || plan.icons || plan.build) changed = true;
     if (at >= 0) position = at;
     render();
     focusCurrent();
@@ -429,15 +528,18 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     if (busy || history.length === 0) return;
     busy = true;
     const isSaved = await post("./admin/undo", {});
+    const before = isSaved && (await load().catch(() => null));
     busy = false;
     if (!isSaved) return;
     const last = history.pop();
-    content = last.content;
+    if (!before) return say("It is undone, but the list could not be loaded. Reload the page.");
+    content = before;
     changed = true;
     position = queue().findIndex(({ key }) => key === last.key);
+    const isQueued = position >= 0;
     render();
     focusCurrent();
-    say(`${last.title} is back in the queue.`);
+    say(isQueued ? `${last.title} is back in the queue.` : `Undone: ${last.title}.`);
   }
 
   function step(by) {
@@ -446,18 +548,23 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     focusCurrent();
   }
 
-  // Existing names complete as you type, so a suggestion can point at an element that is there.
-  $("admin-names").append(
-    ...itemJson.map((item) => {
-      const option = make("option");
-      option.value = item.name;
-      return option;
-    }),
-  );
-  button.addEventListener("click", () => {
+  // The AI adds recipes while the game runs, so the list is loaded again each time that the menu opens, and
+  // after each answer for the number on the button. Never while it is open: the cards would move.
+  async function refresh() {
+    const next = await load();
+    if (dialog.open || busy) return;
+    content = next;
+    render();
+  }
+
+  button.addEventListener("click", async () => {
     message.textContent = "";
     position = 0;
-    render();
+    view = "review";
+    await refresh().catch(() =>
+      say("The newest recipes could not be loaded, so they are not shown."),
+    );
+    if (dialog.open) return; // a second click while it loaded
     dialog.showModal();
     focusCurrent();
   });
@@ -466,12 +573,26 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     render();
     focusCurrent();
   });
+  // Opens a list, or goes back to the review when it is open already.
+  function show(next) {
+    view = view === next ? "review" : next;
+    message.textContent = "";
+    render();
+    if (view === "review") focusCurrent();
+  }
+  approvedButton.addEventListener("click", () => {
+    show("approved");
+    if (view === "approved") approved.focus();
+  });
+  suggestedButton.addEventListener("click", () => show("suggested"));
+  $("admin-new").addEventListener("click", () => openBuilder());
   undoButton.addEventListener("click", undo);
   dialog.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-    if (e.target.matches("input[type=text]")) return;
+    if (e.target.matches("input[type=text], input[type=search]")) return;
     const key = e.key.toLowerCase();
     if (key === "z") return void undo();
+    if (view !== "review") return; // one key must not change what players have
     if (key === "s") {
       const field = (isFlow ? flow : e.target.closest(".review"))?.querySelector(".custom .field");
       if (field) {
@@ -497,19 +618,57 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     if (isFlow) step(by);
     else (by > 0 ? card.nextElementSibling : card.previousElementSibling)?.focus();
   });
-  // The board and dock were built from the old data, so load the game again.
+  // The button that opened the builder may be gone, and then the keys of the menu would do nothing.
+  $("build-dialog").addEventListener("close", () => {
+    if (!dialog.contains(document.activeElement)) focusCurrent();
+  });
+  // The board and dock were built from the old data, so load the game again. Not while the helper waits for a
+  // model, because that would throw the answers away. Then it happens the next time that the menu closes.
   dialog.addEventListener("close", () => {
-    if (changed) location.reload();
+    if (!changed) return;
+    if (!helper.isAsking()) return location.reload();
+    announce(
+      "The helper is still working. The game loads your changes when you close the review menu again.",
+    );
   });
 
-  mountHelper({
-    getContent: () => content,
+  const getContent = () => content;
+  const tools = {
+    name,
+    pairName,
+    listNames,
+    keyOf: ({ inputs }) => pairKey(inputs),
+    createPicks,
+    createCustom,
+    createIconButton,
+    unticked,
+  };
+  const approved = mountApproved({ getContent, commit, tools });
+  const openBuilder = mountBuilder({
+    getContent,
+    // Draws the list again too, so that a button never approves a recipe that is not shown.
+    reload: async () => {
+      const { key } = queue()[position] ?? {};
+      content = await load();
+      position = Math.max(
+        0,
+        queue().findIndex((entry) => entry.key === key),
+      );
+      render();
+    },
+    commit,
+    tools,
+  });
+  mountAnswers();
+  const helper = mountHelper({
+    getContent,
     commit: (plan, title, describe) => commit(plan, null, title, describe),
   });
 
-  render();
+  await refresh();
   return {
     isAvailable: true,
+    refresh: () => refresh().catch(() => {}), // it is loaded again when the menu opens
     show: (isShown) => {
       button.hidden = !isShown;
     },

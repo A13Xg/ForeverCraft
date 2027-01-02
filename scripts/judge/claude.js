@@ -32,11 +32,18 @@ export function parseResponse({ stop_reason: stop, content }) {
   return parseAnswer(content.findLast((block) => block.type === "text")?.text);
 }
 
+// Streams the answer, so `onStage` hears when the model starts "thinking" and when it starts "answering".
 // The SDK is loaded here, so everything else works without `npm install`.
-export async function send(request, { apiKey, timeoutMs }) {
+export async function send(request, { apiKey, timeoutMs }, onStage = () => {}) {
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   const client = new Anthropic({ apiKey, timeout: timeoutMs, maxRetries: 0 });
-  const response = await client.messages.create(request);
+  const signal = AbortSignal.timeout(timeoutMs); // the client's own limit ends when the stream starts
+  const stream = client.messages.stream(request, { signal });
+  stream.once("connect", () => onStage("thinking"));
+  stream.once("text", () => onStage("answering"));
+  const response = await stream.finalMessage().catch((err) => {
+    throw signal.aborted ? signal.reason : err;
+  });
   const { usage } = response;
   return {
     response,

@@ -5,5 +5,152 @@
     "output": "dragon",
     "origin": "authored",
     "why": "Classic combination makes a griffin."
+  },
+  {
+    "id": "r-1031",
+    "inputs": ["fire", "newspaper"],
+    "output": "coal",
+    "origin": "authored",
+    "why": "Paper burns to ash, not coal."
+  },
+  {
+    "id": "r-1065",
+    "inputs": ["ice-cream", "truck"],
+    "output": "ice-cream",
+    "origin": "authored",
+    "why": "Returns the same input element."
+  },
+  {
+    "id": "r-1202",
+    "inputs": ["mountain", "snail"],
+    "output": "hourglass",
+    "origin": "authored",
+    "why": "No link to hourglass."
+  },
+  {
+    "id": "r-1333",
+    "inputs": ["internet", "whale"],
+    "output": "robot",
+    "origin": "authored",
+    "why": "No link to either element."
+  },
+  {
+    "id": "r-0510",
+    "inputs": ["air", "cake"],
+    "output": "balloon",
+    "origin": "authored",
+    "why": "Cake does not make balloons."
+  },
+  {
+    "id": "r-0551",
+    "inputs": ["axe", "wind"],
+    "output": "bow",
+    "origin": "authored",
+    "why": "No clear link to bow."
+  },
+  {
+    "id": "r-1200",
+    "inputs": ["giraffe", "stone"],
+    "output": "statue",
+    "origin": "authored",
+    "why": "Could be any stone animal."
+  },
+  {
+    "id": "r-1203",
+    "inputs": ["bee", "giraffe"],
+    "output": "lighthouse",
+    "origin": "authored",
+    "why": "No link to lighthouse."
+  },
+  {
+    "id": "r-1270",
+    "inputs": ["money", "unicorn"],
+    "output": "bank",
+    "origin": "authored",
+    "why": "No link between unicorn and bank."
+  },
+  {
+    "id": "r-1363",
+    "inputs": ["human", "potato"],
+    "output": "chair",
+    "origin": "authored",
+    "why": "No link to chair."
+  },
+  {
+    "id": "r-0606",
+    "inputs": ["game", "wheel"],
+    "output": "basketball",
+    "origin": "authored",
+    "why": "No clear link to basketball."
+  },
+  {
+    "id": "r-1125",
+    "inputs": ["toilet", "water"],
+    "output": "bath",
+    "origin": "authored",
+    "why": "Gross and makes no sense."
+  },
+  {
+    "id": "r-1208",
+    "inputs": ["burger", "soup"],
+    "output": "bacteria",
+    "origin": "authored",
+    "why": "No clear link to bacteria."
+  },
+  {
+    "id": "r-1259",
+    "inputs": ["skeleton", "yoga"],
+    "output": "broom",
+    "origin": "authored",
+    "why": "No link to either element."
+  },
+  {
+    "id": "r-1331",
+    "inputs": ["shark", "shark"],
+    "output": "film",
+    "origin": "authored",
+    "why": "No clear link to film."
+  },
+  {
+    "id": "r-1343",
+    "inputs": ["bear", "internet"],
+    "output": "trophy",
+    "origin": "authored",
+    "why": "No link to either element."
+  },
+  {
+    "id": "r-1374",
+    "inputs": ["cake", "influencer"],
+    "output": "camera",
+    "origin": "authored",
+    "why": "No clear link to camera."
+  },
+  {
+    "id": "r-1195",
+    "inputs": ["elf", "glass"],
+    "output": "fishing-rod",
+    "origin": "authored",
+    "why": "No clear link."
+  },
+  {
+    "id": "r-1366",
+    "inputs": ["potato", "wizard"],
+    "output": "vampire",
+    "origin": "authored",
+    "why": "Makes no sense."
+  },
+  {
+    "id": "r-0365",
+    "inputs": ["plant", "tornado"],
+    "output": "bamboo",
+    "origin": "authored",
+    "why": "No link to tornado."
+  },
+  {
+    "id": "r-0374",
+    "inputs": ["fire", "tea"],
+    "output": "coffee",
+    "origin": "authored",
+    "why": "Heating tea never makes coffee."
   }
 ]

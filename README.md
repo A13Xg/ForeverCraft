@@ -48,7 +48,8 @@ npm test
 
 3. **Add it.** `npm run add -- batch.json` puts the recipes in the review queue. A pair that already makes something else becomes a choice.
 4. **Review.** Run `npm run admin` instead of `npm start`. Open the info window (i), click the logo five times quickly, enter the code `debug`, and press Review. Settle the clashes, then approve or deny the rest. The auto-workflow shows them one at a time. If you want something else, type a word under Custom. Denied and unticked recipes are removed completely, and can be suggested again later.
-5. **Answer suggestions.** `npm run gaps` lists the custom words first. Add a recipe for the same pair to answer one: it replaces the old recipe and comes back for review.
+5. **Look for duplicates.** `npm run duplicates` reports elements that may be the same thing, with their ids and every recipe that would have to be remapped. It changes nothing. `-- --loose` finds more, and `-- --ai` also asks the AI.
+6. **Answer suggestions.** `npm run gaps` lists the custom words first. Add a recipe for the same pair to answer one: it replaces the old recipe and comes back for review.
 
 Items are in `src/data/items/starter.json` and recipes in `src/data/recipes/starter.json`. Recipe inputs must be in alphabetical order. The game checks the data when it loads, and `npm run test:core` checks that every item can still be found.
 
@@ -58,7 +59,7 @@ In the review menu, press **Helper**. Pick a model and press **Ask**: it uses yo
 
 ### The AI judge
 
-The judge decides what a pair with no recipe makes. Combine such a pair in the game, and both tiles show "Combining…", "Mixing…", and so on until the answer comes. A new element gets confetti and keeps a dashed violet outline. It can be played with at once, and waits in the review menu like any other idea. If the judge finds an element that exists already, the pair becomes a new recipe for it.
+The judge decides what a pair with no recipe makes. Combine such a pair in the game, and both tiles show "Combining…", "Mixing…", and so on until the answer comes. A new element gets confetti, and a dashed violet outline until it is used or looked at in the dock. It can be played with at once, and waits in the review menu like any other idea. If the judge finds an element that exists already, the pair becomes a new recipe for it.
 
 It needs an API key: copy `.env.example` to `.env` and fill in the key of each provider you use. The file also lists models with their prices. Claude also needs `npm install`. Git ignores `.env`. A variable that is already set wins over the file, so a deployment can use a secret instead. A question is one to three requests, which are paid except with a free model. The game asks at most `JUDGE_DAILY_LIMIT` times a day (200 by default), not counting fallbacks. With a key, `npm start` only listens on this computer, so that nobody else can use your key. Restart it after changing `.env`. Without a key, the game works as before.
 

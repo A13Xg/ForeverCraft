@@ -67,6 +67,44 @@ test("QS-2 the decisions of a model that is asked directly are put into the list
   }
 });
 
+test("QS-2 what the helper was unsure about can be asked again, with exactly the same question", () => {
+  const unsure = (content, id) =>
+    applyReview(content, { auto: { leave: { [id]: "Far-fetched" } } });
+  const idsOf = (content, options) => exportReview(content, options).recipes.map(({ id }) => id);
+  let now = unsure(unsure(game, "r-2"), "r-5");
+  assert.deepEqual(
+    [idsOf(now), idsOf(now, { again: true })],
+    [
+      ["r-3", "r-4"],
+      ["r-2", "r-5"],
+    ],
+  );
+  const ids = ["r-2", "r-5"];
+  assert.deepEqual(exportReview(now, { ids }), exportReview(game, { ids }));
+  assert.deepEqual(exportReview(now, { again: true }), exportReview(game, { ids }));
+
+  // What was asked again goes to the back, so that the next part is not the same one.
+  now = unsure(now, "r-2");
+  assert.equal(now.recipes.find((r) => r.id === "r-2").looks, 2);
+  assert.deepEqual(idsOf(now, { again: true }), ["r-5", "r-2"]);
+  const { auto } = planReview(now, fill(now, {}));
+  assert.deepEqual(auto.approve, {});
+  const done = applyReview(now, { auto: { approve: { "r-2": "A joke" } } });
+  const settled = done.recipes.find((r) => r.id === "r-2");
+  assert.deepEqual([settled.reviewed, settled.why, settled.looks], ["auto", "A joke", undefined]);
+});
+
+test("QS-2 a review can change an icon, to one real emoji only", () => {
+  const next = applyReview(game, { icons: { c: "🧑‍🚀" } });
+  assert.equal(next.items.find(({ id }) => id === "c").emoji, "🧑‍🚀");
+  assert.deepEqual(next.recipes, game.recipes);
+  assert.deepEqual(next.removed, { items: [], recipes: [] });
+  for (const bad of ["", "x", "🔥🔥", "<b>", null]) {
+    assert.throws(() => applyReview(game, { icons: { c: bad } }), /not one emoji/);
+  }
+  assert.throws(() => applyReview(game, { icons: { nope: "🔥" } }), /unknown item/);
+});
+
 test("QS-2 a filled-in list is read with text around it, and refused when it is cut off", () => {
   const text = JSON.stringify(exportReview(game));
   assert.equal(parseReview(`Sure!\n\`\`\`json\n${text}\n\`\`\``).count, 4);

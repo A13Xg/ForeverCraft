@@ -1,88 +1,13 @@
 [
   {
-    "id": "r-1139",
-    "inputs": ["house", "wind"],
-    "output": "dust"
-  },
-  {
-    "id": "r-1140",
-    "inputs": ["bird", "water"],
-    "output": "fish"
-  },
-  {
-    "id": "r-1141",
-    "inputs": ["fire", "wood"],
-    "output": "campfire"
-  },
-  {
-    "id": "r-1142",
-    "inputs": ["camp", "fire"],
-    "output": "marshmallow"
-  },
-  {
     "id": "r-1144",
     "inputs": ["book", "human"],
     "output": "wizard"
   },
   {
-    "id": "r-1145",
-    "inputs": ["human", "stone"],
-    "output": "statue"
-  },
-  {
-    "id": "r-1147",
-    "inputs": ["house", "water"],
-    "output": "boat"
-  },
-  {
-    "id": "r-1148",
-    "inputs": ["plant", "water"],
-    "output": "grass"
-  },
-  {
-    "id": "r-1149",
-    "inputs": ["tree", "water"],
-    "output": "palm"
-  },
-  {
-    "id": "r-1150",
-    "inputs": ["human", "wheel"],
-    "output": "skateboard"
-  },
-  {
-    "id": "r-1153",
-    "inputs": ["human", "paper"],
-    "output": "artist"
-  },
-  {
-    "id": "r-1154",
-    "inputs": ["metal", "water"],
-    "output": "anchor"
-  },
-  {
-    "id": "r-1171",
-    "inputs": ["animal", "game"],
-    "output": "bug"
-  },
-  {
-    "id": "r-1250",
-    "inputs": ["mirror", "vampire"],
-    "output": "conspiracy"
-  },
-  {
-    "id": "r-1286",
-    "inputs": ["alien", "human"],
-    "output": "conspiracy"
-  },
-  {
     "id": "r-1316",
     "inputs": ["clown", "king"],
     "output": "laughter"
-  },
-  {
-    "id": "r-1345",
-    "inputs": ["baby", "coffee"],
-    "output": "monday"
   },
   {
     "id": "r-1360",

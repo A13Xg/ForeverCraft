@@ -9,10 +9,11 @@ import { isJson, readBody } from "../request.js";
 const today = () => new Date().toISOString().slice(0, 10);
 
 // `handle` takes POST /judge with { inputs: [id, id] }. It resolves to [status, body], where the body of an
-// answer is { kind, output, reason, item, recipe }. `getStatus` is for the lights in the game (health.js).
+// answer is { kind, output, reason, item, recipe }. Meanwhile `onStage` gets { stage, model } for each step
+// of the AI: those of createAsk, and "checking" when there is an answer. `getStatus` is for the lights in the game (health.js).
 // `ask` asks the AI (createAsk), and `dailyLimit` caps its requests while the server runs.
 export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = console.log }) {
-  const waiting = new Map(); // pair key to the answer on its way, so two players cost one request
+  const waiting = new Map(); // pair key to the work on it, so two players cost one request
   let used = { day: today(), count: 0 };
 
   const read = () => parseTexts(readTexts(dataDir));
@@ -35,10 +36,14 @@ export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = cons
     return ask(...args);
   }
 
-  async function decide(content, inputs) {
+  async function decide(content, inputs, onStage) {
     const key = pairKey(inputs);
     const known = lookUp(content, inputs);
-    const ideas = collectIdeas(countedAsk);
+    const ideas = collectIdeas(async (...args) => {
+      const answer = await countedAsk(...args, onStage);
+      onStage({ stage: "checking" });
+      return answer;
+    });
     const answer = known ?? (await judgePair(content, inputs, ideas.ask));
     // The files may have changed while the model was thinking. Nothing below waits, so they cannot now.
     const now = answer === known ? content : read();
@@ -57,7 +62,19 @@ export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = cons
     return { kind, output, reason, item, recipe };
   }
 
-  async function handle(req) {
+  // Starts on a pair. A player who joins later first hears the stage it is at.
+  function start(key, content, inputs) {
+    const work = { listeners: new Set(), last: null };
+    const onStage = (stage) => {
+      work.last = stage;
+      for (const listener of work.listeners) listener(stage);
+    };
+    work.answer = decide(content, inputs, onStage).finally(() => waiting.delete(key));
+    waiting.set(key, work);
+    return work;
+  }
+
+  async function handle(req, onStage = () => {}) {
     if (!isJson(req)) return [415, { error: "expected application/json" }];
     let inputs;
     let content;
@@ -70,14 +87,11 @@ export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = cons
       return [400, { error: err.message }];
     }
     const key = pairKey(inputs);
-    if (!waiting.has(key)) {
-      waiting.set(
-        key,
-        decide(content, inputs).finally(() => waiting.delete(key)),
-      );
-    }
+    const work = waiting.get(key) ?? start(key, content, inputs);
+    work.listeners.add(onStage);
+    if (work.last) onStage(work.last);
     try {
-      return [200, await waiting.get(key)];
+      return [200, await work.answer];
     } catch (err) {
       log(`The judge could not answer ${key}: ${err.message}`);
       // The reason can hold details of the provider, so it stays in the log.

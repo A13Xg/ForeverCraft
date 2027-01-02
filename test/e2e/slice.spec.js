@@ -16,6 +16,10 @@ const center = async (locator) => {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 };
 
+// Waits until a tile is at rest. Landing squeezes it for a moment, which changes its measured edges.
+const settled = (tile) =>
+  tile.evaluate((el) => Promise.all(el.getAnimations().map(({ finished }) => finished)));
+
 async function dragTo(page, from, to) {
   const a = await center(from);
   const b = await center(to);
@@ -112,6 +116,16 @@ test("QS-5 keyboard can craft without the mouse", async ({ page }) => {
   await expect(boardTile(page, "Dust")).toHaveCount(1);
 });
 
+test("QS-5 reduced motion draws no effects", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  await dragToPoint(page, dockTile(page, "Earth"), 600, 230);
+  await dragTo(page, dockTile(page, "Water"), boardTile(page, "Earth"));
+  await expect(page.locator(".label-new")).toHaveText("✨ New discovery");
+  await expect(page.locator("#effects")).not.toHaveAttribute("data-show");
+  await expect(page.locator(".leaving")).toHaveCount(0);
+});
+
 test("QS-5 reduced motion keeps the failure outline static", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
@@ -144,6 +158,7 @@ test("QS-5 the keyboard can move and remove a workspace tile", async ({ page }) 
   await page.goto("./");
   await dockTile(page, "Earth").click();
   const tile = boardTile(page, "Earth");
+  await settled(tile);
   const before = await tile.boundingBox();
   await tile.focus();
   await page.keyboard.press("Enter");
@@ -311,10 +326,75 @@ async function ctrlDragTo(page, from, x, y) {
 test("QS-5 Ctrl+drag copies a tile and leaves the original", async ({ page }) => {
   await page.goto("./");
   await dragToPoint(page, dockTile(page, "Earth"), 400, 250);
+  await settled(boardTile(page, "Earth"));
   const before = await boardTile(page, "Earth").boundingBox();
   await ctrlDragTo(page, boardTile(page, "Earth"), 700, 250);
   await expect(boardTile(page, "Earth")).toHaveCount(2);
   expect((await boardTile(page, "Earth").first().boundingBox()).x).toBeCloseTo(before.x, 0);
+});
+
+test("QS-5 the middle button tells about a tile, in the workspace and in the dock", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await dragToPoint(page, dockTile(page, "Earth"), 400, 250);
+  const dialog = page.locator("#item-dialog");
+  for (const tile of [boardTile(page, "Earth"), dockTile(page, "Earth")]) {
+    await tile.click({ button: "middle", position: { x: 12, y: 80 } });
+    await expect(dialog).toContainText("Earth");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  }
+  await expect(boardTile(page, "Earth")).toHaveCount(1);
+});
+
+test("QS-5 a new element keeps its border until it is looked at in the dock, or used", async ({
+  page,
+}) => {
+  await page.goto("./");
+  const make = async (a, b) => {
+    await dragToPoint(page, dockTile(page, a), 600, 230);
+    await dragTo(page, dockTile(page, b), boardTile(page, a));
+  };
+  await make("Earth", "Water");
+  const tiles = [boardTile(page, "Mud"), dockTile(page, "Mud")];
+  for (const tile of tiles) await expect(tile).toHaveClass(/is-fresh/);
+  await boardTile(page, "Mud").hover(); // only the dock counts
+  await page.reload();
+  for (const tile of tiles) await expect(tile).toHaveClass(/is-fresh/);
+
+  await dockTile(page, "Earth").hover(); // the first move after loading has no distance yet
+  await dockTile(page, "Mud").hover();
+  for (const tile of tiles) await expect(tile).toHaveClass(/is-fading/);
+  await page.keyboard.type("m"); // the dock is drawn again, and the fade goes on
+  await expect(dockTile(page, "Mud")).toHaveClass(/is-fading/);
+  await page.keyboard.press("Escape");
+  for (const tile of tiles) await expect(tile).not.toHaveClass(/is-fresh|is-fading/);
+  await page.reload();
+  await expect(dockTile(page, "Mud")).not.toHaveClass(/is-fresh/);
+
+  await page.locator("#clear-button").click();
+  await make("Fire", "Water");
+  await expect(dockTile(page, "Steam")).toHaveClass(/is-fresh/);
+  await dragTo(page, dockTile(page, "Earth"), dockTile(page, "Steam")); // dragging over it is not looking
+  await expect(dockTile(page, "Steam")).not.toHaveClass(/is-fading/);
+  await page.locator("#dock-sort").focus();
+  await dragTo(page, dockTile(page, "Air"), boardTile(page, "Steam"));
+  await expect(dockTile(page, "Steam")).toHaveClass(/is-fading/);
+});
+
+test("QS-5 the sound can be turned off, and stays off", async ({ page }) => {
+  await page.goto("./");
+  const button = page.locator("#sound-button");
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  await page.reload();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  await page.locator("#info-button").click();
+  await expect(page.locator("#info-volume")).toHaveValue("0");
+  await page.locator("#info-volume").fill("80");
+  await expect(button).toHaveAttribute("aria-pressed", "true");
 });
 
 test("QS-5 a hardcore Ctrl+drag uses one from the dock and stops when none are left", async ({
@@ -448,7 +528,11 @@ test("QS-5 a normal server has no review menu, even with the code", async ({ pag
 });
 
 // Opens a game served in admin mode from a copy of the data, with a known queue of three elements.
-async function withAdmin(page, run, { isUnlocked = true, clashes = [], health } = {}) {
+async function withAdmin(
+  page,
+  run,
+  { isUnlocked = true, clashes = [], ideas = [], health, strong, ask } = {},
+) {
   const dataDir = mkdtempSync(join(tmpdir(), "forevercraft-"));
   const read = (kind) => JSON.parse(readFileSync(join(dataDir, `${kind}/starter.json`), "utf8"));
   cpSync("src/data", dataDir, { recursive: true });
@@ -473,15 +557,26 @@ async function withAdmin(page, run, { isUnlocked = true, clashes = [], health } 
   writeFileSync(join(dataDir, "recipes/starter.json"), JSON.stringify([...base, ...pending]));
   writeFileSync(join(dataDir, "review/clashes.json"), JSON.stringify(clashes));
   writeFileSync(join(dataDir, "review/suggestions.json"), "{}");
+  writeFileSync(
+    join(dataDir, "review/ideas.jsonl"),
+    ideas.map((i) => JSON.stringify(i)).join("\n"),
+  );
   if (isUnlocked) await page.addInitScript(() => localStorage.setItem("fc.admin", "true"));
-  const server = await startProxy({ admin: true, dataDir, health, log: () => {} });
+  const server = await startProxy({ admin: true, dataDir, health, strong, ask, log: () => {} });
   try {
     await page.goto(`http://localhost:${server.address().port}/proxy/3000/`);
     await expect(page.locator("#admin-count")).toHaveText(String(4 + clashes.length));
     if (isUnlocked) await page.locator("#admin-button").click();
     const readSuggestions = () =>
       JSON.parse(readFileSync(join(dataDir, "review/suggestions.json"), "utf8"));
-    await run({ has: (kind, id) => read(kind).some((r) => r.id === id), read, readSuggestions });
+    // What the judge adds while the admin works.
+    const addRecipe = (recipe) =>
+      writeFileSync(
+        join(dataDir, "recipes/starter.json"),
+        JSON.stringify([...read("recipes"), recipe]),
+      );
+    const has = (kind, id) => read(kind).some((r) => r.id === id);
+    await run({ has, read, readSuggestions, addRecipe });
   } finally {
     server.close();
     server.closeAllConnections();
@@ -506,6 +601,49 @@ test("QS-5 the review list approves, denies, and undoes, and saves to the data",
     await expect(message).toHaveText("Sky is back in the queue.");
     expect([has("items", "sky"), has("items", "sun"), has("recipes", "t-3")]).not.toContain(false);
   });
+});
+
+test("QS-5 the answers of the AI can be read, filtered, and searched", async ({ page }) => {
+  const entry = (time, inputs, output, ideas) => ({
+    at: `2027-01-02T0${time}:00:00Z`,
+    inputs,
+    kind: output ? "existing" : "nothing",
+    output,
+    reason: `Reason ${time}.`,
+    model: "openai/one",
+    ideas: ideas.map(([name, listed, fit]) => ({ name, listed, fit, link: `${name}!` })),
+  });
+  const ideas = [
+    entry(1, ["air", "sun"], "sky", [["Sky", "sky", "strong"]]),
+    entry(2, ["mud", "sun"], null, [["Brick", null, "fair"]]),
+    entry(3, ["gone", "sun"], null, [["<b>Ash</b>", null, "weak"]]),
+  ];
+  await withAdmin(
+    page,
+    async () => {
+      await page.locator("#answers-button").click();
+      const rows = page.locator(".answer");
+      await expect(page.locator(".answer-pair")).toHaveText([
+        "gone + ✨ Sun = nothing", // no longer in the game, so only the id
+        "✨ Mud + ✨ Sun = nothing",
+        "✨ Air + ✨ Sun = ✨ Sky",
+      ]);
+      await rows.first().locator("summary").click();
+      await expect(rows.first()).toContainText("Reason 3.");
+      await expect(rows.first().locator("td").first()).toHaveText("<b>Ash</b>");
+      await page.locator("#answers-filter").selectOption("dropped");
+      await expect(rows).toHaveCount(1);
+      await expect(rows).toContainText("Had a good idea");
+      await page.locator("#answers-filter").selectOption("all");
+      await page.locator("#answers-search").fill("sky");
+      await expect(rows).toHaveCount(1);
+      await rows.locator("summary").click();
+      await expect(rows.locator("td").first()).toContainText("picked");
+      await page.keyboard.press("Escape");
+      await expect(page.locator("#admin-dialog")).toBeVisible();
+    },
+    { ideas },
+  );
 });
 
 test("QS-5 the review helper exports a list, checks the answers, and marks what it decided", async ({
@@ -541,7 +679,7 @@ test("QS-5 the review helper exports a list, checks the answers, and marks what 
     });
     expect(has("recipes", "t-2")).toBe(false);
 
-    await page.locator("#helper-denied summary").click();
+    await page.locator("#helper-denied > summary").click();
     await expect(page.locator("#helper-denied-list")).toContainText("Auto-denied: No link");
     await page.getByRole("button", { name: "Approve instead: Cloud + Energy = Sky" }).click();
     await expect(message).toContainText("Approved Cloud + Energy = Sky.");
@@ -574,8 +712,15 @@ test("QS-5 the review helper asks a model itself, and shows the answer before it
     await expect(page.locator("#helper-model")).toHaveValue("openai/one");
     await ask.click();
     await expect(message).toHaveText("No answer: it is at its limit, or busy.");
+    const log = page.locator("#helper-log-lines");
+    await expect(log).toContainText("No answer: it is at its limit, or busy.");
     await ask.click();
     await expect(message).toContainText("Got 4 of 4 (1,200 tokens in, 30 out).");
+    await expect(log).toContainText("Question 1 of 1: sent recipes 1 to 4 of 4.");
+    await expect(log).toContainText("approve: Air + Fire = Energy (Heat is energy)");
+    await expect(log).toContainText("1 approve, 0 deny, 0 unsure");
+    await expect(log, "the log starts again").not.toContainText("at its limit");
+    await expect(page.locator("#helper-log-now")).toBeEmpty();
     await expect(page.locator("#helper-preview summary").first()).toHaveText("Auto-approve: 1");
     const stateOf = () => read("recipes").find((r) => r.id === "t-0").reviewed;
     expect(stateOf()).toBe(false);
@@ -584,6 +729,356 @@ test("QS-5 the review helper asks a model itself, and shows the answer before it
     expect(stateOf()).toBe("auto");
   };
   await withAdmin(page, run, { health });
+});
+
+test("QS-5 recipes marked unsure can go through the helper again with a strong model", async ({
+  page,
+}) => {
+  const asked = [];
+  const api = {
+    buildTextRequest: ({ system, question }, { models, effort }) => {
+      asked.push({ system, lines: question.split("\n").sort(), model: models[0], effort });
+      return question;
+    },
+    send: async (question) => ({
+      response: {
+        recipes: question.split("\n").map((line) => ({
+          id: line.split(":")[0],
+          decision: asked.length === 1 ? "unsure" : "approve",
+          reason: "Iffy",
+        })),
+      },
+      usage: { input: 1, cached: 0, written: 0, output: 1 },
+    }),
+    parseResponse: (response) => response,
+  };
+  const only = (model) => ({ getUsable: async () => [{ name: "openai", models: [model], api }] });
+  const run = async ({ read }) => {
+    const message = page.locator("#helper-message");
+    const which = page.locator("#helper-which");
+    await page.locator("#helper-button").click();
+    await expect(page.locator("#helper-model")).toHaveValue("openai/small");
+    await page.locator("#helper-ask").click();
+    await page.getByRole("button", { name: "Apply to 4 recipes" }).click();
+    await expect(message).toContainText("left 4 for you");
+    await expect(which.locator("option")).toHaveText([
+      "Not looked at yet (0)",
+      "Marked unsure (4)",
+    ]);
+    await which.selectOption("again");
+    await expect(page.locator("#helper-model")).toHaveValue("openai/big");
+    await expect(page.locator("#helper-effort")).toHaveValue("high");
+    await page.locator("#helper-ask").click();
+    await expect(page.locator("#helper-log-lines")).toContainText("a second pass over 4 recipes");
+    await page.getByRole("button", { name: "Apply to 4 recipes" }).click();
+    await expect(message).toContainText("Auto-approved 4");
+    expect(read("recipes").filter((r) => r.reviewed === "auto")).toHaveLength(4);
+    const [first, second] = asked;
+    expect([first.model, second.model, second.effort]).toEqual(["small", "big", "high"]);
+    expect([second.system, second.lines]).toEqual([first.system, first.lines]);
+  };
+  await withAdmin(page, run, { health: only("small"), strong: only("big") });
+});
+
+test("QS-5 the icon of an element can be changed in the review", async ({ page }) => {
+  await withAdmin(page, async ({ read }) => {
+    const iconOf = (id) => read("items").find((item) => item.id === id).emoji;
+    const search = page.locator("#icon-search");
+    const message = page.locator("#admin-message");
+    await page.getByRole("button", { name: "Change the icon of Sky" }).click();
+    await expect(page.locator("#icon-note"), "it is not approved yet").toBeHidden();
+    await search.fill("castle");
+    await page.locator(".icon-choice", { hasText: "🏰" }).click();
+    await expect(message).toHaveText("Sky is now 🏰.");
+    expect(iconOf("sky")).toBe("🏰");
+
+    // Letters typed in here are not the keys of the menu, and any emoji can be pasted.
+    await page.getByRole("button", { name: "Change the icon of Sky" }).click();
+    await search.pressSequentially("add");
+    await search.fill("🧑‍🚀");
+    await search.press("Enter");
+    await expect(message).toHaveText("Sky is now 🧑‍🚀.");
+    expect(read("recipes").filter((r) => r.output === "sky")).toHaveLength(2);
+    await page.locator("#admin-undo").click();
+    await expect.poll(() => iconOf("sky")).toBe("🏰");
+
+    await page.getByRole("button", { name: "Auto-workflow" }).click();
+    await page.getByRole("button", { name: "Change the icon of Sky" }).click();
+    await search.fill("high voltage");
+    await search.press("Enter");
+    await expect(message).toHaveText("Sky is now ⚡.");
+  });
+});
+
+test("QS-5 approved recipes can be searched and removed, after a warning about what breaks", async ({
+  page,
+}) => {
+  await withAdmin(page, async ({ has }) => {
+    const warning = page.locator(".live-warning");
+    const cards = page.locator("#approved-list .review");
+    const message = page.locator("#admin-message");
+    await page.locator("#admin-approved-button").click();
+    await expect(page.locator(".live-note").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Change the icon of Energy" })).toHaveCount(0);
+    await page.locator("#approved-search").fill("zzz");
+    await expect(page.locator("#approved-empty")).toBeVisible();
+    await page.locator("#approved-search").fill("dust");
+    await expect(cards.first().locator(".name")).toHaveText("Dust");
+
+    await page.getByRole("button", { name: "Change the icon of Dust" }).click();
+    await expect(page.locator("#icon-note")).toBeVisible();
+    await page.keyboard.press("Escape");
+
+    await page.locator("#approved-search").fill("cloud");
+    const remove = page.getByRole("button", { name: "Remove all recipes for Cloud" });
+    await remove.click();
+    await expect(warning).toContainText("This changes the games of all players");
+    await expect(warning).toContainText(/This breaks \d+ other recipes?: .*Air \+ Cloud = Sky/);
+    await expect(warning).toContainText(/Nothing else makes Cloud.* lose them from their dock/);
+    await warning.getByRole("button", { name: "Cancel" }).click();
+    await expect(warning).toHaveCount(0);
+    expect(has("items", "cloud")).toBe(true);
+
+    await remove.click();
+    await warning.getByRole("button", { name: /^Remove \d+ recipe/ }).click();
+    await expect(message).toContainText("Also removed: Cloud");
+    expect([has("items", "cloud"), has("items", "sky")]).toEqual([false, false]);
+    await page.locator("#admin-undo").click();
+    await expect(message).toHaveText("Undone: Cloud.");
+    expect([has("items", "cloud"), has("items", "sky")]).toEqual([true, true]);
+  });
+});
+
+test("QS-5 a missing ingredient gets a connection recipe in a pop-up, and the work underneath stays", async ({
+  page,
+}) => {
+  const asked = [];
+  let isSlow = false;
+  let release;
+  const ask = async () => {};
+  ask.text = async ({ question }) => {
+    asked.push(question);
+    if (isSlow) await new Promise((done) => (release = done));
+    return {
+      elements: [
+        {
+          name: "Cocoa",
+          emoji: "🫘",
+          description: "A bean.",
+          tags: [],
+          also_called: [],
+          made_by: [],
+        },
+      ],
+    };
+  };
+  const addIt = async ({ read, has }) => {
+    const build = page.locator("#build-dialog");
+    const connect = page.locator("#connect-dialog");
+    const options = page.locator(".item-option");
+    await page.locator("#admin-new").click();
+
+    // Arrows and Enter pick one, and Escape only closes the list.
+    await page.locator("#build-first").pressSequentially("e");
+    await expect(options.first()).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(options).toHaveCount(0);
+    await expect(build).toBeVisible();
+    await page.locator("#build-first").fill("clou");
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#build-first")).toHaveValue("Cloud");
+    await expect(page.locator("#build-first")).toHaveAttribute("data-item-id", "cloud");
+    await page.locator("#build-second").fill("Cocoa");
+    await page.locator("#build-result").fill("sky");
+    await options
+      .filter({ hasText: /^.+Sky$/ })
+      .first()
+      .click();
+
+    await build.getByRole("button", { name: "Add a connection recipe for Cocoa" }).click();
+    await expect(page.locator("#connect-result")).toHaveText("Cocoa");
+    const use = page.locator("#connect-save");
+    await expect(use).toBeDisabled();
+    await page.locator("#connect-first").fill("Nougat");
+    await expect(connect).toContainText("Not in the game");
+    await page.locator("#connect-first").fill("air");
+    await page.locator("#connect-second").fill("cloud");
+    await expect(page.locator("#connect-message")).toHaveText("Air + Cloud makes Sky already.");
+    await expect(use).toBeDisabled();
+    await page.locator("#connect-first").fill("dust");
+    await page.locator("#connect-second").fill("rain");
+    await use.click();
+    await expect(connect).toBeHidden();
+    await expect(page.locator("#build-connections")).toContainText("Dust + Rain = Cocoa");
+    await expect(page.locator("#build-first")).toHaveValue("Cloud");
+    await expect(page.locator("#build-result")).toHaveValue("Sky");
+
+    await page.locator("#build-plan").click();
+    await expect(page.getByLabel("First element that makes Cocoa")).toHaveValue("Dust");
+    expect(asked).toHaveLength(1);
+    expect(asked[0]).toContain("need `made_by`: none");
+
+    // Changing it keeps the plan, and nobody is asked again.
+    await build.getByRole("button", { name: "Change the connection recipe for Cocoa" }).click();
+    await page.locator("#connect-first").fill("mud");
+    await use.click();
+    await expect(page.getByLabel("First element that makes Cocoa")).toHaveValue("Mud");
+    expect(has("items", "cocoa")).toBe(false);
+    await build.getByRole("button", { name: "Approve" }).click();
+    await expect(build).toBeHidden();
+    const pairs = read("recipes").map((r) => `${r.inputs.join("+")}=${r.output}`);
+    expect(pairs).toEqual(expect.arrayContaining(["cloud+cocoa=sky", "mud+rain=cocoa"]));
+    expect(asked).toHaveLength(1);
+
+    // One that is chosen while the AI is still working is kept too.
+    isSlow = true;
+    await page.locator("#admin-new").click();
+    await page.locator("#build-first").fill("Mud");
+    await page.locator("#build-second").fill("Cocoa Bean");
+    await page.locator("#build-result").fill("Sky");
+    await page.locator("#build-plan").click();
+    await expect.poll(() => asked.length).toBe(2);
+    await build.getByRole("button", { name: "Add a connection recipe for Cocoa Bean" }).click();
+    await page.locator("#connect-first").fill("dust");
+    await page.locator("#connect-second").fill("rain");
+    await use.click();
+    isSlow = false; // it asks once more, because the first answer had no pair
+    release();
+    await expect(page.getByLabel("First element that makes Cocoa Bean")).toHaveValue("Dust");
+    await expect(page.getByLabel("Second element that makes Cocoa Bean")).toHaveValue("Rain");
+  };
+  await withAdmin(page, addIt, { ask });
+});
+
+test("QS-5 a recipe can be replaced by another one, with a new ingredient that is connected", async ({
+  page,
+}) => {
+  const ask = async () => {};
+  const way = (first, second) => ({ first, second, why: "Fits" });
+  ask.text = async () => ({
+    elements: [
+      {
+        name: "Cocoa",
+        emoji: "🫘",
+        description: "A bean.",
+        tags: [],
+        also_called: [],
+        made_by: [way("dust", "rain"), way("mud", "rain")],
+      },
+    ],
+  });
+  const suggestedBy = async ({ has, read, addRecipe }) => {
+    const dialog = page.locator("#build-dialog");
+    const approve = dialog.getByRole("button", { name: "Approve" });
+    await page.getByRole("button", { name: "Replace Air + Cloud = Sky" }).click();
+    await expect(page.locator("#build-first")).toHaveValue("Air");
+    await expect(page.locator("#build-result")).toHaveValue("Sky");
+    await page.locator("#build-first").fill("cocoa");
+    await expect(dialog.getByText("New, will be created")).toBeVisible();
+    // The list underneath shows what the judge adds meanwhile, so that Approve never includes it unseen.
+    const late = { id: "t-9", inputs: ["energy", "energy"], output: "sky", reviewed: false };
+    addRecipe(late);
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".build-entry")).toContainText("Cocoa");
+    await expect(page.locator(".build-effects")).toContainText("Air + Cloud = Sky is replaced.");
+
+    // The pair that makes it can be changed, and a pair that is taken is refused.
+    const first = page.getByLabel("First element that makes Cocoa");
+    await expect(first).toHaveValue("Dust");
+    await first.fill("nope");
+    await expect(approve).toBeDisabled();
+    await dialog.getByRole("button", { name: "Mud + Rain" }).click();
+    await expect(first).toHaveValue("Mud");
+    expect(has("items", "cocoa"), "nothing is saved yet").toBe(false);
+    await expect(
+      page.getByRole("button", { name: "Replace Energy + Energy = Sky" }),
+    ).toBeAttached();
+    await dialog.getByRole("button", { name: "Abort" }).click();
+    expect(has("items", "cocoa")).toBe(false);
+    // The list was drawn again, and the keys of the menu still work.
+    await expect(page.locator("#admin-dialog *:focus")).toHaveCount(1);
+
+    await page.getByRole("button", { name: "Replace Air + Cloud = Sky" }).click();
+    await page.locator("#build-first").fill("cocoa");
+    await page.keyboard.press("Enter");
+    await approve.click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#admin-message")).toHaveText(
+      "Added Cocoa + Cloud = Sky, with Cocoa as new.",
+    );
+    const pairs = read("recipes").map((r) => `${r.inputs.join("+")}=${r.output}`);
+    expect(pairs).toEqual(expect.arrayContaining(["cloud+cocoa=sky", "dust+rain=cocoa"]));
+    expect(pairs).not.toContain("air+cloud=sky");
+    await page.locator("#admin-undo").click();
+    await expect.poll(() => has("items", "cocoa")).toBe(false);
+    expect(has("recipes", "t-1")).toBe(true);
+
+    await page.locator("#admin-new").click();
+    await expect(page.locator("#build-first")).toHaveValue("");
+  };
+  await withAdmin(page, suggestedBy, { ask });
+});
+
+test("QS-5 decisions of the helper can be changed before they are saved, and acknowledged after", async ({
+  page,
+}) => {
+  await withAdmin(page, async ({ has, read }) => {
+    const recipeOf = (id) => read("recipes").find((r) => r.id === id);
+    const message = page.locator("#helper-message");
+    await page.locator("#helper-button").click();
+    const download = page.waitForEvent("download");
+    await page.locator("#helper-download").click();
+    const list = JSON.parse(readFileSync(await (await download).path(), "utf8"));
+    for (const r of list.recipes) [r.decision, r.reason] = ["approve", "Fits"];
+    await page.locator("#helper-input").fill(JSON.stringify(list));
+    await page.locator("#helper-check").click();
+    await page.locator("#helper-preview summary").first().click();
+    const decide = (title) => page.getByLabel(`Decision for ${title}`);
+    await decide("Cloud + Energy = Sky").selectOption("deny");
+    await decide("Air + Cloud = Sky").selectOption("approve"); // as it was
+    await decide("Fire + Sky = Sun").selectOption("leave");
+    await expect(page.locator("#helper-preview summary").first()).toHaveText(
+      "Auto-approve: 4 (2 changed by you)",
+    );
+    await page.getByRole("button", { name: "Apply to 4 recipes" }).click();
+    await expect(message).toContainText("You approved 0 and denied 1.");
+    expect([has("recipes", "t-2"), recipeOf("t-3").reviewed]).toEqual([false, false]);
+
+    await page.locator("#helper-approved > summary").click();
+    await page.getByRole("button", { name: "Acknowledge: Air + Fire = Energy" }).click();
+    await expect(page.locator("#helper-approved-count")).toHaveText("1");
+    await expect(page.locator("#helper-approved-seen-count")).toHaveText("1");
+    expect(recipeOf("t-0").seen).toBe(true);
+    const all = page.locator("#helper-approved-all");
+    await all.click();
+    await expect(page.locator("#helper-sure")).toContainText("All 1, are you sure?");
+    await page.locator("#helper-sure-no").click();
+    expect(recipeOf("t-1").seen).toBeUndefined();
+    await all.click();
+    await page.locator("#helper-sure-yes").click();
+    await expect(page.locator("#helper-approved-count")).toHaveText("0");
+    await expect(all).toBeHidden();
+    await page.locator("#helper-approved-seen > summary").click();
+    await expect(page.locator("#helper-approved-seen-list li")).toHaveCount(2);
+  });
+});
+
+test("QS-5 admin mode has a striped frame, and a button at the top to leave it", async ({
+  page,
+}) => {
+  await withAdmin(page, async () => {
+    await page.locator("#admin-dialog").getByRole("button", { name: "Close" }).click();
+    const box = await page.locator("#game-root").boundingBox();
+    const { width, height } = page.viewportSize();
+    for (const side of [box.x, box.y, width - box.x - box.width, height - box.y - box.height]) {
+      expect(side).toBeGreaterThanOrEqual(10);
+    }
+    await page.getByRole("button", { name: "Exit admin mode" }).click();
+    await expect(page.locator("#admin-button")).toBeHidden();
+    await expect(page.locator("#admin-exit")).toBeHidden();
+    expect(await page.locator("#game-root").boundingBox()).toEqual({ x: 0, y: 0, width, height });
+  });
 });
 
 test("QS-5 the auto-workflow shows one element at a time and removes what is unticked", async ({
@@ -725,6 +1220,11 @@ test("QS-5 a custom suggestion sets a pair aside without approving or denying it
     expect(read("recipes")).toEqual(before);
     await page.getByRole("button", { name: "Back to list" }).click();
     await expect(page.locator(".review-waiting")).toHaveCount(2);
+    await page.getByRole("button", { name: "Suggested 2" }).click();
+    await expect(page.locator(".suggested")).toHaveCount(2);
+    await expect(page.locator(".suggested").first()).toContainText("Air + Cloud");
+    await expect(page.locator("#admin-suggested button"), "only to look at").toHaveCount(0);
+    await page.getByRole("button", { name: "Back to review" }).click();
     await page.getByRole("button", { name: "Take back the suggestion for Air + Cloud" }).click();
     await expect(page.locator(".review-waiting")).toHaveCount(1);
     expect(readSuggestions()).toEqual({ "fire+water": "Sauna z1ad" });
@@ -771,18 +1271,96 @@ test("QS-5 a pair nobody has tried goes to the judge, and a new element is celeb
     await expect.poll(() => !!answer).toBe(true);
     answer(reasoned(ZORB));
 
-    await expect(page.locator(".confetti").first()).toBeAttached();
+    await expect(page.locator("#effects")).toHaveAttribute("data-show", "first");
     await expect(page.locator(".label-new")).toHaveText("✨ First ever discovery");
-    await expect(boardTile(page, "Zorb")).toHaveCSS("border-style", "dashed");
+    await expect(boardTile(page, "Zorb")).toHaveClass(/is-fresh/);
     await expect(boardTile(page, "Earth")).toHaveCount(0);
     await expect(page.locator(".partner")).toHaveCount(0);
-    await expect(page.locator(".confetti")).toHaveCount(0); // it cleans up after itself
+    await expect(page.locator("#effects")).not.toHaveAttribute("data-show"); // it cleans up after itself
+    await expect(page.locator(".leaving")).toHaveCount(0);
     const recipes = JSON.parse(readFileSync(join(dataDir, "recipes/starter.json"), "utf8"));
     expect(recipes.at(-1)).toMatchObject({ output: "zorb", origin: "generated", reviewed: false });
 
     await page.reload();
-    await expect(boardTile(page, "Zorb")).toHaveCSS("border-style", "dashed");
-    await expect(dockTile(page, "Zorb")).toHaveCSS("border-style", "dashed");
+    const border = (tile) => tile.evaluate((el) => getComputedStyle(el, "::after").borderStyle);
+    expect(await border(boardTile(page, "Zorb"))).toBe("dashed");
+    expect(await border(dockTile(page, "Zorb"))).toBe("dashed");
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 what the AI makes while the game runs is in the review menu without a reload", async ({
+  page,
+}) => {
+  test.slow(); // the review menu shows all of the real data here
+  await page.addInitScript(() => localStorage.setItem("fc.admin", "true"));
+  const { dataDir, close } = await openJudged(page, () => reasoned(ZORB), { admin: true });
+  const isSaved = () =>
+    readFileSync(join(dataDir, "recipes/starter.json"), "utf8").includes('"zorb"');
+  try {
+    const count = page.locator("#admin-count");
+    await expect(page.locator("#admin-button")).toBeVisible();
+    const before = Number(await count.textContent());
+    await dropRobotOnEarth(page);
+    await expect(boardTile(page, "Zorb")).toBeVisible();
+    await expect(count).toHaveText(String(before + 1));
+    await page.locator("#admin-button").click();
+    await page.getByRole("button", { name: "Deny Zorb" }).click();
+    await expect(page.locator("#admin-message")).toHaveText("Denied Zorb.");
+    expect(isSaved()).toBe(false);
+    await page.locator("#admin-undo").click();
+    await expect(page.getByRole("button", { name: "Deny Zorb" })).toBeVisible();
+    expect(isSaved()).toBe(true);
+  } finally {
+    close();
+  }
+});
+
+test("QS-5 a bar for each pair follows the AI, and never goes back", async ({ page }) => {
+  const asked = [];
+  const { close } = await openJudged(
+    page,
+    (content, inputs, notes, onServed, onStage) =>
+      new Promise((done, fail) => asked.push({ done, fail, onStage })),
+  );
+  try {
+    const panel = page.locator("#progress");
+    const bars = panel.getByRole("progressbar");
+    await expect(panel).toBeHidden();
+    await dropRobotOnEarth(page);
+    await expect(page.locator("#progress-summary")).toHaveText("Robot + Earth: Submitted");
+    await expect.poll(() => asked.length).toBe(1);
+    const level = async () => Number(await bars.first().getAttribute("aria-valuenow"));
+    const steps = [
+      ["sent", "openai/one", "Waiting for one"],
+      ["thinking", "openai/one", "one is thinking"],
+      ["sent", "gemini/two", "Trying two"],
+      ["answering", "gemini/two", "two is answering"],
+    ];
+    let last = await level();
+    for (const [stage, model, words] of steps) {
+      asked[0].onStage({ stage, model });
+      await expect(page.locator("#progress-summary")).toHaveText(`Robot + Earth: ${words}`);
+      expect(await level()).toBeGreaterThan(last);
+      last = await level();
+    }
+
+    await dragToPoint(page, dockTile(page, "Fire"), 800, 330);
+    await dragTo(page, dockTile(page, "Robot"), boardTile(page, "Fire"));
+    await expect(page.locator("#progress-summary")).toHaveText("2 combinations");
+    await expect(bars).toHaveCount(2);
+    await expect(page.locator(".progress-pair").first()).toBeHidden();
+    await page.locator("#progress-toggle").click();
+    await expect(page.locator(".progress-pair")).toHaveText(["Robot + Earth", "Robot + Fire"]);
+    await expect(page.locator(".progress-stage").first()).toHaveText("two is answering");
+
+    await expect.poll(() => asked.length).toBe(2);
+    asked[0].done(reasoned(ZORB));
+    await expect(page.locator(".progress-stage").first()).toHaveText("🗿 Zorb");
+    asked[1].fail(new Error("offline"));
+    await expect(page.locator(".progress-row.is-bad")).toContainText("No answer");
+    await expect(panel).toBeHidden({ timeout: 8000 });
   } finally {
     close();
   }
@@ -797,7 +1375,7 @@ test("QS-5 the judge can answer with an element that exists, which gives it a ne
     await expect(boardTile(page, "Fire")).toHaveCount(1);
     await expect(page.locator(".label-new")).toHaveText("✨ New recipe");
     await expect(boardTile(page, "Fire")).not.toHaveClass(/is-generated/);
-    await expect(page.locator(".confetti")).toHaveCount(0);
+    await expect(page.locator("#effects")).not.toHaveAttribute("data-show");
   } finally {
     close();
   }

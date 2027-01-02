@@ -1,5 +1,5 @@
 // The Discoveries dialog: every item, with recipes for the ones already found.
-import { make, setTileContent } from "./tile.js";
+import { animate, make, setTileContent } from "./tile.js";
 
 export function mountDiscoveries({ state, book, items, showInfo }) {
   const button = document.getElementById("discoveries-button");
@@ -36,6 +36,7 @@ export function mountDiscoveries({ state, book, items, showInfo }) {
       card.append(line);
     }
     card.classList.add("is-found");
+    card.dataset.item = item.id;
     const open = make("button", "card-open"); // covers the card
     open.type = "button";
     open.setAttribute("aria-label", `About ${item.name}`);
@@ -53,6 +54,14 @@ export function mountDiscoveries({ state, book, items, showInfo }) {
   return {
     render() {
       count.textContent = `${found()} / ${items.size}`;
+    },
+    // Lets the count jump when it goes up.
+    celebrate() {
+      animate(
+        button,
+        { transform: ["none", "scale(1.1)", "none"], borderColor: ["", "var(--primary)", ""] },
+        { duration: 420, easing: "ease-out" },
+      );
     },
     isComplete: () => found() === items.size,
   };

@@ -99,16 +99,32 @@ test("QS-4 the helper asks the picked model about waiting recipes, and saves not
     return { recipes: ids.map((id) => ({ id, decision: "approve", reason: "Fits" })) };
   };
   const api = {
-    buildTextRequest: (question, { models }) => (asked.push(models), question),
+    buildTextRequest: (question, { models, effort }) => (asked.push([...models, effort]), question),
     send: async (request) => ({
       response: reply(request),
       usage: { input: 10, cached: 2, written: 0, output: 5 },
     }),
     parseResponse: (response) => response,
   };
-  const health = { getUsable: async () => [{ name: "openai", models: ["one", "two"], api }] };
-  const { dataDir, url } = await startServer(t, { admin: true, health });
+  const health = {
+    getUsable: async () => [{ name: "openai", models: ["one", "two"], api, effort: "low" }],
+  };
+  const strong = { getUsable: async () => [{ name: "openai", models: ["big"], api }] };
+  const { dataDir, url } = await startServer(t, { admin: true, health, strong });
   const file = join(dataDir, "recipes/starter.json");
+  // Two new recipes and two marked unsure, whatever has been reviewed in the real data.
+  const recipes = JSON.parse(readFileSync(file, "utf8")).map((recipe, i) => ({
+    ...recipe,
+    reviewed: i >= 4,
+    why: i === 2 || i === 3 ? "Iffy" : undefined,
+  }));
+  writeFileSync(file, formatJson(recipes));
+  for (const [name, empty] of [
+    ["clashes", []],
+    ["suggestions", {}],
+  ]) {
+    writeFileSync(join(dataDir, `review/${name}.json`), formatJson(empty));
+  }
   const before = readFileSync(file, "utf8");
   const ids = exportReview(parseTexts(readTexts(dataDir)), { most: 2 }).recipes.map((r) => r.id);
   const ask = async (body) => {
@@ -116,15 +132,25 @@ test("QS-4 the helper asks the picked model about waiting recipes, and saves not
     return [res.status, await res.json()];
   };
 
-  const { models } = await (await fetch(`${url}/admin/helper`)).json();
-  assert.deepEqual(models, ["openai/one", "openai/two"]);
+  const { models, strong: best } = await (await fetch(`${url}/admin/helper`)).json();
+  assert.deepEqual([models, best], [["openai/one", "openai/two", "openai/big"], ["openai/big"]]);
   const [status, { list, tokens }] = await ask({ model: "openai/two", ids });
   assert.equal(status, 200);
   assert.deepEqual(
     list.recipes.map(({ id, decision }) => [id, decision]),
     ids.map((id) => [id, "approve"]),
   );
-  assert.deepEqual([tokens, asked], [{ input: 12, output: 5 }, [["two"]]]);
+  assert.deepEqual([tokens, asked], [{ input: 12, output: 5 }, [["two", "low"]]]);
+
+  // Recipes marked unsure can be asked about like any other, by a stronger model that thinks longer.
+  const content = parseTexts(readTexts(dataDir));
+  const unsure = exportReview(content, { again: true, most: 2 }).recipes.map((r) => r.id);
+  assert.equal(unsure.length, 2);
+  assert.equal((await ask({ model: "openai/big", ids: unsure, effort: "high" }))[0], 200);
+  assert.deepEqual(asked.at(-1), ["big", "high"]);
+  assert.equal((await ask({ model: "openai/big", ids, effort: "huge" }))[0], 400);
+  const many = Array(21).fill(ids[0]);
+  assert.equal((await ask({ model: "openai/big", ids: many, effort: "high" }))[0], 400);
 
   assert.equal((await ask({ model: "openai/three", ids }))[0], 400);
   assert.equal((await ask({ model: "openai/two", ids: ["nope"] }))[0], 400);
@@ -138,6 +164,46 @@ test("QS-4 the helper asks the picked model about waiting recipes, and saves not
   ]);
   assert.equal(readFileSync(file, "utf8"), before);
   assert.equal((await review(base, "{}", undefined, "helper")).status, 405, "only for the admin");
+});
+
+test("QS-4 a recipe typed by the admin gets a plan, which saves nothing", async (t) => {
+  const element = (made_by) => ({
+    elements: [
+      { name: "Zorbit", emoji: "🗿", description: "Odd.", tags: [], also_called: [], made_by },
+    ],
+  });
+  const way = (first, second) => ({ first, second, why: "Fits" });
+  const replies = [
+    () => element([way("zorbit", "nope")]),
+    () => element([way("earth", "earth"), way("fire", "robot"), way("anchor", "zombie")]),
+    () => Promise.reject(new Error("secret detail")),
+  ];
+  const questions = [];
+  const ask = async () => {};
+  ask.text = async (question) => (questions.push(question.question), replies.shift()());
+  const { dataDir, url } = await startServer(t, { admin: true, ask });
+  const file = join(dataDir, "recipes/starter.json");
+  const before = readFileSync(file, "utf8");
+  const post = async (body) => {
+    const res = await review(url, JSON.stringify(body), undefined, "plan");
+    return [res.status, await res.json()];
+  };
+  const wanted = { inputs: ["Zorbit", "fire"], output: "Water" };
+
+  const [status, plan] = await post(wanted);
+  assert.deepEqual([status, plan.trouble], [200, null]);
+  assert.equal(plan.entries[0].item.id, "zorbit");
+  assert.ok(plan.entries[0].ways.length > 0, "asked again after an answer with no usable pair");
+  assert.match(questions[1], /zorbit \+ nope: not both in the list/);
+
+  const [, blank] = await post(wanted);
+  assert.equal(blank.trouble, "The AI gave no answer.");
+  assert.deepEqual(blank.entries[0].ways, []);
+  const [, known] = await post({ inputs: ["Earth", "fire"], output: "Water" });
+  assert.deepEqual([known.entries, questions.length], [[], 3], "nothing new, so nobody is asked");
+  assert.equal((await post({ inputs: ["Earth"], output: "Water" }))[0], 400);
+  assert.equal(readFileSync(file, "utf8"), before);
+  assert.equal((await review(base, "{}", undefined, "plan")).status, 405, "only for the admin");
 });
 
 test("QS-4 the admin server saves decisions and refuses bad requests", async (t) => {
@@ -208,6 +274,40 @@ test("QS-4 the judge saves what it finds, and asks once for one pair", async (t)
   assert.deepEqual(saved.at(-1), one.recipe);
   assert.equal((await (await post(url, PAIR)).json()).kind, "known");
   assert.equal(asked, 1);
+});
+
+test("QS-4 the stages of an answer are sent as they happen, to everybody who waits", async (t) => {
+  const steps = [];
+  const ask = async (content, inputs, notes, onServed, onStage) => {
+    onStage({ stage: "sent", model: "openai/one" });
+    await new Promise((done) => steps.push(done));
+    return { reason: "No link.", result: { kind: "nothing" } };
+  };
+  const { url } = await startServer(t, { ask });
+  const follow = (signal) =>
+    fetch(`${url}/judge`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/x-ndjson" },
+      body: JSON.stringify({ inputs: PAIR }),
+      signal,
+    });
+  // The replies start before the model has answered. One player leaves, and that stops nobody else.
+  const leaving = new AbortController();
+  await follow(leaving.signal);
+  const replies = [await follow(), await follow()];
+  leaving.abort();
+  assert.match(replies[0].headers.get("cache-control"), /no-transform/);
+  steps[0]();
+  for (const reply of replies) {
+    const lines = (await reply.text()).trim().split("\n").map(JSON.parse);
+    assert.deepEqual(lines, [
+      { stage: "sent", model: "openai/one" },
+      { stage: "checking" },
+      { status: 200, body: { kind: "nothing", output: null, reason: "No link." } },
+    ]);
+  }
+  assert.equal(steps.length, 1);
+  assert.equal((await (await follow()).json()).kind, "nothing"); // known by now, so there are no stages
 });
 
 test("QS-4 every idea for a pair is logged, with the one that was picked", async (t) => {

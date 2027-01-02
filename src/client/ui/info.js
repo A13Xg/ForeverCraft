@@ -23,6 +23,9 @@ export function mountInfo({ admin, announce }) {
 
   function render() {
     admin.show(isUnlocked);
+    document.body.classList.toggle("is-admin", isUnlocked);
+    $("admin-bar").hidden = !isUnlocked;
+    window.dispatchEvent(new Event("resize")); // the frame takes room from the game
     lockButton.hidden = note.hidden = !isUnlocked;
     note.textContent = admin.isAvailable
       ? "Admin features are on. Press Review at the top right."
@@ -63,6 +66,8 @@ export function mountInfo({ admin, announce }) {
     setUnlocked(true);
   });
 
-  lockButton.addEventListener("click", () => setUnlocked(false));
+  for (const button of [lockButton, $("admin-exit")]) {
+    button.addEventListener("click", () => setUnlocked(false));
+  }
   render();
 }

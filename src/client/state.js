@@ -8,7 +8,7 @@ export const CAP = 100;
 // The starting items are unlimited in both modes, so their stored count is only a marker.
 export function freshState(start, mode = "normal") {
   const dock = Object.fromEntries(start.items.map((id) => [id, 1]));
-  return { mode, dock, board: [], pan: { x: 0, y: 0 } };
+  return { mode, dock, board: [], fresh: [], pan: { x: 0, y: 0 } };
 }
 
 const isCount = (n) => Number.isInteger(n) && n >= 0;
@@ -42,7 +42,9 @@ export function parseSave(raw, items) {
   }
   const view = workspace.view ?? { x: 0, y: 0 };
   if (!isNumber(view.x) || !isNumber(view.y)) return null;
-  return { mode, dock, board, pan: { x: view.x, y: view.y }, dropped: [...dropped] };
+  // Only a mark on new elements, so a save without it, or with a broken one, is fine.
+  const fresh = (Array.isArray(raw.fresh) ? raw.fresh : []).filter((id) => Object.hasOwn(dock, id));
+  return { mode, dock, board, fresh, pan: { x: view.x, y: view.y }, dropped: [...dropped] };
 }
 
 // The payload written to storage. Matches docs/SAVE_FORMAT.md §3.
@@ -52,6 +54,7 @@ export function toSave(state) {
     mode: state.mode,
     saved: new Date().toISOString(),
     inventory: state.dock,
+    fresh: state.fresh,
     workspace: {
       items: state.board.map((t) => ({ uid: t.uid, item: t.item, x: t.x, y: t.y })),
       view: { x: state.pan.x, y: state.pan.y },

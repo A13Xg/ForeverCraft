@@ -1,12 +1,12 @@
 // The review endpoint behind the admin menu (ADR 0009). It changes the content files, so it only runs
 // with `npm run admin`.
-import { applyReview } from "../src/core/content.js";
+import { applyDecision } from "../src/core/build.js";
 import { formatContent, parseTexts, readTexts, writeTexts } from "./content-files.js";
 import { isJson, readBody } from "./request.js";
 
 const MAX_UNDO = 50;
 
-// Returns a handler for POST /admin/review, with the decisions applyReview takes, and POST
+// Returns a handler for POST /admin/review, with the decisions applyDecision takes, and POST
 // /admin/undo. The handler returns [status, body].
 // Undo lasts while the server runs. Nothing else remembers what was denied.
 export function createReviewer(dataDir) {
@@ -14,7 +14,7 @@ export function createReviewer(dataDir) {
 
   function review(decisions) {
     const before = readTexts(dataDir);
-    const after = formatContent(applyReview(parseTexts(before), decisions));
+    const after = formatContent(applyDecision(parseTexts(before), decisions));
     writeTexts(dataDir, after);
     history.push({ before, after });
     if (history.length > MAX_UNDO) history.shift();

@@ -4,17 +4,24 @@ import { computeDepths, countFree, rulesFor } from "../core/modes.js";
 import { pairKey } from "../core/resolver.js";
 import { CAP, SAVE_KEY, toSave } from "../state.js";
 import { platform } from "../platform.js";
-import { throwConfetti } from "./confetti.js";
 import { mountDock } from "./dock.js";
 import { mountDiscoveries } from "./discoveries.js";
+import { createEffects } from "./effects.js";
+import { createFresh } from "./fresh.js";
 import { mountItemInfo } from "./item-info.js";
+import { createMotion, createSway } from "./motion.js";
+import { mountProgress } from "./progress.js";
 import { animate, make, setTileContent, trackPointer } from "./tile.js";
 
 const TILE = 112;
 const HALF = TILE / 2;
 const NUDGE = 24;
 const PARTNER = { x: 84, y: -20 }; // px from a tile to the copy beside it
-const SPARKS = 10;
+// How busy the tiles get at each stage of the AI, from 0 to 1.
+const HEAT = { sent: 0.3, thinking: 0.55, answering: 0.85, checking: 1 };
+const CLEAR_STEP = 24; // ms between two tiles that go when the workspace is cleared
+const CLEAR_MOST = 420;
+const STORE_AFTER = 700; // ms after a reveal until its light flies to the dock
 const WORKING = [
   "Combining…",
   "Mixing…",
@@ -27,7 +34,17 @@ const WORKING = [
 const WORKING_MS = 650;
 const CLICK_SLOP = 4; // px of movement that still counts as a click
 
-export function mountGame({ state, book, items, depths, judge, announce, newState }) {
+export function mountGame({
+  state,
+  book,
+  items,
+  depths,
+  judge,
+  sounds,
+  announce,
+  newState,
+  onLearned,
+}) {
   const $ = (id) => document.getElementById(id);
   const workspace = $("workspace");
   const canvas = $("canvas-layer");
@@ -54,6 +71,8 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     $("save-notice").hidden = platform.save(SAVE_KEY, toSave(state));
   };
 
+  const fresh = createFresh({ state, save });
+
   let nextUid = 1;
   for (const t of state.board) {
     const n = Number(t.uid.slice(1));
@@ -61,7 +80,19 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   }
   const uid = () => `u${nextUid++}`;
 
-  const showInfo = mountItemInfo({ state, book, items });
+  const effects = createEffects({
+    getOrigin() {
+      const r = workspace.getBoundingClientRect();
+      return { x: r.left + state.pan.x, y: r.top + state.pan.y };
+    },
+  });
+  const motion = createMotion({ canvas, effects, sounds, items });
+  const trackProgress = mountProgress();
+  const openInfo = mountItemInfo({ state, book, items });
+  const showInfo = (id, from) => {
+    sounds.play("open", { id });
+    openInfo(id, from);
+  };
   const discoveries = mountDiscoveries({ state, book, items, showInfo });
   const dock = mountDock({
     state,
@@ -71,6 +102,8 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     onPointerDown: onDockPointerDown,
     onKeyDown: onDockKey,
     onQuickPlace: placeInView,
+    onLook: fresh.see,
+    decorate: fresh.decorate,
   });
 
   // ---------- rendering ----------
@@ -82,7 +115,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     el.style.left = `${t.x}px`;
     el.style.top = `${t.y}px`;
     const partner = partners.get(el);
-    if (partner) placeTile(partner, { x: t.x + PARTNER.x, y: t.y + PARTNER.y });
+    if (partner) placeTile(partner, beside(t));
   }
 
   // The small (i) on a tile. It must not start a drag or a copy. The keyboard has the same in Discoveries.
@@ -107,6 +140,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     el.dataset.item = t.item;
     el.setAttribute("aria-label", `${name(t.item)} on workspace`);
     setTileContent(el, items.get(t.item));
+    fresh.decorate(el, t.item);
     el.append(createInfoButton(el, t.item));
     placeTile(el, t);
     el.addEventListener("pointerdown", (e) => onBoardPointerDown(e, el));
@@ -198,7 +232,9 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     return (next) => {
       if (hovered !== next) hovered?.classList.remove("is-drop-target");
       hovered = next;
-      hovered?.classList.add("is-drop-target");
+      if (!hovered || hovered.classList.contains("is-drop-target")) return;
+      hovered.classList.add("is-drop-target");
+      sounds.play("hover", { id: hovered.dataset.item });
     };
   }
 
@@ -261,6 +297,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   // get an amber border for a moment. The lights say what is wrong.
   function showUnsure(tiles, pair) {
     for (const el of tiles) if (el.isConnected) flash(el, "is-unsure", 900);
+    sounds.play("unsure");
     announce(`${pair} do not combine right now.`);
   }
 
@@ -274,45 +311,6 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     partners.set(target, copy);
     placeTile(target, boardItem(target.dataset.uid));
     return copy;
-  }
-
-  // Sparks fly out from the middle of a tile.
-  function burst({ x, y }, isNew) {
-    const reach = isNew ? 104 : 72;
-    for (let i = 0; i < SPARKS; i++) {
-      const spark = document.createElement("span");
-      spark.className = isNew ? "spark spark-new" : "spark";
-      spark.style.left = `${x + HALF}px`;
-      spark.style.top = `${y + HALF}px`;
-      canvas.append(spark);
-      const angle = (i / SPARKS) * 2 * Math.PI;
-      const far = reach * (i % 2 ? 0.8 : 1);
-      const end = `${Math.cos(angle) * far}px ${Math.sin(angle) * far}px`;
-      animate(
-        spark,
-        { translate: ["0 0", end], scale: [1, 0], opacity: [1, 0] },
-        { duration: isNew ? 620 : 380, easing: "cubic-bezier(0.1, 0.7, 0.3, 1)" },
-        () => spark.remove(),
-      );
-    }
-  }
-
-  // Shrinks a copy of a tile that is about to be removed. The copy is only decoration.
-  function shrinkAway(el) {
-    const copy = el.cloneNode(true);
-    copy.className = "tile leaving";
-    copy.removeAttribute("tabindex");
-    copy.removeAttribute("role");
-    copy.setAttribute("aria-hidden", "true");
-    copy.style.left = el.style.left;
-    copy.style.top = el.style.top;
-    canvas.append(copy);
-    animate(
-      copy,
-      { transform: ["scale(1)", "scale(0.6)"], opacity: [1, 0] },
-      { duration: 160, easing: "ease-in" },
-      () => copy.remove(),
-    );
   }
 
   function showCapacity() {
@@ -329,8 +327,9 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
 
   // Crafts aId with the item on target. sourceUid, when given, is a board tile that is used up too.
   // Returns true on success. On failure the target flashes and nothing changes.
-  // `found` is the kind of answer, when the AI judge has only just given one.
-  function tryCraft(aId, target, { sourceUid, keyboard = false, found } = {}) {
+  // `found` is the kind of answer, when the AI judge has only just given one. `from` is the place where an
+  // item from the dock was dropped.
+  function tryCraft(aId, target, { sourceUid, keyboard = false, found, from } = {}) {
     const bId = target.dataset.item;
     const result =
       sourceUid || freeCount(aId) > 0
@@ -349,6 +348,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     if (!result.ok) {
       const isShort = result.reason === "insufficient";
       showFailure(target, isShort ? `Not enough ${name(result.short)}` : "Can't combine");
+      motion.refuse(aId, boardItem(target.dataset.uid), sourceUid ? null : from);
       announce(
         isShort
           ? `Not enough ${name(result.short)} to combine.`
@@ -357,35 +357,63 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
       return false;
     }
     const { uid: targetUid, x, y } = boardItem(target.dataset.uid);
+    const start = (sourceUid && boardItem(sourceUid)) || from || beside({ x, y });
     const placed = { uid: uid(), item: result.output, x, y };
     state.dock = result.dock;
     state.board = state.board.filter((t) => t.uid !== targetUid && t.uid !== sourceUid);
     state.board.push(placed);
+    // One of them may have been selected while the AI was thinking.
+    if (selection?.kind === "board" && !boardItem(selection.uid)) selection = null;
+    if (result.isNew) fresh.add(result.output);
     announce(
       result.isNew ? `New discovery: ${name(result.output)}.` : `Made ${name(result.output)}.`,
     );
     renderAll();
+    for (const id of [aId, bId]) if (id !== result.output) fresh.see(id);
     const el = boardEl(placed.uid);
-    burst(placed, result.isNew);
-    if (result.isNew) {
-      const isFirst = found === "new";
-      const label = isFirst ? "✨ First ever discovery" : "✨ New discovery";
-      flash(el, "is-new", isFirst ? 2600 : 1800, "label-new", label);
-      throwConfetti(canvas, { x: placed.x + HALF, y: placed.y + HALF }, isFirst ? 70 : 36);
-      dock.reveal(result.output);
-    } else if (found && found !== "known") {
-      // Known means that another player was first.
-      flash(el, "is-made", 1800, "label-new", "✨ New recipe");
-    } else {
-      el.classList.add("is-made");
+    // Known means that it was in the game already, or that another player was first.
+    const kind = result.isNew
+      ? found === "new"
+        ? "first"
+        : "new"
+      : found && found !== "known"
+        ? "existing"
+        : "known";
+    if (kind !== "known") {
+      const [label, ms] = {
+        first: ["✨ First ever discovery", 3200],
+        new: ["✨ New discovery", 2200],
+        existing: ["✨ New recipe", 1800],
+      }[kind];
+      flash(el, "is-new", ms + motion.delayOf(kind), "label-new", label);
     }
+    if (result.isNew) dock.reveal(result.output);
+    motion.craft({
+      from: [
+        { id: aId, x: start.x, y: start.y },
+        { id: bId, x, y },
+      ],
+      el,
+      made: placed,
+      kind,
+      onShow() {
+        if (!result.isNew) return;
+        discoveries.celebrate();
+        setTimeout(() => motion.store(placed, () => dock.tileFor(result.output)), STORE_AFTER);
+      },
+    });
     if (keyboard) el.focus();
     save();
     return true;
   }
 
+  // The place next to a tile, for an item that comes from the dock.
+  const beside = ({ x, y }) => ({ x: x + PARTNER.x, y: y + PARTNER.y });
+  // Where an element stands now. One that was put away keeps the place it had.
+  const spotOf = (el) => ({ x: parseFloat(el.style.left), y: parseFloat(el.style.top) });
+
   // Marks the tiles while the judge works, with a label that runs through WORKING. The words are only for
-  // show, because the game cannot see how far the judge is. Returns a function that takes the marks away.
+  // show: the bar at the top says how far it is. Returns a function that takes the marks away.
   function showWorking(tiles) {
     const labels = tiles.map((el) => {
       endFlash(el);
@@ -429,20 +457,40 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     thinking.add(key);
     announce(`Nobody has combined ${pair} before. Thinking about it.`);
     const partner = sourceUid ? null : showPartner(target, aId);
-    const stopWorking = showWorking(partner ? [...tiles, partner] : tiles);
+    const working = partner ? [partner, target] : [tiles[1], target];
+    const stopWorking = showWorking(working);
+    const brewing = motion.brew(working, () => working.filter((el) => el.isConnected).map(spotOf), [
+      aId,
+      bId,
+    ]);
+    const progress = trackProgress(`${name(aId)} + ${name(bId)}`);
+    const onStage = (step) => {
+      progress.onStage(step);
+      if (Object.hasOwn(HEAT, step.stage)) brewing.setHeat(HEAT[step.stage]);
+    };
     const done = () => {
+      brewing.stop();
       stopWorking();
       partner?.remove();
       partners.delete(target);
     };
     const isThere = () => tiles.every((el) => el.isConnected);
     try {
-      const answer = await judge.ask([aId, bId]);
-      if (answer.output !== null) learn(answer);
+      const answer = await judge.ask([aId, bId], onStage);
+      if (answer.output !== null) {
+        learn(answer);
+        onLearned();
+      }
       done();
+      if (answer.output === null) progress.finish("none", "Can't combine");
+      else progress.finish("good", `${answer.item.emoji} ${answer.item.name}`);
       if (answer.output === null) {
         madeNothing.add(key);
-        if (target.isConnected) showFailure(target, "Can't combine");
+        if (target.isConnected) {
+          showFailure(target, "Can't combine");
+          const at = spotOf(target);
+          motion.refuse(aId, at, partner && beside(at));
+        }
         announce(`Can't combine ${pair}.`);
       } else if (isThere()) {
         // The player may be somewhere else by now, such as in the search box. Then the focus stays there.
@@ -456,13 +504,15 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     } catch (err) {
       console.warn("no answer from the judge", err);
       done();
+      progress.finish("bad", "No answer");
       showUnsure(tiles, pair); // not remembered, so the pair can be tried again
     } finally {
       thinking.delete(key);
     }
   }
 
-  function placeFromDock(id, { x, y }) {
+  // `from` is the tile it is a copy of, so that it slides out of it.
+  function placeFromDock(id, { x, y }, from) {
     if (state.board.length >= CAP) {
       showCapacity();
       return false;
@@ -474,7 +524,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     const placed = { uid: uid(), item: id, x, y };
     state.board.push(placed);
     renderPlaced();
-    boardEl(placed.uid).classList.add("is-placed");
+    motion.place(boardEl(placed.uid), placed, from);
     save();
     return true;
   }
@@ -485,8 +535,8 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
 
   // Putting a copy away frees it to be placed again.
   function removeFromBoard(u) {
-    const { item } = boardItem(u);
-    shrinkAway(boardEl(u));
+    const { item, x, y } = boardItem(u);
+    motion.remove({ item, x, y });
     state.board = state.board.filter((t) => t.uid !== u);
     if (selection?.uid === u) selection = null;
     renderPlaced();
@@ -495,7 +545,10 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   }
 
   function clearBoard() {
-    for (const el of canvas.querySelectorAll(".ws-tile")) shrinkAway(el);
+    for (const [i, t] of state.board.entries()) {
+      motion.remove(t, { wait: Math.min(i * CLEAR_STEP, CLEAR_MOST), isQuiet: true });
+    }
+    sounds.play("sweep");
     state.board = [];
     selection = null;
     renderPlaced();
@@ -542,13 +595,15 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     const t = boardItem(el.dataset.uid);
     const origin = { x: t.x, y: t.y };
     const hover = createHover();
+    const sway = createSway(el);
     el.classList.add("is-dragging");
+    sounds.play("lift", { id: t.item, x: e.clientX });
 
     const snapBack = () => {
       Object.assign(t, origin);
       el.classList.add("is-returning");
       placeTile(el, t);
-      setTimeout(() => el.classList.remove("is-returning"), 200);
+      setTimeout(() => el.classList.remove("is-returning"), 340);
     };
 
     trackPointer(e, {
@@ -556,6 +611,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
         t.x = origin.x + ev.clientX - e.clientX;
         t.y = origin.y + ev.clientY - e.clientY;
         placeTile(el, t);
+        sway(ev);
         const overDock = isInside(dockEl, ev);
         dockEl.classList.toggle("is-over", overDock);
         hover(overDock ? null : targetAt(ev, el));
@@ -571,7 +627,10 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
         if (isInside(dockEl, ev)) return removeFromBoard(t.uid);
         if (!isInside(workspace, ev)) return snapBack();
         const target = targetAt(ev, el);
-        if (!target) return save();
+        if (!target) {
+          motion.drop(el, t);
+          return save();
+        }
         if (!tryCraft(t.item, target, { sourceUid: t.uid })) snapBack();
       },
     });
@@ -583,6 +642,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     if (el.getAttribute("aria-disabled") === "true") return;
     select(null);
     const id = el.dataset.item;
+    sounds.play("lift", { id, x: e.clientX });
     dragNew(e, id, { onClick: () => placeInView(id) });
   }
 
@@ -592,13 +652,14 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   function canCopy(el, id) {
     if (freeCount(id) > 0) return true;
     showFailure(el, `No more ${name(id)}`);
+    sounds.play("fail");
     announce(`No more ${name(id)} to copy.`);
     return false;
   }
 
   function duplicate(el) {
     const { item, x, y } = boardItem(el.dataset.uid);
-    if (canCopy(el, item) && placeFromDock(item, freeSpot({ x, y }))) {
+    if (canCopy(el, item) && placeFromDock(item, freeSpot({ x, y }), { x, y })) {
       announce(`${name(item)} copied.`);
     }
   }
@@ -613,6 +674,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   function dragNew(e, id, { onClick, isCopy = false }) {
     const hover = createHover();
     let ghost = null;
+    let sway;
 
     trackPointer(e, {
       onMove(ev) {
@@ -622,7 +684,9 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
           ghost.className = isCopy ? "tile ghost is-copy" : "tile ghost";
           setTileContent(ghost, items.get(id));
           document.body.append(ghost);
+          sway = createSway(ghost);
         }
+        sway(ev);
         ghost.style.left = `${ev.clientX - HALF}px`;
         ghost.style.top = `${ev.clientY - HALF}px`;
         hover(isInside(dockEl, ev) ? null : targetAt(ev));
@@ -634,8 +698,9 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
         if (!ghost) return onClick?.();
         if (isInside(dockEl, ev)) return;
         const target = targetAt(ev);
-        if (target) tryCraft(id, target);
-        else if (isInside(workspace, ev)) placeFromDock(id, worldFromPoint(ev.clientX, ev.clientY));
+        const at = worldFromPoint(ev.clientX, ev.clientY);
+        if (target) tryCraft(id, target, { from: at });
+        else if (isInside(workspace, ev)) placeFromDock(id, at);
         // Dropped on the dock or outside: nothing happens and no counts change.
       },
     });
@@ -653,6 +718,17 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     const el = e.target.closest(".ws-tile");
     if (!el || e.ctrlKey || (e.pointerType && e.pointerType !== "mouse")) return;
     if (!el.classList.contains("is-dragging")) removeFromBoard(el.dataset.uid);
+  });
+
+  // The middle button opens the pop-up from anywhere on a tile, also in the dock and in Discoveries.
+  // Without the first listener it would start to scroll the page.
+  const tileUnder = (e) => e.button === 1 && e.target.closest("[data-item]");
+  document.addEventListener("mousedown", (e) => tileUnder(e) && e.preventDefault());
+  document.addEventListener("auxclick", (e) => {
+    const el = tileUnder(e);
+    if (!el) return;
+    e.preventDefault();
+    showInfo(el.dataset.item, el);
   });
 
   workspace.addEventListener("pointerdown", (e) => {

@@ -2,6 +2,13 @@
 
 const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 
+// The emoji as it should be stored, or null when the text is not exactly one emoji.
+export function readEmoji(text) {
+  if (typeof text !== "string") return null;
+  const isOne = (candidate) => /^\p{RGI_Emoji}$/v.test(candidate);
+  return [text.trim(), `${text.trim()}\uFE0F`].find(isOne) ?? null; // the last part is often left out
+}
+
 // Validates an array of item records and returns a Map from id to item.
 // Throws on duplicate ids, missing fields, and bad ids.
 export function loadItems(json) {
