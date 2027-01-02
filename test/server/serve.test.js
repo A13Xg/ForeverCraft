@@ -161,18 +161,18 @@ test("QS-4 the judge saves what it finds, and asks once for one pair", async (t)
   assert.equal(asked, 1);
 });
 
-test("QS-4 nothing is remembered but not saved, and trouble stays in the log", async (t) => {
+test("QS-4 a pair that makes nothing is saved as such, and trouble stays in the log", async (t) => {
   const logged = [];
   let reply = async () => ({ reason: "No link.", result: { kind: "nothing" } });
   let asked = 0;
   const ask = (...args) => (asked++, reply(...args));
   const options = { ask, dailyLimit: 3, log: (line) => logged.push(line) };
   const { dataDir, url } = await startServer(t, options);
-  const files = () =>
-    ["items/starter", "recipes/starter", "review/no-result"]
-      .map((file) => readFileSync(join(dataDir, `${file}.json`), "utf8"))
-      .join("");
-  const before = files();
+  const readAll = () =>
+    ["items/starter", "recipes/starter", "review/no-result"].map((file) =>
+      JSON.parse(readFileSync(join(dataDir, `${file}.json`), "utf8")),
+    );
+  const [items, recipes, none] = readAll();
   for (let i = 0; i < 2; i++) assert.equal((await (await post(url, PAIR)).json()).output, null);
   assert.equal(asked, 1);
 
@@ -188,5 +188,5 @@ test("QS-4 nothing is remembered but not saved, and trouble stays in the log", a
   const status = await (await fetch(`${url}/judge/status`)).json();
   assert.deepEqual([status.judge, status.state], [false, "limit"]); // so the game stops asking
   assert.ok(status.retryAt > Date.now() && status.retryAt <= Date.now() + 24 * 3600_000);
-  assert.equal(files(), before);
+  assert.deepEqual(readAll(), [items, recipes, [...none, [...PAIR].sort().join("+")].sort()]);
 });

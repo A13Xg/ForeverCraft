@@ -3,7 +3,7 @@
 Status: Proposed
 Date: 2026-12-30
 Supersedes: 0003, decisions 1 to 5
-Changed by: 0012 (up to three requests, and `nothing` is not saved by the game) and 0013 (one list of models across providers)
+Changed by: 0012 (up to three requests) and 0013 (one list of models across providers)
 
 ## Context
 
@@ -23,7 +23,7 @@ When a player combines a pair with no recipe, an AI judge decides the result. AD
 
 ## Consequences
 
-- An answer of `nothing` that is saved from the command line goes to `no-result.json`, and is not shown in the review menu.
+- An answer of `nothing` is saved in `no-result.json` and is not shown in the review menu.
 - A denied pair is asked again, and may get the same answer.
 - Adding an item changes the list, so the next request pays for the cached part again.
 - Past a few thousand items the list should be cut to the closest matches.

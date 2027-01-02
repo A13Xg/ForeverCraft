@@ -7,7 +7,8 @@ import * as claude from "./claude.js";
 import { createHealth } from "./health.js";
 
 const DEFAULT_EFFORT = "low";
-const DEFAULT_TIMEOUT = 30; // seconds for each model
+const DEFAULT_TIMEOUT = 12; // seconds for each model
+const FREE_TIMEOUT = 30; // at least, for free models: they are slow, and nothing cheaper comes after them
 
 // Good mid-range models, a different provider each time, then cheap ones, then free ones. Models without a
 // key are skipped. The same as the default in .env.example, which has other orders to choose from.
@@ -110,7 +111,7 @@ export function chooseProviders(env = process.env) {
       name,
       models: [model],
       effort: env.JUDGE_EFFORT || DEFAULT_EFFORT,
-      timeoutMs: seconds * 1000,
+      timeoutMs: (isFree(model) ? Math.max(seconds, FREE_TIMEOUT) : seconds) * 1000,
       apiKey: env[PROVIDERS[name].keyName],
     });
   }
@@ -131,6 +132,10 @@ function isAtLimit(err) {
   if (/per.?day|insufficient_quota/i.test(text)) return true;
   return !/per.?min|per.?sec|temporar|upstream|shortly|overload/i.test(text);
 }
+
+// Whether a model is slow, overloaded, or not reachable, so that the next question should not wait for it.
+// Without a status there was no reply at all, or the model refused this one pair, which says nothing about others.
+const isBusy = ({ status }, hasReply) => (status ? status === 429 || status >= 500 : !hasReply);
 
 // Whether the next model of the same provider may do better. Not when the key is refused, or there is no
 // credit left. Anything else can be the fault of one model: gone, full, down, too slow (then there is no
@@ -171,8 +176,9 @@ export function createAsk(providers, options = {}) {
       for (let i = 0; i < models.length;) {
         const settings = { ...provider, models: models.slice(i, i + maxModels) };
         const request = api.buildRequest(content, inputs, notes, settings);
+        let reply;
         try {
-          const reply = await api.send(request, settings);
+          reply = await api.send(request, settings);
           onUsage(reply.usage, reply.model);
           const answer = api.parseResponse(reply.response);
           health.setServed(nameServed(provider, settings.models, reply.model));
@@ -187,8 +193,9 @@ export function createAsk(providers, options = {}) {
             health.rest(provider, isOutOfCredit(err) ? models.slice(i) : settings.models);
           }
           // OpenRouter reports an error after trying all the models it got, but it waits for a slow one.
-          if (!isWorthMovingOn(err)) i = models.length;
-          else i += err.status === undefined ? 1 : settings.models.length;
+          const tried = err.status === undefined ? 1 : settings.models.length;
+          if (isBusy(err, reply)) health.restBusy(provider, settings.models.slice(0, tried));
+          i = isWorthMovingOn(err) ? i + tried : models.length;
           const following =
             i < models.length
               ? provider

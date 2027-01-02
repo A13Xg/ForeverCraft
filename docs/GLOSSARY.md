@@ -30,7 +30,7 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 - **Judge:** the AI step that decides the result of a pair that has no recipe.
 - **Look again:** the code finds a listed item that shares a name with the judge's new item, and asks the judge to choose (ADR 0012).
 - **Reuse:** the judge returns an existing item as the result. Stored as a recipe, not as a new item.
-- **Rejection:** the judge decides the pair makes nothing. The game remembers it until the server stops, and does not save it (ADR 0012).
+- **Rejection:** the judge decides the pair makes nothing. It is saved as a no-result pair, so the two do not combine (ADR 0012).
 - **No result:** a pair with no recipe and no judge answer, for example when generation is off. Not an error.
 - **Confidence:** the judge's rating of its own answer: `high`, `medium`, or `low`.
 - **Review queue:** stored results waiting for a person to check. Includes every reuse, every low-confidence item, and rejections marked for review.

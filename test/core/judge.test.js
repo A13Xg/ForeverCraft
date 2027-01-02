@@ -375,10 +375,10 @@ test("QS-2 the next provider is asked when one is full, slow, or refuses its key
   assert.equal((await run()).result.kind, "nothing");
   assert.deepEqual(asked, [["a/1", "a/2", "a/3"], ["openrouter/free"], "g", "o"]);
   assert.deepEqual(steps, ["openrouter/openrouter/free", "gemini/g", "openai/o"]);
-  // A key that is refused later on is skipped from then on.
+  // A key that is refused later on is skipped from then on, and a full provider for a few minutes.
   asked.length = 0;
   await ask(game, pair, []);
-  assert.deepEqual(asked, [["a/1", "a/2", "a/3"], ["openrouter/free"], "o"]);
+  assert.deepEqual(asked, ["o"]);
 
   // An error inside a successful reply counts too. A wrong key skips the rest of that provider.
   const inside = () => Response.json({ error: { code: 503, message: "busy" } });
@@ -539,6 +539,47 @@ test("QS-2 when every model is at its limit, nobody is asked for six hours", asy
   assert.equal(health.getStatus().judge, true);
   await run(good);
   assert.equal(health.getStatus().state, "ready");
+});
+
+test("QS-2 a slow or overloaded model is skipped for five minutes, unless only such models are left", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: 0 });
+  const asked = [];
+  let replies;
+  t.mock.method(globalThis, "fetch", async (_, { body }) => {
+    asked.push(JSON.parse(body).model);
+    return replies.shift()();
+  });
+  const providers = chooseProviders({
+    JUDGE_FALLBACK: "openai/one,gemini/two",
+    OPENAI_API_KEY: "k",
+    GEMINI_API_KEY: "k",
+  });
+  const health = createHealth(providers);
+  const ask = createAsk(providers, { health });
+  const run = async (...list) => {
+    [replies, asked.length] = [list, 0];
+    await ask(game, pair, []).catch(() => {});
+    return [...asked];
+  };
+  const slow = () => {
+    throw new DOMException("The operation was aborted due to timeout", "TimeoutError");
+  };
+  const overloaded = () => Response.json({ error: { message: "high demand" } }, { status: 503 });
+  const refusal = () => Response.json({ choices: [{ finish_reason: "content_filter" }] });
+
+  assert.deepEqual(await run(slow, good), ["one", "two"]);
+  assert.deepEqual(await run(good), ["two"]);
+  const { state, skipped } = health.getStatus();
+  assert.equal(state, "fallback");
+  assert.deepEqual(skipped, [
+    { what: "openai/one", problem: "slow or overloaded", retryAt: 5 * 60_000 },
+  ]);
+  assert.deepEqual(await run(overloaded), ["two"]);
+  assert.equal(health.getStatus().judge, true, "busy is not the same as at the limit");
+  assert.deepEqual(await run(overloaded, good), ["one", "two"]); // only busy ones are left
+  t.mock.timers.tick(5 * 60_000);
+  assert.deepEqual(await run(refusal, good), ["one", "two"]); // says nothing about other pairs
+  assert.deepEqual(await run(good), ["one"]);
 });
 
 test("QS-2 without credits, paid models are skipped and free ones still answer", async (t) => {

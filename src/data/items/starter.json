@@ -3212,5 +3212,37 @@
     "tags": ["feeling", "fun"],
     "aliases": [],
     "origin": "authored"
+  },
+  {
+    "id": "mist",
+    "name": "Mist",
+    "emoji": "🌫️",
+    "tags": ["weather", "place"],
+    "aliases": ["Fog"],
+    "origin": "generated"
+  },
+  {
+    "id": "greenhouse",
+    "name": "Greenhouse",
+    "emoji": "🌡️",
+    "tags": ["building", "plant", "hot"],
+    "aliases": ["Glasshouse"],
+    "origin": "generated"
+  },
+  {
+    "id": "porch-light",
+    "name": "Porch Light",
+    "emoji": "💡",
+    "tags": ["building", "fun"],
+    "aliases": ["Front Door Light", "Front Porch Light"],
+    "origin": "generated"
+  },
+  {
+    "id": "school-of-fish",
+    "name": "School of Fish",
+    "emoji": "🐟",
+    "tags": ["animal", "water", "fun"],
+    "aliases": ["Fish School", "Shoal"],
+    "origin": "generated"
   }
 ]

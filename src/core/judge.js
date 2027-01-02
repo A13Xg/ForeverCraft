@@ -31,7 +31,8 @@ export function answerSchema(items) {
   });
   const text = { type: "string" };
   const kind = (name) => ({ type: "string", enum: [name] });
-  const idea = object({ name: text, listed: text, link: text });
+  const fit = { type: "string", enum: ["strong", "fair", "weak"] };
+  const idea = object({ name: text, listed: text, link: text, fit });
   return object({
     ideas: { type: "array", items: idea },
     result: {
@@ -90,7 +91,7 @@ export function describePair(content, inputs, notes = []) {
   );
   const known = findPrecedents(content, [a, b]).map((r) => `- ${recipeText(r)}`);
   return [
-    `What does ${a} + ${b} make?`,
+    `What does ${a} + ${b} make, if anything?`,
     `The elements:\n${lines.join("\n")}`,
     `The closest known recipes:\n${known.join("\n") || "- none"}`,
     ...notes.map(({ answer, note }) =>

@@ -12,8 +12,6 @@ const today = () => new Date().toISOString().slice(0, 10);
 // `ask` asks the AI (createAsk), and `dailyLimit` caps its requests while the server runs.
 export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = console.log }) {
   const waiting = new Map(); // pair key to the answer on its way, so two players cost one request
-  // Pairs that made nothing. They are not saved, because a weaker model says "nothing" too easily.
-  const nothing = new Map();
   let used = { day: today(), count: 0 };
 
   const read = () => parseTexts(readTexts(dataDir));
@@ -38,23 +36,19 @@ export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = cons
 
   async function decide(content, inputs) {
     const key = pairKey(inputs);
-    const known = lookUp(content, inputs) ?? nothing.get(key);
+    const known = lookUp(content, inputs);
     const answer = known ?? (await judgePair(content, inputs, countedAsk));
     // The files may have changed while the model was thinking. Nothing below waits, so they cannot now.
     const now = answer === known ? content : read();
     const result = settle(now, inputs, answer);
     const { kind, output, reason = "" } = result;
-    if (output === null) {
-      const none = { kind: "nothing", output, reason };
-      nothing.set(key, none);
-      return none;
-    }
     let saved = now;
     if (kind !== "known") {
       saved = addBatch(now, result.batch).content;
       writeTexts(dataDir, formatContent(saved));
-      log(`The judge: ${key} = ${output} (${kind}). ${reason}`);
+      log(`The judge: ${key} = ${output ?? "nothing"} (${kind}). ${reason}`);
     }
+    if (output === null) return { kind: "nothing", output, reason };
     const item = saved.items.find(({ id }) => id === output);
     const recipe = saved.recipes.find((r) => pairKey(r.inputs) === key);
     return { kind, output, reason, item, recipe };

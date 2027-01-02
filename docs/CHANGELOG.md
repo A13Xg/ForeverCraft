@@ -19,13 +19,15 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - Ten more items and twelve more recipes, for 17 and 15 in total (P1.4).
 - Dock search and sort, Discoveries dialog, click to place, put away, Clear, Recentre, New game, and completion banner (P1.5).
 - Normal and Hardcore modes, chosen in New game (P1.6, ADR 0007). Base elements are now unlimited.
-- Tests: 59 core, 4 save, 11 server, and 41 browser tests, which run through a proxy path.
+- Tests: 60 core, 4 save, 11 server, and 41 browser tests, which run through a proxy path.
 - Content batch 3: 156 more items and 322 more recipes, for 173 and 337 in total.
 - The dock is a drawer that opens when you type or click the search box. Escape closes it and clears the filter.
 - Content batch 4: 179 more items and 585 more recipes, for 352 and 922 in total.
 - `npm run judge` asks an AI what a pair with no recipe makes, by a fixed set of rules, and can add the answer for review (ADR 0011). It can ask Claude, OpenAI, Gemini, or OpenRouter, and `.env.example` lists models to choose from. By default it starts with mid-range paid models and ends with free ones, and `.env.example` has other orders to swap in. `JUDGE_FALLBACK` is one list of models, also across providers, and the next one is asked when one is full, down, or slow (ADR 0013).
 - Keys and models are checked at startup, and what is not valid is skipped until the next start.
 - Connection lights for the network, the server, and the AI, with details in the info window.
+- The judge is no longer pushed to find something: an existing element wins unless a new one fits clearly better, and a pair that makes nothing is saved as not combining.
+- A slow or overloaded model is skipped for five minutes, and paid models get 12 seconds to answer.
 - A model at its limit rests for six hours. When all of them rest, nothing is sent, new pairs do not combine, and only the AI light says why.
 - The game asks the AI about pairs with no recipe. New elements are playable at once, wait for review, and keep a dashed violet outline (ADR 0012).
 - While the AI works, both items pulse. When it cannot answer, they only get an amber border for a moment.

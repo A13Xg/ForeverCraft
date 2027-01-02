@@ -8965,5 +8965,54 @@
     "output": "snowman",
     "origin": "authored",
     "reviewed": true
+  },
+  {
+    "id": "r-1391",
+    "inputs": ["earth", "steam"],
+    "output": "mist",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1392",
+    "inputs": ["mist", "mist"],
+    "output": "cloud",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1393",
+    "inputs": ["desert", "glass"],
+    "output": "greenhouse",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1394",
+    "inputs": ["house", "light-bulb"],
+    "output": "porch-light",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1395",
+    "inputs": ["fish", "sea"],
+    "output": "school-of-fish",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1396",
+    "inputs": ["fish", "fish"],
+    "output": "school-of-fish",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1397",
+    "inputs": ["porch-light", "porch-light"],
+    "output": "village",
+    "origin": "generated",
+    "reviewed": false
   }
 ]

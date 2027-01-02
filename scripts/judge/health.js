@@ -2,6 +2,7 @@
 // checked once at startup, for free. What is refused or gone is skipped until the program stops.
 const TIMEOUT_MS = 5000;
 const REST_MS = 6 * 60 * 60 * 1000; // how long a model at its limit is left alone
+const BUSY_MS = 5 * 60 * 1000; // and one that is slow or overloaded
 
 async function get(url, headers) {
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
@@ -32,7 +33,7 @@ async function look({ apiKey, models, modelsUrl, keyUrl, authorize }) {
 
 export function createHealth(providers) {
   const problems = new Map(); // a provider, or provider/model, to why it is skipped
-  const resting = new Map(); // a provider/model at its limit, to when it may be tried again
+  const resting = new Map(); // a provider/model that is left alone for now, to { problem, retryAt, isBusy }
   for (const { name, apiKey, keyName } of providers) {
     if (!apiKey) problems.set(name, `${keyName} is empty`);
   }
@@ -41,20 +42,30 @@ export function createHealth(providers) {
   let isDown = false; // the last question got no answer
   let served = null; // the provider/model that answered last
 
-  // Why a model is skipped, with a null problem when it is not. Only a model at its limit has a `retryAt`.
+  // Why a model is skipped, with a null problem when it is not. Only a resting model has a `retryAt`.
   const judgeModel = (name, model) => {
     const id = `${name}/${model}`;
     const problem = problems.get(name) ?? problems.get(id);
     if (problem) return { problem, retryAt: null };
-    const until = resting.get(id);
-    return until > Date.now()
-      ? { problem: "limit reached", retryAt: until }
-      : { problem: null, retryAt: null };
+    const rest = resting.get(id);
+    return rest?.retryAt > Date.now() ? rest : { problem: null, retryAt: null };
   };
   const order = () =>
     providers.flatMap(({ name, models }) =>
       models.map((model) => ({ name, model: `${name}/${model}`, ...judgeModel(name, model) })),
     );
+  // The models to ask. When only busy ones are left, a slow answer is better than none.
+  const usableIn = (list) => {
+    const free = list.filter(({ problem }) => !problem);
+    return free.length ? free : list.filter(({ isBusy }) => isBusy);
+  };
+  const restFor = (ms, problem, isBusy, { name }, models) => {
+    const retryAt = Date.now() + ms;
+    for (const model of models) {
+      const id = `${name}/${model}`;
+      if (!(resting.get(id)?.retryAt > retryAt)) resting.set(id, { problem, retryAt, isBusy });
+    }
+  };
   // What is skipped and why. A provider with a bad key is named once, and not for each of its models.
   const skipped = (list) => {
     const all = list
@@ -68,7 +79,7 @@ export function createHealth(providers) {
   };
   // True when nobody can be asked, and at least one only because of its limit.
   const isAtLimit = (list = order()) =>
-    list.every(({ problem }) => problem) && list.some(({ retryAt }) => retryAt);
+    usableIn(list).length === 0 && list.some(({ retryAt }) => retryAt);
   const refuseKey = ({ name, keyName }) => problems.set(name, `${keyName} is not valid`);
 
   async function checkAll() {
@@ -101,21 +112,23 @@ export function createHealth(providers) {
     // Resolves to the providers that can be asked, each with the models that can.
     async getUsable() {
       await ready;
+      const usable = new Set(usableIn(order()).map(({ model }) => model));
       return providers
         .map((p) => ({
           ...p,
-          models: p.models.filter((model) => !judgeModel(p.name, model).problem),
+          models: p.models.filter((model) => usable.has(`${p.name}/${model}`)),
         }))
         .filter(({ models }) => models.length);
     },
     refuseKey,
     // Leaves models alone that have no questions or credit left. After that, the next question tries them.
-    rest({ name }, models) {
-      for (const model of models) resting.set(`${name}/${model}`, Date.now() + REST_MS);
-    },
+    rest: (provider, models) => restFor(REST_MS, "limit reached", false, provider, models),
+    // Leaves models alone for a few minutes that were slow or overloaded, so that not every pair waits for them.
+    restBusy: (provider, models) => restFor(BUSY_MS, "slow or overloaded", true, provider, models),
     isAtLimit: () => isAtLimit(),
     setServed(model) {
       [served, isDown] = [model, false];
+      resting.delete(model);
     },
     setDown() {
       isDown = true;
@@ -125,7 +138,7 @@ export function createHealth(providers) {
     // said, because the game shows it.
     getStatus() {
       const list = order();
-      const usable = list.filter(({ problem }) => !problem);
+      const usable = usableIn(list);
       const model = (usable.find((entry) => entry.model === served) ?? usable[0])?.model ?? null;
       // The first choice is the first one with a key. The default list names providers that many do without.
       const withKey = new Set(providers.filter(({ apiKey }) => apiKey).map(({ name }) => name));
