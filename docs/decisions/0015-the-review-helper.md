@@ -10,13 +10,15 @@ More than 1,100 recipes wait for a review. Most are plainly fine, and a few are 
 
 ## Decision
 
-1. **Export and import first.** The admin menu exports waiting recipes as JSON, with the instructions inside, for any AI chat. The filled-in list is checked and shown before anything is saved, and one undo takes all of it back. A model that the server asks by itself can use the same list later (not built).
+1. **Two ways to ask, one way back.** The admin menu exports waiting recipes as JSON, with the instructions inside, for any AI chat. It can also ask one of the models in `JUDGE_FALLBACK` itself. Either way the filled-in list is checked and shown before anything is saved, and one undo takes all of it back.
 2. **Approved and denied are words for a person.** What the helper decides is marked "auto", with a reason of a few words. In the data, `reviewed` is `"auto"` and `why` holds the reason. Such a decision is done: nobody has to confirm it, and a person can overrule it.
 3. **It denies only obvious nonsense or mistakes,** such as Water + Fire = Lava. Dull or far-fetched is left to a person.
 4. **Auto-denied recipes are kept aside** in `auto-denied.json` so that a person can see and restore them. The record does not stop an idea from coming back, and it goes when the pair gets a recipe.
 5. **Code has the last word.** These stay with a person whatever the model says: pairs with more than one idea or a suggestion, a denial that would remove an element, a denial without a reason, and an approval past the soft limit.
 6. **The soft limit is 100 divided by the depth:** none for the starting elements, 100 recipes at depth 1, 50 at depth 2, 10 at depth 10. It only stops the helper. A person can approve more.
 7. **A list is not trusted.** An entry that is missing, double, unknown, not filled in, or that no longer matches the game changes nothing, and is exported again.
+
+8. **The admin picks the model, and only that one is asked.** There is no fallback, so the decisions of one list have one source and no other model costs money. A question holds up to 50 recipes. When one fails or is stopped, the answers before it are kept. These questions do not count for `JUDGE_DAILY_LIMIT`, because each one is started by hand.
 
 ## Consequences
 

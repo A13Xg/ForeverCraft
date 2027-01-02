@@ -7,16 +7,13 @@ const MAX_TOKENS = 8000; // includes thinking. Free models think long, and a cut
 
 // Providers disagree on the name of the token limit, so `maxTokensField` holds it.
 // `maxModels` means that it takes a list of models and moves on by itself.
-export function buildRequest(
-  content,
-  inputs,
-  notes,
+export function buildTextRequest(
+  { system, question, schema, maxTokens = MAX_TOKENS },
   { models, effort, maxTokensField, maxModels },
 ) {
-  const { system, question } = buildPrompt(content, inputs, notes);
   return {
     ...(maxModels ? { models } : { model: models[0] }),
-    [maxTokensField]: MAX_TOKENS,
+    [maxTokensField]: maxTokens,
     reasoning_effort: effort,
     messages: [
       { role: "system", content: system },
@@ -24,10 +21,16 @@ export function buildRequest(
     ],
     response_format: {
       type: "json_schema",
-      json_schema: { name: "judgement", strict: true, schema: answerSchema(content.items) },
+      json_schema: { name: "judgement", strict: true, schema },
     },
   };
 }
+
+export const buildRequest = (content, inputs, notes, settings) =>
+  buildTextRequest(
+    { ...buildPrompt(content, inputs, notes), schema: answerSchema(content.items) },
+    settings,
+  );
 
 // OpenRouter can report an error inside a successful response, also on the choice itself.
 export function parseResponse({ error, choices }) {

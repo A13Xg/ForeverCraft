@@ -448,7 +448,7 @@ test("QS-5 a normal server has no review menu, even with the code", async ({ pag
 });
 
 // Opens a game served in admin mode from a copy of the data, with a known queue of three elements.
-async function withAdmin(page, run, { isUnlocked = true, clashes = [] } = {}) {
+async function withAdmin(page, run, { isUnlocked = true, clashes = [], health } = {}) {
   const dataDir = mkdtempSync(join(tmpdir(), "forevercraft-"));
   const read = (kind) => JSON.parse(readFileSync(join(dataDir, `${kind}/starter.json`), "utf8"));
   cpSync("src/data", dataDir, { recursive: true });
@@ -474,7 +474,7 @@ async function withAdmin(page, run, { isUnlocked = true, clashes = [] } = {}) {
   writeFileSync(join(dataDir, "review/clashes.json"), JSON.stringify(clashes));
   writeFileSync(join(dataDir, "review/suggestions.json"), "{}");
   if (isUnlocked) await page.addInitScript(() => localStorage.setItem("fc.admin", "true"));
-  const server = await startProxy({ admin: true, dataDir });
+  const server = await startProxy({ admin: true, dataDir, health, log: () => {} });
   try {
     await page.goto(`http://localhost:${server.address().port}/proxy/3000/`);
     await expect(page.locator("#admin-count")).toHaveText(String(4 + clashes.length));
@@ -549,6 +549,41 @@ test("QS-5 the review helper exports a list, checks the answers, and marks what 
     await page.locator("#helper-dialog").getByRole("button", { name: "Close" }).click();
     await expect(page.locator("#admin-list").getByText("Helper: Iffy")).toHaveCount(2);
   });
+});
+
+test("QS-5 the review helper asks a model itself, and shows the answer before it is saved", async ({
+  page,
+}) => {
+  const replies = [
+    () => Promise.reject(Object.assign(new Error("full"), { status: 429 })),
+    () => ({ recipes: [{ id: "t-0", decision: "approve", reason: "Heat is energy" }] }),
+  ];
+  const api = {
+    buildTextRequest: () => null,
+    send: async () => ({
+      response: await replies.shift()(),
+      usage: { input: 1200, cached: 0, written: 0, output: 30 },
+    }),
+    parseResponse: (response) => response,
+  };
+  const health = { getUsable: async () => [{ name: "openai", models: ["one"], api }] };
+  const run = async ({ read }) => {
+    const message = page.locator("#helper-message");
+    const ask = page.locator("#helper-ask");
+    await page.locator("#helper-button").click();
+    await expect(page.locator("#helper-model")).toHaveValue("openai/one");
+    await ask.click();
+    await expect(message).toHaveText("No answer: it is at its limit, or busy.");
+    await ask.click();
+    await expect(message).toContainText("Got 4 of 4 (1,200 tokens in, 30 out).");
+    await expect(page.locator("#helper-preview summary").first()).toHaveText("Auto-approve: 1");
+    const stateOf = () => read("recipes").find((r) => r.id === "t-0").reviewed;
+    expect(stateOf()).toBe(false);
+    await page.getByRole("button", { name: "Apply to 1 recipe" }).click();
+    await expect(message).toHaveText(/Auto-approved 1/);
+    expect(stateOf()).toBe("auto");
+  };
+  await withAdmin(page, run, { health });
 });
 
 test("QS-5 the auto-workflow shows one element at a time and removes what is unticked", async ({

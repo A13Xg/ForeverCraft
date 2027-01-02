@@ -4,19 +4,27 @@ import { buildPrompt, parseAnswer } from "./prompt.js";
 
 const MAX_TOKENS = 4000; // includes thinking, and caps what one answer can cost
 
-export function buildRequest(content, inputs, notes, { models: [model], effort }) {
-  const { system, question } = buildPrompt(content, inputs, notes);
+export function buildTextRequest(
+  { system, question, schema, maxTokens = MAX_TOKENS },
+  { models: [model], effort },
+) {
   return {
     model,
-    max_tokens: MAX_TOKENS,
+    max_tokens: maxTokens,
     system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: question }],
     output_config: {
       effort,
-      format: { type: "json_schema", schema: answerSchema(content.items) },
+      format: { type: "json_schema", schema },
     },
   };
 }
+
+export const buildRequest = (content, inputs, notes, settings) =>
+  buildTextRequest(
+    { ...buildPrompt(content, inputs, notes), schema: answerSchema(content.items) },
+    settings,
+  );
 
 // Reads the answer out of a response. A refusal, a cut-off, or a broken format is an error, never "nothing".
 export function parseResponse({ stop_reason: stop, content }) {

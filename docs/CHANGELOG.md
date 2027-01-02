@@ -19,7 +19,7 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - Ten more items and twelve more recipes, for 17 and 15 in total (P1.4).
 - Dock search and sort, Discoveries dialog, click to place, put away, Clear, Recentre, New game, and completion banner (P1.5).
 - Normal and Hardcore modes, chosen in New game (P1.6, ADR 0007). Base elements are now unlimited.
-- Tests: 67 core, 4 save, 12 server, and 43 browser tests, which run through a proxy path.
+- Tests: 68 core, 4 save, 13 server, and 44 browser tests, which run through a proxy path.
 - Content batch 3: 156 more items and 322 more recipes, for 173 and 337 in total.
 - The dock is a drawer that opens when you type or click the search box. Escape closes it and clears the filter.
 - Content batch 4: 179 more items and 585 more recipes, for 352 and 922 in total.
@@ -28,7 +28,7 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - Connection lights for the network, the server, and the AI, with details in the info window.
 - The judge is no longer pushed to find something: an existing element wins unless a new one fits clearly better, and a pair that makes nothing is saved as not combining. Code sends back an idea that the judge itself rated weak.
 - A pop-up for each element, with a description and the recipes found for it. Press the (i) on a tile, or a card in Discoveries.
-- A review helper in the admin menu: export recipes for any AI chat, check its answers, and import them. Its decisions are marked auto-approved and auto-denied, with a reason (ADR 0015).
+- A review helper in the admin menu: ask a model, or export recipes for any AI chat, then check the answers and apply them. Its decisions are marked auto-approved and auto-denied, with a reason (ADR 0015).
 - Every idea the judge had for a pair is kept in `src/data/review/ideas.jsonl`, next to the one it picked (ADR 0014).
 - A slow or overloaded model is skipped for five minutes, and paid models get 12 seconds to answer.
 - A model at its limit rests for six hours. When all of them rest, nothing is sent, new pairs do not combine, and only the AI light says why.

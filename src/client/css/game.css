@@ -234,6 +234,7 @@ body {
 
 .helper-row .field {
   width: auto;
+  max-width: 100%;
 }
 
 .helper .helper-input {

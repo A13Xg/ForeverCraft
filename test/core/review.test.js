@@ -2,7 +2,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addBatch, applyReview, emptyReview } from "../../src/core/content.js";
-import { exportReview, parseReview, planReview, recipeLimit } from "../../src/core/review.js";
+import {
+  exportReview,
+  fillReview,
+  parseReview,
+  planReview,
+  recipeLimit,
+  reviewQuestion,
+} from "../../src/core/review.js";
 
 const item = (id, tags = ["thing"]) => ({ id, name: id.toUpperCase(), emoji: "✨", tags });
 const recipe = (id, a, b, output, reviewed = false) => ({ id, inputs: [a, b], output, reviewed });
@@ -40,7 +47,24 @@ test("QS-2 the export holds what waits, and leaves out pairs that are for a pers
     exportReview(held).recipes.map(({ id }) => id),
     ["r-4", "r-5"],
   );
-  assert.equal(exportReview(game, 2).count, 2);
+  assert.equal(exportReview(game, { most: 2 }).count, 2);
+  assert.equal(exportReview(game, { ids: ["r-4", "r-1", "nope"] }).count, 1);
+});
+
+test("QS-2 the decisions of a model that is asked directly are put into the list", () => {
+  const list = exportReview(game);
+  const { question, schema } = reviewQuestion(list);
+  assert.match(question, /^r-2: A \+ B = C$/m);
+  assert.deepEqual(schema.properties.recipes.items.required, ["id", "reason", "decision"]);
+  const say = (id, decision) => ({ id, decision, reason: "Because" });
+  const answer = { recipes: [say("r-2", "approve"), say("r-3", "deny"), say("r-3", "approve")] };
+  const { auto, problems } = planReview(game, fillReview(list, answer));
+  assert.deepEqual(auto.approve, { "r-2": "Because" });
+  assert.deepEqual(auto.deny, {});
+  assert.equal(problems.length, 3, "given twice, or left out");
+  for (const broken of [null, {}, { recipes: [null] }]) {
+    assert.deepEqual(fillReview(list, broken), list);
+  }
 });
 
 test("QS-2 a filled-in list is read with text around it, and refused when it is cut off", () => {

@@ -5,7 +5,8 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createServer, resolveFile, CSP } from "../../scripts/serve.js";
-import { formatJson } from "../../scripts/content-files.js";
+import { formatJson, parseTexts, readTexts } from "../../scripts/content-files.js";
+import { exportReview } from "../../src/core/review.js";
 
 let server;
 let base;
@@ -90,6 +91,54 @@ async function startServer(t, options) {
   });
   return { dataDir, url: `http://127.0.0.1:${own.address().port}` };
 }
+
+test("QS-4 the helper asks the picked model about waiting recipes, and saves nothing", async (t) => {
+  const asked = [];
+  let reply = ({ question }) => {
+    const ids = question.split("\n").map((line) => line.split(":")[0]);
+    return { recipes: ids.map((id) => ({ id, decision: "approve", reason: "Fits" })) };
+  };
+  const api = {
+    buildTextRequest: (question, { models }) => (asked.push(models), question),
+    send: async (request) => ({
+      response: reply(request),
+      usage: { input: 10, cached: 2, written: 0, output: 5 },
+    }),
+    parseResponse: (response) => response,
+  };
+  const health = { getUsable: async () => [{ name: "openai", models: ["one", "two"], api }] };
+  const { dataDir, url } = await startServer(t, { admin: true, health });
+  const file = join(dataDir, "recipes/starter.json");
+  const before = readFileSync(file, "utf8");
+  const ids = exportReview(parseTexts(readTexts(dataDir)), { most: 2 }).recipes.map((r) => r.id);
+  const ask = async (body) => {
+    const res = await review(url, JSON.stringify(body), undefined, "helper");
+    return [res.status, await res.json()];
+  };
+
+  const { models } = await (await fetch(`${url}/admin/helper`)).json();
+  assert.deepEqual(models, ["openai/one", "openai/two"]);
+  const [status, { list, tokens }] = await ask({ model: "openai/two", ids });
+  assert.equal(status, 200);
+  assert.deepEqual(
+    list.recipes.map(({ id, decision }) => [id, decision]),
+    ids.map((id) => [id, "approve"]),
+  );
+  assert.deepEqual([tokens, asked], [{ input: 12, output: 5 }, [["two"]]]);
+
+  assert.equal((await ask({ model: "openai/three", ids }))[0], 400);
+  assert.equal((await ask({ model: "openai/two", ids: ["nope"] }))[0], 400);
+  assert.equal((await ask({ model: "openai/two", ids: Array(51).fill(ids[0]) }))[0], 400);
+  reply = () => {
+    throw Object.assign(new Error("secret detail"), { status: 429 });
+  };
+  assert.deepEqual(await ask({ model: "openai/two", ids }), [
+    502,
+    { error: "it is at its limit, or busy" },
+  ]);
+  assert.equal(readFileSync(file, "utf8"), before);
+  assert.equal((await review(base, "{}", undefined, "helper")).status, 405, "only for the admin");
+});
 
 test("QS-4 the admin server saves decisions and refuses bad requests", async (t) => {
   const { dataDir, url } = await startServer(t, { admin: true });

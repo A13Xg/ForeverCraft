@@ -54,7 +54,7 @@ Items are in `src/data/items/starter.json` and recipes in `src/data/recipes/star
 
 ### Let an AI help with the review
 
-In the review menu, press **Helper**. Download or copy a list of recipes, and give it to any AI chat: the instructions are inside. Paste the answer back and press **Check** to see what it would do. Nothing changes until you press **Apply**, and **Undo** takes it all back. The AI may approve what is clearly right and deny obvious nonsense. The rest stays for you, and you can overrule any of its decisions (ADR 0015).
+In the review menu, press **Helper**. Pick a model and press **Ask**: it uses your keys from `.env`, and shows the tokens it used. Or download or copy a list of recipes, give it to any AI chat (the instructions are inside), paste the answer back, and press **Check**. Both ways show what would happen. Nothing changes until you press **Apply**, and **Undo** takes it all back. The AI may approve what is clearly right and deny obvious nonsense. The rest stays for you, and you can overrule any of its decisions (ADR 0015).
 
 ### The AI judge
 

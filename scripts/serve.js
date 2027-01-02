@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { createReviewer } from "./admin.js";
 import { ENV_FILE } from "./content-files.js";
 import { createHealth } from "./judge/health.js";
+import { createHelper } from "./judge/helper.js";
 import { chooseProviders, createAsk } from "./judge/providers.js";
 import { createJudge } from "./judge/service.js";
 
@@ -57,7 +58,8 @@ export function resolveFile(urlPath, dataDir = DATA) {
   return file;
 }
 
-// `ask` asks the AI about a pair (createAsk). Without it, a pair with no recipe makes nothing.
+// `ask` asks the AI about a pair (createAsk). Without it, a pair with no recipe makes nothing. With
+// `health` the admin menu can also ask one of the models to help with the review.
 export function createServer({
   admin = false,
   dataDir = DATA,
@@ -67,6 +69,7 @@ export function createServer({
   log,
 } = {}) {
   const review = admin ? createReviewer(dataDir) : null;
+  const helper = admin && health ? createHelper({ dataDir, health, log }) : null;
   const judge = ask ? createJudge({ dataDir, ask, health, dailyLimit, log }) : null;
   return createHttpServer(async (req, res) => {
     const headers = { "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff" };
@@ -82,6 +85,9 @@ export function createServer({
     if (req.method === "GET" && req.url === "/admin/status") return sendJson(200, { admin });
     if (req.method === "GET" && req.url === "/judge/status")
       return sendJson(200, judge?.getStatus() ?? { judge: false, state: "off" });
+    if (admin && req.url === "/admin/helper" && ["GET", "POST"].includes(req.method)) {
+      return sendJson(...(helper ? await helper(req) : [200, { models: [] }]));
+    }
     if (judge && req.method === "POST" && req.url === "/judge")
       return sendJson(...(await judge.handle(req)));
     if (admin && req.method === "POST" && ["/admin/review", "/admin/undo"].includes(req.url)) {
