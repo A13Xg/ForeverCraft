@@ -1,4 +1,11 @@
-// Shared tile content (emoji and name) and the pointer-drag helper.
+// Shared helpers: making an element, tile content (emoji and name), and the pointer-drag helper.
+
+export function make(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
 
 export function setTileContent(el, item) {
   const emoji = document.createElement("span");

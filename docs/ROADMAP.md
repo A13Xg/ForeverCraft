@@ -40,7 +40,9 @@ Not started. The order is a proposal until the slice is closed.
 
 1. **Preview deployment** — Cloudflare Pages (ADR 0006). Needs a small copy step, because `/core` and `/data` live outside `src/client`, and a `_headers` file. It lets other people playtest.
 2. **Save export and import** — before asking anyone to invest time in a save.
-3. **Split the content into category files** (ADR 0001), now that there are more than 300 items.
+3. **Paths back from unused ideas** — a command that finds a better pair for the judge's other ideas, with at most one new element in between (ADR 0014). The log is in; the command waits until there are enough ideas in it.
+4. **A review helper that asks a model itself** — the same list and checks as the export (ADR 0015), sent by the server.
+5. **Split the content into category files** (ADR 0001), now that there are more than 300 items.
 
 ---
 

@@ -3,6 +3,7 @@ import { addBatch } from "../../src/core/content.js";
 import { judgePair, lookUp, settle } from "../../src/core/judge.js";
 import { pairKey } from "../../src/core/resolver.js";
 import { formatContent, parseTexts, readTexts, writeTexts } from "../content-files.js";
+import { collectIdeas } from "./ideas.js";
 import { isJson, readBody } from "../request.js";
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -37,7 +38,8 @@ export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = cons
   async function decide(content, inputs) {
     const key = pairKey(inputs);
     const known = lookUp(content, inputs);
-    const answer = known ?? (await judgePair(content, inputs, countedAsk));
+    const ideas = collectIdeas(countedAsk);
+    const answer = known ?? (await judgePair(content, inputs, ideas.ask));
     // The files may have changed while the model was thinking. Nothing below waits, so they cannot now.
     const now = answer === known ? content : read();
     const result = settle(now, inputs, answer);
@@ -46,6 +48,7 @@ export function createJudge({ dataDir, ask, health, dailyLimit = 200, log = cons
     if (kind !== "known") {
       saved = addBatch(now, result.batch).content;
       writeTexts(dataDir, formatContent(saved));
+      ideas.save(dataDir, inputs, result);
       log(`The judge: ${key} = ${output ?? "nothing"} (${kind}). ${reason}`);
     }
     if (output === null) return { kind: "nothing", output, reason };

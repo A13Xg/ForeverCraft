@@ -1,0 +1,9 @@
+[
+  {
+    "id": "r-0665",
+    "inputs": ["eagle", "lion"],
+    "output": "dragon",
+    "origin": "authored",
+    "why": "Classic combination makes a griffin."
+  }
+]

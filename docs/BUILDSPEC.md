@@ -77,6 +77,7 @@ ForeverCraft/
 │   │   ├── modes.js         # depth and the Normal and Hardcore rules
 │   │   ├── content.js       # loading, batches, and review decisions
 │   │   ├── judge.js         # what the AI judge sees, and what its answer does
+│   │   ├── review.js        # the review helper: its list, and the checks on the answers
 │   │   ├── listing.js       # short text views of the content
 │   │   ├── sweep.js         # finds pairs that deserve a recipe
 │   │   └── resolver.js      # pairKey, resolveAuthored
@@ -84,7 +85,7 @@ ForeverCraft/
 │   │   ├── items/starter.json     # split by category when content grows (ADR 0001)
 │   │   ├── recipes/starter.json
 │   │   ├── start.json       # the starting items
-│   │   └── review/          # clashes, no-result, and suggestions (ADR 0010)
+│   │   └── review/          # clashes, no-result, suggestions, auto-denied, and the log of ideas (ADR 0010, 0014, 0015)
 │   └── client/
 │       ├── index.html
 │       ├── main.js
@@ -158,7 +159,7 @@ Rules:
 | `combine(recipeBook, inputIds)`           | `{ output: id } \| null`         |
 | `craft(recipeBook, dock, inputIds, rules)` | `{ ok: true, output, isNew, dock }` or `{ ok: false, reason }` |
 | `loadContent(itemJson, recipeJson)`       | `{ items, book }`, validated |
-| `applyReview(content, { approve, deny, picks, suggest })` | New content, and what was removed |
+| `applyReview(content, { approve, deny, picks, suggest, auto, restore })` | New content, and what was removed |
 | `addBatch(content, batch)`                | New content and a report; throws, adding nothing, on an invalid batch |
 | `listSuggestions(content)`                | Custom words waiting for an answer |
 | `groupClashes(content)`                   | Each clash with its current recipe and the other ideas |
@@ -189,6 +190,8 @@ Rules:
 - **FR-14 Modes** (ADR 0007). **Normal:** every item is unlimited, with no counts. **Hardcore:** depth 0 is unlimited. Everything else is counted, and each craft yields `max(1, 11 − depth)` copies: 10 at depth 1, 9 at depth 2, and 1 from depth 10.
 - **FR-15 Review** (ADR 0009). With `npm run admin`, and after five quick clicks on the logo in the info window and the access code, a menu lists every recipe that has not been reviewed, grouped by item, to approve, deny, or undo. The auto-workflow shows one element at a time, with a ticked box for each recipe. Unticked and denied recipes are removed from the data, with the items that nothing else can make. No record of them is kept. Clashes come first: each shows a pair with its possible results, and only the one that is picked stays. A custom word sets a pair aside for the next sweep, without approving or denying it.
 - **FR-16 Sweep** (ADR 0010). `npm run gaps` suggests free pairs from similar items, and `npm run add` puts a batch of ideas in the review queue.
+- **FR-17 Element pop-up.** The (i) on a workspace tile, or a card in Discoveries, opens an animated pop-up with the element, its description, and two folded lists: the recipes found for it with the number still undiscovered, and what it makes. A recipe counts as found when both inputs are.
+- **FR-18 Review helper** (ADR 0015). The admin menu exports waiting recipes as JSON for an AI to judge, and imports the answers after a check. Its decisions are marked as automatic, and a person can overrule them.
 - **Item metadata:** items may carry optional fields `aliases` (alternative names, used for search and display only) and `introduced` (the build that first created the item). Optional fields do not change the save schema. Readers ignore unknown fields.
 
 ---

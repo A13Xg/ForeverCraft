@@ -7,7 +7,8 @@ import { platform } from "../platform.js";
 import { throwConfetti } from "./confetti.js";
 import { mountDock } from "./dock.js";
 import { mountDiscoveries } from "./discoveries.js";
-import { animate, setTileContent, trackPointer } from "./tile.js";
+import { mountItemInfo } from "./item-info.js";
+import { animate, make, setTileContent, trackPointer } from "./tile.js";
 
 const TILE = 112;
 const HALF = TILE / 2;
@@ -60,7 +61,8 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   }
   const uid = () => `u${nextUid++}`;
 
-  const discoveries = mountDiscoveries({ state, book, items });
+  const showInfo = mountItemInfo({ state, book, items });
+  const discoveries = mountDiscoveries({ state, book, items, showInfo });
   const dock = mountDock({
     state,
     items,
@@ -83,6 +85,19 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     if (partner) placeTile(partner, { x: t.x + PARTNER.x, y: t.y + PARTNER.y });
   }
 
+  // The small (i) on a tile. It must not start a drag or a copy. The keyboard has the same in Discoveries.
+  function createInfoButton(el, id) {
+    const button = make("button", "tile-info", "i");
+    button.type = "button";
+    button.tabIndex = -1;
+    button.title = `About ${name(id)}`;
+    button.addEventListener("click", () => showInfo(id, el));
+    for (const type of ["pointerdown", "dblclick"]) {
+      button.addEventListener(type, (e) => e.stopPropagation());
+    }
+    return button;
+  }
+
   function createBoardTile(t) {
     const el = document.createElement("article");
     el.className = "tile ws-tile";
@@ -92,6 +107,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
     el.dataset.item = t.item;
     el.setAttribute("aria-label", `${name(t.item)} on workspace`);
     setTileContent(el, items.get(t.item));
+    el.append(createInfoButton(el, t.item));
     placeTile(el, t);
     el.addEventListener("pointerdown", (e) => onBoardPointerDown(e, el));
     el.addEventListener("dblclick", () => duplicate(el));
@@ -213,9 +229,7 @@ export function mountGame({ state, book, items, depths, judge, announce, newStat
   // ---------- feedback ----------
 
   function addLabel(el, className, text) {
-    const label = document.createElement("span");
-    label.className = `label ${className}`;
-    label.textContent = text;
+    const label = make("span", `label ${className}`, text);
     el.append(label);
     return label;
   }

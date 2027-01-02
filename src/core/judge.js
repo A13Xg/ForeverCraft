@@ -6,6 +6,7 @@ import { PLAIN_TAGS, likeness } from "./sweep.js";
 
 const MAX_NAME = 30;
 const MAX_TAGS = 3;
+const MAX_DESCRIPTION = 120;
 const MAX_PER_INPUT = 15; // known recipes shown that use one of the inputs, for each input
 const MAX_SIMILAR = 10; // known recipes shown that only use similar items
 const MAX_MADE_BY = 5;
@@ -43,6 +44,7 @@ export function answerSchema(items) {
           name: text,
           also_called: { type: "array", items: text },
           emoji: text,
+          description: text,
           tags: { type: "array", items: { type: "string", enum: allowedTags(items) } },
         }),
         object({ kind: kind("nothing") }),
@@ -107,6 +109,8 @@ function readEmoji(text) {
   return [text.trim(), `${text.trim()}\uFE0F`].find(isOne) ?? null; // models often leave out the last part
 }
 
+const readText = (text) => (typeof text === "string" ? text.trim().replace(/\s+/g, " ") : "");
+
 // Tidies a name the model wrote, or returns "" when it cannot be used.
 function readName(text) {
   if (typeof text !== "string") return "";
@@ -166,6 +170,21 @@ function isGlued(items, inputs, name) {
   return [joined.join(""), joined.reverse().join("")].includes(plain(name));
 }
 
+// Refuses a result that the judge itself rated weak, or any result when all its ideas are weak. A result that
+// is not among its ideas is fine as long as one of them holds.
+function checkFit(content, answer, output, newItems) {
+  const ideas = readIdeas(content, answer);
+  const picked = ideas.filter(
+    ({ name, listed }) => listed === output || newItems.some((item) => isSame(item.name, name)),
+  );
+  const rated = picked.length ? picked : ideas;
+  if (rated.length && rated.every(({ fit }) => fit === "weak")) {
+    throw new BadAnswer(
+      `you rated ${picked.length ? "this idea" : "all your ideas"} weak, and a weak idea is never the answer. Pick one that passes all four tests, or answer with \`nothing\`. Do not rate an idea higher only to keep it`,
+    );
+  }
+}
+
 // Turns an answer into { kind, output, reason, batch }. `output` is an item id, or null for nothing, and
 // `batch` is what addBatch takes, so an answer goes through the same checks and review as any other idea.
 // A new item with the name of an existing one counts as that item. Throws a BadAnswer when it breaks a rule.
@@ -175,6 +194,7 @@ export function readAnswer({ items }, inputs, answer) {
   const pair = [...inputs].sort();
   const makes = (kind, output, newItems = []) => {
     if (pair.includes(output)) throw new BadAnswer(`${output} is one of the two inputs`);
+    checkFit({ items }, answer, output, newItems);
     const batch = { items: newItems, recipes: [{ inputs: pair, output }], origin: "generated" };
     return { kind, output, reason: reason.trim(), batch };
   };
@@ -210,8 +230,24 @@ export function readAnswer({ items }, inputs, answer) {
     emoji,
     tags: tags.slice(0, MAX_TAGS),
     aliases: aliases.slice(0, MAX_ALIASES),
+    description: readText(result.description).slice(0, MAX_DESCRIPTION),
   };
   return makes("new", item.id, [item]);
+}
+
+// The judge's ideas as they are kept in the log: { name, listed, fit, link }. `listed` is the element it is, or
+// null. Models sometimes name an id that does not exist, so it is looked up here.
+export function readIdeas({ items }, answer) {
+  const ideas = Array.isArray(answer?.ideas) ? answer.ideas : [];
+  return ideas
+    .map((idea) => ({ name: readText(idea?.name), id: readText(idea?.listed), idea }))
+    .filter(({ name }) => name)
+    .map(({ name, id, idea }) => ({
+      name,
+      listed: (sameName(items, name) ?? (id ? sameName(items, id) : null))?.id ?? null,
+      fit: readText(idea.fit),
+      link: readText(idea.link),
+    }));
 }
 
 // What the game already knows about a pair: { kind: "known", output }, with null for a pair marked as

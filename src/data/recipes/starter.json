@@ -837,224 +837,255 @@
     "inputs": ["hourglass", "lizard"],
     "output": "dinosaur",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "id": "r-0148",
     "inputs": ["egg", "hourglass"],
     "output": "dinosaur",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Ancient egg interpretation is plausible."
   },
   {
     "id": "r-0149",
     "inputs": ["lizard", "lizard"],
     "output": "dinosaur",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Combining reptiles suggests larger reptile."
   },
   {
     "id": "r-0150",
     "inputs": ["fire", "lizard"],
     "output": "dragon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Iconic fire-breathing reptile."
   },
   {
     "id": "r-0151",
     "inputs": ["lizard", "volcano"],
     "output": "dragon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Reptile combined with volcanic fire."
   },
   {
     "id": "r-0152",
     "inputs": ["dinosaur", "fire"],
     "output": "dragon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Giant fire-breathing reptile."
   },
   {
     "id": "r-0153",
     "inputs": ["human", "plant"],
     "output": "farmer",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Person cultivating plants."
   },
   {
     "id": "r-0154",
     "inputs": ["human", "land"],
     "output": "farmer",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Person working the land."
   },
   {
     "id": "r-0155",
     "inputs": ["farmer", "plant"],
     "output": "wheat",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Common agricultural crop."
   },
   {
     "id": "r-0156",
     "inputs": ["farmer", "land"],
     "output": "wheat",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Farmer grows wheat fields."
   },
   {
     "id": "r-0157",
     "inputs": ["fire", "wheat"],
     "output": "bread",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Heat bakes wheat-based bread."
   },
   {
     "id": "r-0158",
     "inputs": ["bird", "farmer"],
     "output": "chicken",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Common domesticated farm bird."
   },
   {
     "id": "r-0159",
     "inputs": ["bird", "house"],
     "output": "chicken",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Domesticated bird or chicken coop."
   },
   {
     "id": "r-0160",
     "inputs": ["animal", "farmer"],
     "output": "cow",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Iconic livestock animal."
   },
   {
     "id": "r-0161",
     "inputs": ["animal", "mud"],
     "output": "pig",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Pigs famously wallow in mud."
   },
   {
     "id": "r-0162",
     "inputs": ["cow", "human"],
     "output": "milk",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Humans milk cows."
   },
   {
     "id": "r-0163",
     "inputs": ["cow", "farmer"],
     "output": "milk",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Farmer milks a cow."
   },
   {
     "id": "r-0164",
     "inputs": ["milk", "sun"],
     "output": "cheese",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Warmth suggests fermentation or curdling."
   },
   {
     "id": "r-0165",
     "inputs": ["milk", "salt"],
     "output": "cheese",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Common cheesemaking ingredients."
   },
   {
     "id": "r-0166",
     "inputs": ["fire", "milk"],
     "output": "cheese",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Heating is involved in cheesemaking."
   },
   {
     "id": "r-0167",
     "inputs": ["fire", "pig"],
     "output": "bacon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Cooking pork produces bacon."
   },
   {
     "id": "r-0168",
     "inputs": ["pig", "salt"],
     "output": "bacon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Salt-cured pork."
   },
   {
     "id": "r-0169",
     "inputs": ["egg", "fire"],
     "output": "fried-egg",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Heat cooks an egg."
   },
   {
     "id": "r-0170",
     "inputs": ["egg", "sun"],
     "output": "fried-egg",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Classic sidewalk egg-frying joke."
   },
   {
     "id": "r-0171",
     "inputs": ["egg", "wheat"],
     "output": "cake",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Essential cake ingredients."
   },
   {
     "id": "r-0172",
     "inputs": ["milk", "wheat"],
     "output": "cake",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Common cake ingredients."
   },
   {
     "id": "r-0173",
     "inputs": ["bread", "honey"],
     "output": "cake",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Sweetened bread resembles cake."
   },
   {
     "id": "r-0174",
     "inputs": ["apple", "wheat"],
     "output": "pie",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Apple filling and flour crust."
   },
   {
     "id": "r-0175",
     "inputs": ["apple", "bread"],
     "output": "pie",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Fruit combined with baked dough."
   },
   {
     "id": "r-0176",
     "inputs": ["apple", "fire"],
     "output": "pie",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Cooked apple suggests pie filling."
   },
   {
     "id": "r-0177",
     "inputs": ["bread", "cheese"],
     "output": "sandwich",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Classic cheese sandwich."
   },
   {
     "id": "r-0178",
     "inputs": ["bacon", "bread"],
     "output": "sandwich",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Classic bacon sandwich."
   },
   {
     "id": "r-0179",
@@ -4249,18 +4280,12 @@
     "reviewed": true
   },
   {
-    "id": "r-0665",
-    "inputs": ["eagle", "lion"],
-    "output": "dragon",
-    "origin": "authored",
-    "reviewed": false
-  },
-  {
     "id": "r-0666",
     "inputs": ["dragon", "egg"],
     "output": "dinosaur",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Expected a baby dragon instead."
   },
   {
     "id": "r-0667",
@@ -4344,7 +4369,8 @@
     "inputs": ["tractor", "wheat"],
     "output": "bread",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Harvesting indirectly leads to bread."
   },
   {
     "id": "r-0683",
@@ -4477,7 +4503,8 @@
     "inputs": ["ice-cream", "sun"],
     "output": "milk",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Sun melts frozen dairy."
   },
   {
     "id": "r-0705",
@@ -4526,7 +4553,8 @@
     "inputs": ["coconut", "tool"],
     "output": "milk",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Tools help extract coconut milk."
   },
   {
     "id": "r-0713",
@@ -4568,14 +4596,16 @@
     "inputs": ["bird", "magic-wand"],
     "output": "dragon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Plausible magical flying creature transformation."
   },
   {
     "id": "r-0720",
     "inputs": ["lizard", "wizard"],
     "output": "dragon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Magically transformed reptile."
   },
   {
     "id": "r-0721",
@@ -6122,14 +6152,16 @@
     "inputs": ["cookie", "wheat"],
     "output": "cake",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Related flour-based baked desserts."
   },
   {
     "id": "r-0967",
     "inputs": ["strawberry", "wheat"],
     "output": "pie",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Strawberry filling and flour crust."
   },
   {
     "id": "r-0968",
@@ -6332,7 +6364,8 @@
     "inputs": ["farm", "water"],
     "output": "wheat",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Irrigation grows crops."
   },
   {
     "id": "r-0997",
@@ -6346,7 +6379,8 @@
     "inputs": ["animal", "farm"],
     "output": "cow",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Classic farm animal."
   },
   {
     "id": "r-0999",
@@ -6423,7 +6457,8 @@
     "inputs": ["goat", "milk"],
     "output": "cheese",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Well-known goat cheese."
   },
   {
     "id": "r-1010",
@@ -7088,7 +7123,8 @@
     "inputs": ["mill", "wheat"],
     "output": "bread",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Milling produces flour, not bread."
   },
   {
     "id": "r-1105",
@@ -7291,7 +7327,8 @@
     "inputs": ["bacteria", "milk"],
     "output": "cheese",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Bacterial cultures produce cheese."
   },
   {
     "id": "r-1134",
@@ -7648,7 +7685,8 @@
     "inputs": ["tiger", "volcano"],
     "output": "dragon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Fiery beast, but weak reptilian link."
   },
   {
     "id": "r-1202",
@@ -7725,7 +7763,8 @@
     "inputs": ["lizard", "swan"],
     "output": "dinosaur",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Reptile and bird evolutionary association."
   },
   {
     "id": "r-1213",
@@ -8250,7 +8289,8 @@
     "inputs": ["alien", "art"],
     "output": "wheat",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": "auto",
+    "why": "Humorous reference to crop circles."
   },
   {
     "id": "r-1290",
@@ -8341,7 +8381,8 @@
     "inputs": ["pig", "santa"],
     "output": "bacon",
     "origin": "authored",
-    "reviewed": false
+    "reviewed": false,
+    "why": "Possible Christmas ham association."
   },
   {
     "id": "r-1303",
@@ -9012,6 +9053,13 @@
     "id": "r-1397",
     "inputs": ["porch-light", "porch-light"],
     "output": "village",
+    "origin": "generated",
+    "reviewed": false
+  },
+  {
+    "id": "r-1398",
+    "inputs": ["air", "stone"],
+    "output": "sand",
     "origin": "generated",
     "reviewed": false
   }

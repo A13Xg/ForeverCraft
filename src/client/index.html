@@ -120,6 +120,25 @@
       <ul id="discoveries-list" class="cards"></ul>
     </dialog>
 
+    <dialog id="item-dialog" class="dialog item" aria-labelledby="item-name">
+      <span id="item-emoji" class="item-emoji" aria-hidden="true"></span>
+      <h2 id="item-name"></h2>
+      <p id="item-tags" class="hint"></p>
+      <p id="item-description" class="item-description"></p>
+      <p id="item-origin" class="item-origin" hidden>✨ Thought up by the AI</p>
+      <details id="item-makers" class="fold">
+        <summary id="item-makers-summary"></summary>
+        <ul id="item-makers-list" class="fold-body" tabindex="0"></ul>
+      </details>
+      <details id="item-uses" class="fold">
+        <summary id="item-uses-summary"></summary>
+        <ul id="item-uses-list" class="fold-body" tabindex="0"></ul>
+      </details>
+      <form method="dialog" class="dialog-actions">
+        <button class="button button-primary" type="submit" autofocus>Close</button>
+      </form>
+    </dialog>
+
     <dialog id="info-dialog" class="dialog" aria-label="About ForeverCraft">
       <button id="info-logo" class="logo" type="button">
         <span class="logo-mark" aria-hidden="true">✨</span>
@@ -182,6 +201,7 @@
         <button id="admin-flow-button" class="button button-primary" type="button">
           ▶ Auto-workflow
         </button>
+        <button id="helper-button" class="button" type="button">Helper</button>
         <button id="admin-undo" class="button" type="button">Undo</button>
         <button class="button" type="submit">Close</button>
       </form>
@@ -197,9 +217,62 @@
         aria-label="Current element"
         hidden
       ></section>
-      <ul id="admin-list" class="cards cards-review"></ul>
+      <ul id="admin-list" class="review-list"></ul>
       <datalist id="admin-names"></datalist>
       <p id="admin-message" class="hint review-message"></p>
+    </dialog>
+
+    <dialog id="helper-dialog" class="dialog dialog-wide" aria-labelledby="helper-title">
+      <form method="dialog" class="dialog-head">
+        <h2 id="helper-title">Review helper</h2>
+        <button class="button" type="submit">Close</button>
+      </form>
+      <div class="helper">
+        <section>
+          <h3>1. Export</h3>
+          <p class="hint">
+            Give the list to any AI chat. The instructions for it are inside. Start with 50 and
+            check the answers before you do more.
+          </p>
+          <div class="helper-row">
+            <select id="helper-amount" class="field" aria-label="How many recipes">
+              <option value="50">Next 50</option>
+              <option value="100">Next 100</option>
+              <option value="250">Next 250</option>
+              <option value="">All</option>
+            </select>
+            <button id="helper-download" class="button" type="button">Download</button>
+            <button id="helper-copy" class="button" type="button">Copy</button>
+          </div>
+        </section>
+        <section>
+          <h3>2. Import</h3>
+          <textarea
+            id="helper-input"
+            class="field helper-input"
+            aria-label="The filled-in list"
+            placeholder="Paste the filled-in list here, or choose a file"
+            spellcheck="false"
+          ></textarea>
+          <div class="helper-row">
+            <input id="helper-files" type="file" accept=".json,.txt" aria-label="Choose a file" />
+            <button id="helper-check" class="button button-primary" type="button">Check</button>
+          </div>
+          <div id="helper-preview"></div>
+        </section>
+        <section>
+          <h3>3. What the helper decided</h3>
+          <details id="helper-approved" class="fold">
+            <summary>Auto-approved: <span id="helper-approved-count"></span></summary>
+            <ul id="helper-approved-list" class="fold-body"></ul>
+          </details>
+          <details id="helper-denied" class="fold">
+            <summary>Auto-denied: <span id="helper-denied-count"></span></summary>
+            <ul id="helper-denied-list" class="fold-body"></ul>
+          </details>
+        </section>
+      </div>
+      <p id="helper-message" class="hint" role="status"></p>
     </dialog>
 
     <dialog id="new-game-dialog" class="dialog" aria-labelledby="new-game-title">

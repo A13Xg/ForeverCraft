@@ -101,12 +101,39 @@ test("QS-2 an answer that breaks a rule is refused", () => {
   for (const a of bad) assert.throws(() => readAnswer(game, pair, a), Error, JSON.stringify(a));
 });
 
+test("QS-2 an idea that the judge itself rates weak never wins", async () => {
+  const idea = (name, fit, listed = "") => ({ name, listed, fit, link: "Because." });
+  const withIdeas = (result, ...ideas) => ({ ...answer(result), ideas });
+  const fire = { kind: "existing", id: "fire" };
+  const weak = [
+    withIdeas(volcano, idea("Volcanoes", "weak"), idea("Fire", "strong", "fire")),
+    withIdeas(fire, idea("Flame", "weak", "fire"), idea("Volcano", "fair")),
+    withIdeas(volcano, idea("Fire", "weak", "fire")), // not among the ideas, and none of them holds
+  ];
+  for (const a of weak) assert.throws(() => readAnswer(game, pair, a), /weak/);
+  const fine = [
+    withIdeas(volcano, idea("Volcano", "fair"), idea("Fire", "weak", "fire")),
+    withIdeas(volcano, idea("Fire", "fair", "fire")),
+    withIdeas({ kind: "nothing" }, idea("Volcano", "weak")),
+  ];
+  for (const a of fine) assert.doesNotThrow(() => readAnswer(game, pair, a));
+
+  const seen = [];
+  const replies = [weak[0], fine[2]];
+  const ask = async (content, inputs, notes) => (seen.push(notes.at(-1)?.note), replies.shift());
+  assert.equal((await judgePair(game, pair, ask)).kind, "nothing");
+  assert.match(seen[1], /rated this idea weak/);
+  const stubborn = judgePair(game, pair, async () => weak[0]);
+  await assert.rejects(stubborn, /weak/, "nothing is saved when it insists");
+});
+
 test("QS-2 a new item is tidied before it is added", () => {
   const messy = {
     ...volcano,
     name: "  snow  piñata ",
     emoji: "❄", // without its last part, as models often write it
     tags: ["hot", "made-up", "hot"],
+    description: " Cold\n and  sweet. ",
     also_called: ["Snow Pinatas", "Ice Piñata", "ice pinata", "??"],
   };
   const [made] = readAnswer(game, pair, answer(messy)).batch.items;
@@ -116,6 +143,7 @@ test("QS-2 a new item is tidied before it is added", () => {
     emoji: "❄️",
     tags: ["hot"],
     aliases: ["Ice Pinata"],
+    description: "Cold and sweet.",
   });
 });
 

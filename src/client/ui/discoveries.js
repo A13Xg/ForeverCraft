@@ -1,7 +1,7 @@
 // The Discoveries dialog: every item, with recipes for the ones already found.
-import { setTileContent } from "./tile.js";
+import { make, setTileContent } from "./tile.js";
 
-export function mountDiscoveries({ state, book, items }) {
+export function mountDiscoveries({ state, book, items, showInfo }) {
   const button = document.getElementById("discoveries-button");
   const count = document.getElementById("discoveries-count");
   const dialog = document.getElementById("discoveries-dialog");
@@ -35,6 +35,12 @@ export function mountDiscoveries({ state, book, items }) {
       line.textContent = text;
       card.append(line);
     }
+    card.classList.add("is-found");
+    const open = make("button", "card-open"); // covers the card
+    open.type = "button";
+    open.setAttribute("aria-label", `About ${item.name}`);
+    open.addEventListener("click", () => showInfo(item.id, card));
+    card.append(open);
     return card;
   }
 

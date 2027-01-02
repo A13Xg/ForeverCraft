@@ -52,6 +52,10 @@ npm test
 
 Items are in `src/data/items/starter.json` and recipes in `src/data/recipes/starter.json`. Recipe inputs must be in alphabetical order. The game checks the data when it loads, and `npm run test:core` checks that every item can still be found.
 
+### Let an AI help with the review
+
+In the review menu, press **Helper**. Download or copy a list of recipes, and give it to any AI chat: the instructions are inside. Paste the answer back and press **Check** to see what it would do. Nothing changes until you press **Apply**, and **Undo** takes it all back. The AI may approve what is clearly right and deny obvious nonsense. The rest stays for you, and you can overrule any of its decisions (ADR 0015).
+
 ### The AI judge
 
 The judge decides what a pair with no recipe makes. Combine such a pair in the game, and both tiles show "Combining…", "Mixing…", and so on until the answer comes. A new element gets confetti and keeps a dashed violet outline. It can be played with at once, and waits in the review menu like any other idea. If the judge finds an element that exists already, the pair becomes a new recipe for it.

@@ -161,6 +161,34 @@ test("QS-4 the judge saves what it finds, and asks once for one pair", async (t)
   assert.equal(asked, 1);
 });
 
+test("QS-4 every idea for a pair is logged, with the one that was picked", async (t) => {
+  const idea = (name, listed, fit) => ({ name, listed, fit, link: `${name}.` });
+  const ask = async (content, inputs, notes, onServed) => {
+    onServed("openai/one");
+    const ideas = [idea("Fire", "fire", "strong"), idea("Zorb", "no-such-id", "strong"), null];
+    return { ideas, reason: "Because.", result: { kind: "existing", id: "fire" } };
+  };
+  const { dataDir, url } = await startServer(t, { ask, log: () => {} });
+  const file = join(dataDir, "review/ideas.jsonl");
+  rmSync(file, { force: true });
+  for (let i = 0; i < 2; i++) await post(url, PAIR); // the second time it is known, so nothing is added
+  const lines = readFileSync(file, "utf8").trim().split("\n").map(JSON.parse);
+  assert.equal(lines.length, 1);
+  const { at, ...entry } = lines[0];
+  assert.ok(Date.parse(at));
+  assert.deepEqual(entry, {
+    inputs: [...PAIR].sort(),
+    kind: "existing",
+    output: "fire",
+    reason: "Because.",
+    model: "openai/one",
+    ideas: [
+      { name: "Fire", listed: "fire", fit: "strong", link: "Fire." },
+      { name: "Zorb", listed: null, fit: "strong", link: "Zorb." },
+    ],
+  });
+});
+
 test("QS-4 a pair that makes nothing is saved as such, and trouble stays in the log", async (t) => {
   const logged = [];
   let reply = async () => ({ reason: "No link.", result: { kind: "nothing" } });

@@ -3,14 +3,8 @@
 // It needs a server started with `npm run admin`, and the code from the info window (info.js).
 import { applyReview, groupClashes, isPending, listSuggestions } from "../core/content.js";
 import { pairKey } from "../core/resolver.js";
-import { setTileContent } from "./tile.js";
-
-function make(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
+import { mountHelper } from "./helper.js";
+import { make, setTileContent } from "./tile.js";
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -32,11 +26,12 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
 
   const getReview = (file, empty) =>
     fetch(`./data/review/${file}.json`).then((res) => (res.ok ? res.json() : empty));
-  const [clashes, suggestions] = await Promise.all([
+  const [clashes, suggestions, denied] = await Promise.all([
     getReview("clashes", []),
     getReview("suggestions", {}),
+    getReview("auto-denied", []),
   ]);
-  let content = { items: itemJson, recipes: recipeJson, clashes, suggestions };
+  let content = { items: itemJson, recipes: recipeJson, clashes, suggestions, denied };
   let isFlow = false;
   let position = 0; // which queued element is current
   let busy = false;
@@ -121,12 +116,13 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
         onChange?.();
       });
       label.append(box, ...createLabel(recipe));
+      if (recipe.why) label.append(make("span", "review-kind", `Helper: ${recipe.why}`));
       picks.append(label);
     }
     return picks;
   }
 
-  function createActions(id, className) {
+  function createActions(id, className = "review-actions") {
     const actions = make("div", className);
     for (const [isApprove, text] of [
       [false, "Deny"],
@@ -207,52 +203,73 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
           ),
         );
 
+  // In the list the field for a suggestion is out of the way until it is asked for.
+  function createSuggest(entry) {
+    const form = customFor(entry);
+    form.hidden = true;
+    const open = make("button", "button button-quiet", "Suggest…");
+    open.type = "button";
+    open.setAttribute("aria-expanded", "false");
+    open.addEventListener("click", () => {
+      form.hidden = !form.hidden;
+      open.setAttribute("aria-expanded", String(!form.hidden));
+      if (!form.hidden) form.querySelector(".field").focus();
+    });
+    return { open, form };
+  }
+
   // A suggestion that no sweep has answered yet.
   function createWaitingCard({ key, inputs, now, word }) {
-    const card = make("li", "card review-waiting");
+    const card = make("li", "review-waiting");
     const title = pairName({ inputs });
-    const back = make("button", "button", "Take back");
+    const back = make("button", "button button-quiet", "Take back");
     back.type = "button";
     back.setAttribute("aria-label", `Take back the suggestion for ${title}`);
     back.addEventListener("click", () =>
       commit({ suggest: { [key]: null } }, key, title, () => `${title} is back in the queue.`),
     );
-    card.append(
+    const subject = make("div", "review-subject");
+    subject.append(
       make("span", "name", title),
       make("span", "review-kind", `Makes ${name(now)} now`),
-      make("span", "waiting-word", word),
-      make("span", "review-kind", "Waiting for the next sweep"),
-      back,
     );
+    const idea = make("div");
+    idea.append(
+      make("span", "waiting-word", word),
+      make("span", "review-kind", " waiting for the next sweep"),
+    );
+    card.append(subject, idea, back);
     return card;
   }
 
   function createCard(entry) {
     if (!entry.clash) return createElementCard(entry);
-    const card = make("li", "card review review-clash");
+    const card = make("li", "review");
     card.tabIndex = -1;
-    card.dataset.key = entry.key;
-    card.append(
-      make("span", "name", `${pairName(entry.clash)} makes…`),
-      make("span", "review-kind", "Pick one"),
-      createChoices(entry.clash),
-      customFor(entry),
-      createNeither(entry.clash),
+    const subject = make("div", "review-subject");
+    subject.append(
+      make("span", "name", pairName(entry.clash)),
+      make("span", "review-kind", "Pick one result"),
     );
+    const { open, form } = createSuggest(entry);
+    const actions = make("div", "review-actions");
+    actions.append(open, createNeither(entry.clash));
+    card.append(subject, createChoices(entry.clash), actions, form);
     return card;
   }
 
-  function createElementCard({ key, id, pending }) {
-    const card = make("li", "card review");
+  function createElementCard(entry) {
+    const { id, pending } = entry;
+    const card = make("li", "review");
     card.tabIndex = -1;
-    card.dataset.key = key;
-    setTileContent(card, itemOf(id));
-    card.append(
-      make("span", "review-kind", kindOf(id)),
-      createPicks(pending, null, (r) => [r.inputs.map(name).join(" + ")]),
-      customFor({ id, pending }),
-      createActions(id, "review-actions"),
-    );
+    const subject = make("div", "review-subject has-emoji");
+    setTileContent(subject, itemOf(id));
+    subject.append(make("span", "review-kind", kindOf(id)));
+    const { open, form } = createSuggest(entry);
+    const actions = createActions(id);
+    actions.prepend(open);
+    const picks = createPicks(pending, null, (r) => [make("span", "", pairName(r))]);
+    card.append(subject, picks, actions, form);
     return card;
   }
 
@@ -350,21 +367,23 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
   // ---------- actions ----------
 
   // Saves a decision, then shows the next thing to review. describe gets what else was removed.
+  // Resolves to true when it is saved.
   async function commit(plan, key, title, describe) {
     const at = queue().findIndex((entry) => entry.key === key);
-    if (busy) return;
+    if (busy) return false;
     busy = true;
     const isSaved = await post("./admin/review", plan);
     busy = false;
-    if (!isSaved) return;
+    if (!isSaved) return false;
     const { removed, ...next } = applyReview(content, plan);
     history.push({ content, key, title });
     content = next;
-    if (removed.recipes.length) changed = true;
+    if (removed.recipes.length || plan.restore) changed = true;
     if (at >= 0) position = at;
     render();
     focusCurrent();
     say(describe(removed.items));
+    return true;
   }
 
   const andRemoved = (items) => (items.length ? ` Also removed: ${listNames(items)}.` : "");
@@ -455,7 +474,10 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
     if (key === "z") return void undo();
     if (key === "s") {
       const field = (isFlow ? flow : e.target.closest(".review"))?.querySelector(".custom .field");
-      if (field) e.preventDefault();
+      if (field) {
+        e.preventDefault();
+        field.form.hidden = false;
+      }
       return field?.focus();
     }
     const card = e.target.closest(".review");
@@ -478,6 +500,11 @@ export async function mountAdmin({ itemJson, recipeJson, announce }) {
   // The board and dock were built from the old data, so load the game again.
   dialog.addEventListener("close", () => {
     if (changed) location.reload();
+  });
+
+  mountHelper({
+    getContent: () => content,
+    commit: (plan, title, describe) => commit(plan, null, title, describe),
   });
 
   render();

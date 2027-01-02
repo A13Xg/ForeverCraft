@@ -17,6 +17,7 @@ import {
 } from "./content-files.js";
 import { buildPrompt } from "./judge/prompt.js";
 import { createHealth } from "./judge/health.js";
+import { collectIdeas } from "./judge/ideas.js";
 import { chooseProviders, createAsk } from "./judge/providers.js";
 
 const readContent = () => parseTexts(readTexts(DATA_DIR));
@@ -56,13 +57,11 @@ async function run() {
   const health = createHealth(providers);
   await health.check();
   if (health.getStatus().state !== "ready") console.log(health.describe());
-  const ask = createAsk(providers, {
-    health,
-    onUsage: showUsage,
-    onFallback: showFallback,
-  });
+  const ideas = collectIdeas(
+    createAsk(providers, { health, onUsage: showUsage, onFallback: showFallback }),
+  );
   const onNote = (note) => console.log(`\nLooking again. ${note}\n`);
-  const answer = await judgePair(readContent(), inputs, ask, { onNote });
+  const answer = await judgePair(readContent(), inputs, ideas.ask, { onNote });
   // Read again: the files may have changed while the model was answering.
   const result = settle(readContent(), inputs, answer);
   const { kind, output, reason, batch } = result;
@@ -72,6 +71,7 @@ async function run() {
   if (batch?.items?.length) console.log(JSON.stringify(batch.items[0]));
   if (!values.save || !batch) return;
   writeTexts(DATA_DIR, formatContent(addBatch(readContent(), batch).content));
+  ideas.save(DATA_DIR, inputs, result);
   console.log(output ? "Saved. It waits for review." : "Saved as a pair that makes nothing.");
 }
 

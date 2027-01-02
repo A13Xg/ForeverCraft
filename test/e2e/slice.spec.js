@@ -181,6 +181,34 @@ test("QS-5 discoveries show found recipes and hide the rest", async ({ page }) =
   await expect(page.locator(".card.is-unknown")).toHaveCount(ALL.length - 3);
 });
 
+test("QS-5 a pop-up shows an element, its description, and the recipes found for it", async ({
+  page,
+}) => {
+  await seedSave(page, { inventory: { earth: 1, fire: 1, water: 1, air: 1, dust: 1 } });
+  await page.goto("./");
+  await dragToPoint(page, dockTile(page, "Dust"), 500, 230);
+  await boardTile(page, "Dust").hover();
+  await boardTile(page, "Dust").getByTitle("About Dust").click();
+  const dialog = page.locator("#item-dialog");
+  await expect(dialog.getByRole("heading")).toHaveText("Dust");
+  await expect(page.locator("#item-description")).not.toBeEmpty();
+  const makers = page.locator("#item-makers-list");
+  await expect(makers).toBeHidden(); // folded at first
+  await page.locator("#item-makers-summary").click();
+  await expect(makers.locator("li").first()).toHaveText(
+    /^[1-9]\d* found, [1-9]\d* still undiscovered$/,
+  );
+  await expect(makers).toContainText("Air + Earth");
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(page.locator(".ws-tile"), "the button does not copy the tile").toHaveCount(1);
+
+  await page.locator("#discoveries-button").click();
+  await page.getByRole("button", { name: "About Fire" }).click();
+  await expect(dialog.getByRole("heading")).toHaveText("Fire");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#discoveries-dialog")).toBeVisible();
+});
+
 test("QS-5 a hardcore craft without enough copies says what is missing", async ({ page }) => {
   await seedSave(page, {
     mode: "hardcore",
@@ -477,6 +505,49 @@ test("QS-5 the review list approves, denies, and undoes, and saves to the data",
     await page.keyboard.press("z");
     await expect(message).toHaveText("Sky is back in the queue.");
     expect([has("items", "sky"), has("items", "sun"), has("recipes", "t-3")]).not.toContain(false);
+  });
+});
+
+test("QS-5 the review helper exports a list, checks the answers, and marks what it decided", async ({
+  page,
+}) => {
+  await withAdmin(page, async ({ has, read }) => {
+    await page.locator("#helper-button").click();
+    const download = page.waitForEvent("download");
+    await page.locator("#helper-download").click();
+    const list = JSON.parse(readFileSync(await (await download).path(), "utf8"));
+    expect(list.count).toBe(4);
+    const answers = { "t-0": ["approve", "Heat is energy"], "t-2": ["deny", "No link"] };
+    for (const r of list.recipes) [r.decision, r.reason] = answers[r.id] ?? ["unsure", "Iffy"];
+
+    const message = page.locator("#helper-message");
+    await page.locator("#helper-input").fill("{ cut off");
+    await page.locator("#helper-check").click();
+    await expect(message).toHaveText(/Cannot use it/);
+    await page.locator("#helper-input").fill(`Here you go: ${JSON.stringify(list)}`);
+    await page.locator("#helper-check").click();
+    await expect(page.locator("#helper-preview summary")).toHaveText([
+      "Auto-approve: 1",
+      "Auto-deny: 1",
+      "Left for you: 2",
+      "Problems, not changed: 0",
+    ]);
+    expect(has("recipes", "t-2"), "nothing is saved by looking").toBe(true);
+    await page.getByRole("button", { name: "Apply to 4 recipes" }).click();
+    await expect(message).toHaveText(/Auto-approved 1, auto-denied 1, and left 2 for you/);
+    expect(read("recipes").find((r) => r.id === "t-0")).toMatchObject({
+      reviewed: "auto",
+      why: "Heat is energy",
+    });
+    expect(has("recipes", "t-2")).toBe(false);
+
+    await page.locator("#helper-denied summary").click();
+    await expect(page.locator("#helper-denied-list")).toContainText("Auto-denied: No link");
+    await page.getByRole("button", { name: "Approve instead: Cloud + Energy = Sky" }).click();
+    await expect(message).toContainText("Approved Cloud + Energy = Sky.");
+    expect(read("recipes").find((r) => r.id === "t-2").reviewed).toBe(true);
+    await page.locator("#helper-dialog").getByRole("button", { name: "Close" }).click();
+    await expect(page.locator("#admin-list").getByText("Helper: Iffy")).toHaveCount(2);
   });
 });
 

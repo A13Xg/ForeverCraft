@@ -19,14 +19,17 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - Ten more items and twelve more recipes, for 17 and 15 in total (P1.4).
 - Dock search and sort, Discoveries dialog, click to place, put away, Clear, Recentre, New game, and completion banner (P1.5).
 - Normal and Hardcore modes, chosen in New game (P1.6, ADR 0007). Base elements are now unlimited.
-- Tests: 60 core, 4 save, 11 server, and 41 browser tests, which run through a proxy path.
+- Tests: 67 core, 4 save, 12 server, and 43 browser tests, which run through a proxy path.
 - Content batch 3: 156 more items and 322 more recipes, for 173 and 337 in total.
 - The dock is a drawer that opens when you type or click the search box. Escape closes it and clears the filter.
 - Content batch 4: 179 more items and 585 more recipes, for 352 and 922 in total.
 - `npm run judge` asks an AI what a pair with no recipe makes, by a fixed set of rules, and can add the answer for review (ADR 0011). It can ask Claude, OpenAI, Gemini, or OpenRouter, and `.env.example` lists models to choose from. By default it starts with mid-range paid models and ends with free ones, and `.env.example` has other orders to swap in. `JUDGE_FALLBACK` is one list of models, also across providers, and the next one is asked when one is full, down, or slow (ADR 0013).
 - Keys and models are checked at startup, and what is not valid is skipped until the next start.
 - Connection lights for the network, the server, and the AI, with details in the info window.
-- The judge is no longer pushed to find something: an existing element wins unless a new one fits clearly better, and a pair that makes nothing is saved as not combining.
+- The judge is no longer pushed to find something: an existing element wins unless a new one fits clearly better, and a pair that makes nothing is saved as not combining. Code sends back an idea that the judge itself rated weak.
+- A pop-up for each element, with a description and the recipes found for it. Press the (i) on a tile, or a card in Discoveries.
+- A review helper in the admin menu: export recipes for any AI chat, check its answers, and import them. Its decisions are marked auto-approved and auto-denied, with a reason (ADR 0015).
+- Every idea the judge had for a pair is kept in `src/data/review/ideas.jsonl`, next to the one it picked (ADR 0014).
 - A slow or overloaded model is skipped for five minutes, and paid models get 12 seconds to answer.
 - A model at its limit rests for six hours. When all of them rest, nothing is sent, new pairs do not combine, and only the AI light says why.
 - The game asks the AI about pairs with no recipe. New elements are playable at once, wait for review, and keep a dashed violet outline (ADR 0012).
@@ -35,6 +38,8 @@ Each entry is written when a roadmap deliverable closes. It lists the deliverabl
 - New rules for the judge: three ideas, a lookup, and four tests. A new element that is already there under another name becomes a new recipe for it.
 - `npm run items` lists items and recipes in a short form, to read instead of the data files.
 - `npm run gaps` finds pairs that probably deserve a recipe, and `npm run add` puts a batch of ideas in the review queue (ADR 0010).
+- Every emoji is drawn in color, also where the text font has a plain symbol for it.
+- The review menu is a list of plain rows, and the field for a custom suggestion opens when asked for.
 - The review menu settles clashes: when a pair has more than one idea, one result is picked.
 - The review menu takes a custom suggestion for what a pair should make. The next sweep answers it with a new recipe.
 - First sweep: 17 more items, 443 more recipes, and 25 clashes, literal and jokey.

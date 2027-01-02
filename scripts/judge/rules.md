@@ -48,6 +48,7 @@ These use elements that may not be in the list.
 - `name`: a common noun or well-known phrase in English, one to three words, in title case, at most 30 characters. Use letters, digits, spaces, hyphens, and apostrophes only. Prefer the shortest name that people use.
 - `also_called`: up to four other names that people use for exactly this thing, or an empty list. The game uses them to check that it is not listed already, so be honest about synonyms.
 - `emoji`: exactly one, the closest fit there is. It may be one that another element uses. Text symbols such as ♜ are not emoji.
+- `description`: one short, friendly sentence of at most 15 words that says what it is. A small joke is fine. Do not mention the two inputs.
 - `tags`: one to three from the allowed list, most important first. They describe the new element itself, not what it was made from.
 - No brands, trademarks, copyrighted characters, or real people.
 - Nothing sexual, hateful, or gory, and nothing that a parent would object to in a children's game.

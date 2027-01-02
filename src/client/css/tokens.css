@@ -33,6 +33,7 @@
 
   --font-display: "Wix Madefor Display", "Instrument Sans", system-ui, sans-serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   --font-mono: "Spline Sans Mono", ui-monospace, monospace;
 
   --ease-pickup: cubic-bezier(0.2, 0, 0, 1);

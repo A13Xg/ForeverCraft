@@ -41,10 +41,12 @@ Do not write one for routine choices, such as naming a variable.
 | 0011 | One structured AI request for each new pair | Proposed | 2026-12-30 |
 | 0012 | The judge in the game, and looking again | Proposed | 2026-12-31 |
 | 0013 | One fallback list across providers, and a check of the keys | Proposed | 2027-01-01 |
+| 0014 | A log of the judge's ideas, and paths back from them | Proposed | 2027-01-02 |
+| 0015 | An AI that helps with the review | Proposed | 2027-01-02 |
 
 ## Planned initial records
 
-These choices are already made in the specs. Each would get a short ADR, numbered from 0014:
+These choices are already made in the specs. Each would get a short ADR, numbered from 0016:
 
 1. Plain JavaScript with ES modules, no TypeScript yet (revisit at P3.6).
 2. Static client with a zero-dependency local server for the slice, Electron for desktop later, one shared client.

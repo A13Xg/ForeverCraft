@@ -1,16 +1,18 @@
 // Loading, extending, and reviewing authored content (ADR 0009, ADR 0010). Pure: no I/O.
 //
-// Content for the last two is { items, recipes, clashes, none, suggestions }:
+// Content for the last two is { items, recipes, clashes, none, suggestions, denied }:
 // - clashes: ideas { id, inputs, output } for a pair that already has a recipe with another output.
 // - none: pair keys that were looked at and have no good result.
 // - suggestions: { [pair key]: word }, what a reviewer wants the pair to make instead. The recipe stays
 //   as it is until a batch answers the suggestion.
-// Nothing records what was denied, so a denied idea can be suggested again.
+// - denied: recipes that the review helper took out, with `why`, until a person has looked (ADR 0015).
+// A recipe's `reviewed` is false while it waits, true when a person approved it, and "auto" when the helper did.
+// Nothing records what a person denied, and no record stops an idea from being suggested again.
 import { loadItems } from "./items.js";
 import { loadRecipes } from "./recipes.js";
 import { pairKey } from "./resolver.js";
 
-export const emptyReview = () => ({ clashes: [], none: [], suggestions: {} });
+export const emptyReview = () => ({ clashes: [], none: [], suggestions: {}, denied: [] });
 
 export function loadContent(itemJson, recipeJson) {
   const items = loadItems(itemJson);
@@ -20,6 +22,7 @@ export function loadContent(itemJson, recipeJson) {
 const MAX_WORD = 40;
 
 export const isPending = (recipe) => !recipe.reviewed;
+export const isAuto = (recipe) => recipe.reviewed === "auto";
 
 const keyOf = (recipe) => pairKey(recipe.inputs);
 
@@ -34,17 +37,19 @@ function reachable(items, recipes) {
 }
 
 // Drops everything that can no longer be made, and whatever refers to it.
-function prune({ items, recipes, clashes, none, suggestions }) {
+function prune({ items, recipes, clashes, none, suggestions, denied }) {
   const found = reachable(items, recipes);
   const isKept = (ids) => ids.every((id) => found.has(id));
   const isUsable = ({ inputs, output }) => isKept([...inputs, output]);
   const words = Object.entries(suggestions).filter(([key]) => isKept(key.split("+")));
+  const taken = new Set(recipes.map(keyOf));
   return {
     items: items.filter(({ id }) => found.has(id)),
     recipes: recipes.filter(isUsable),
     clashes: clashes.filter(isUsable),
     none: none.filter((key) => isKept(key.split("+"))),
     suggestions: Object.fromEntries(words.sort(([a], [b]) => (a < b ? -1 : 1))),
+    denied: denied.filter((r) => isUsable(r) && !taken.has(keyOf(r))),
   };
 }
 
@@ -86,16 +91,35 @@ const asRecipe = ({ id, inputs, output, origin = "authored" }, reviewed) => ({
 // - approve, deny: lists of recipe ids.
 // - picks: { [pair key]: item id, or null for none of them }, to settle clashes.
 // - suggest: { [pair key]: word, or null to take it back }. This neither approves nor denies.
+// - auto: { approve, deny, leave }, each { [recipe id]: why }, from the review helper. `leave` keeps a recipe
+//   waiting for a person, with what the helper said.
+// - restore: a list of ids in `denied`, to put back as approved.
 // Denied recipes are removed, and so is every item that can no longer be made, with the recipes that
 // used it. When a denied recipe had a clashing idea, that idea takes the free pair and waits for review.
 // Returns the new content, plus removed: { items, recipes }, without changing the input.
-export function applyReview(content, { approve = [], deny = [], picks = {}, suggest = {} }) {
-  const { items, recipes, clashes, none, suggestions } = { ...emptyReview(), ...content };
+export function applyReview(content, decisions) {
+  const { approve = [], deny = [], picks = {}, suggest = {}, restore = [] } = decisions;
+  const auto = { approve: {}, deny: {}, leave: {}, ...decisions.auto };
+  const {
+    items,
+    recipes,
+    clashes,
+    none,
+    suggestions,
+    denied: old,
+  } = {
+    ...emptyReview(),
+    ...content,
+  };
   const known = new Set(recipes.map((r) => r.id));
-  const unknown = [...approve, ...deny].filter((id) => !known.has(id));
+  const byHelper = Object.values(auto).flatMap(Object.keys);
+  const unknown = [
+    ...[...approve, ...deny, ...byHelper].filter((id) => !known.has(id)),
+    ...restore.filter((id) => !old.some((r) => r.id === id)),
+  ];
   if (unknown.length) throw new Error(`unknown recipe: ${unknown.join(", ")}`);
   const approved = new Set(approve);
-  const denied = new Set(deny);
+  const denied = new Set([...deny, ...Object.keys(auto.deny)]);
   const losers = [];
   const added = [];
   let open = clashes;
@@ -137,12 +161,41 @@ export function applyReview(content, { approve = [], deny = [], picks = {}, sugg
     words[key] = word;
   }
 
+  for (const r of recipes.filter(({ id }) => byHelper.includes(id))) {
+    if (!isPending(r)) throw new Error(`${r.id} is reviewed already`);
+  }
+  added.push(...old.filter((r) => restore.includes(r.id)).map((r) => asRecipe(r, true)));
+  const records = [
+    ...old.filter((r) => !restore.includes(r.id)),
+    ...recipes
+      .filter((r) => r.id in auto.deny)
+      .map(({ id, inputs, output, origin }) => ({
+        id,
+        inputs,
+        output,
+        origin,
+        why: auto.deny[id],
+      })),
+  ];
+
   const kept = [...recipes.filter((r) => !denied.has(r.id)), ...added];
-  const next = prune({ items, recipes: kept, clashes: open, none, suggestions: words });
+  const next = prune({
+    items,
+    recipes: kept,
+    clashes: open,
+    none,
+    suggestions: words,
+    denied: records,
+  });
+  const decide = (r) => {
+    if (approved.has(r.id)) return asRecipe(r, true);
+    if (r.id in auto.approve) return { ...asRecipe(r, "auto"), why: auto.approve[r.id] };
+    return r.id in auto.leave ? { ...r, why: auto.leave[r.id] } : r;
+  };
   const stays = new Set([...next.items, ...next.recipes]);
   return {
     ...next,
-    recipes: next.recipes.map((r) => (approved.has(r.id) ? { ...r, reviewed: true } : r)),
+    recipes: next.recipes.map(decide),
     removed: {
       items: items.filter((item) => !stays.has(item)),
       recipes: [...recipes.filter((r) => !stays.has(r)), ...losers],
@@ -158,13 +211,13 @@ export function applyReview(content, { approve = [], deny = [], picks = {}, sugg
 // further items that would go too must be listed in `remove`. Throws, adding nothing, when the batch is not valid.
 // Returns { content, report: { added, clashes, answered, removed, skipped, none } }.
 export function addBatch(content, batch) {
-  const { items, recipes, clashes, none, suggestions } = { ...emptyReview(), ...content };
+  const { items, recipes, clashes, none, suggestions, denied } = { ...emptyReview(), ...content };
   const { items: newItems = [], recipes: ideas = [], none: empty = [], remove = [] } = batch;
   const { origin = "authored" } = batch;
   const allItems = [
     ...items,
-    ...newItems.map(({ id, name, emoji, tags = [], aliases = [] }) => {
-      return { id, name, emoji, tags, aliases, origin };
+    ...newItems.map(({ id, name, emoji, tags = [], aliases = [], description }) => {
+      return { id, name, emoji, tags, aliases, ...(description && { description }), origin };
     }),
   ];
   const index = loadItems(allItems);
@@ -179,7 +232,10 @@ export function addBatch(content, batch) {
   const words = { ...suggestions };
   const replaced = new Set(); // outputs that lost a recipe to a suggestion
   const report = { added: [], clashes: [], answered: [], removed: [], skipped: [], none: [] };
-  let number = Math.max(0, ...[...recipes, ...clashes].map((r) => Number(r.id.slice(2)) || 0));
+  let number = Math.max(
+    0,
+    ...[...recipes, ...clashes, ...denied].map((r) => Number(r.id.slice(2)) || 0),
+  );
   const newId = () => `r-${String(++number).padStart(4, "0")}`;
 
   for (const { inputs, output } of ideas) {
@@ -226,6 +282,7 @@ export function addBatch(content, batch) {
     clashes: nextClashes,
     none: [...nextNone].sort(),
     suggestions: words,
+    denied,
   });
   const stays = new Set(next.items);
   const lost = allItems.filter((item) => !stays.has(item)).map((item) => item.id);

@@ -155,7 +155,7 @@ function nameServed({ name }, asked, answered) {
   return `${name}/${model ?? answered}`;
 }
 
-// Returns an ask function for judgePair. `onUsage` gets the token counts and the model of each answer, and
+// Returns an ask function for judgePair. It calls `onServed` with the provider/model that answered. `onUsage` gets the token counts and the model of each answer, and
 // `onFallback` gets the error and what is asked next. `health` knows which providers and models to skip, and
 // is told how it went. An answer that breaks the rules is not followed by another model: judgePair sends it
 // back with a note.
@@ -165,7 +165,7 @@ export function createAsk(providers, options = {}) {
     const keys = [...new Set(providers.map(({ keyName }) => keyName))].join(" or ");
     throw new Error(`The judge needs ${keys}, in the environment or in .env`);
   }
-  return async (content, inputs, notes) => {
+  return async (content, inputs, notes, onServed = () => {}) => {
     const usable = await health.getUsable();
     if (health.isAtLimit()) throw limitError();
     if (!usable.length) throw new Error("no provider has a valid key and model");
@@ -181,7 +181,9 @@ export function createAsk(providers, options = {}) {
           reply = await api.send(request, settings);
           onUsage(reply.usage, reply.model);
           const answer = api.parseResponse(reply.response);
-          health.setServed(nameServed(provider, settings.models, reply.model));
+          const served = nameServed(provider, settings.models, reply.model);
+          health.setServed(served);
+          onServed(served);
           return answer;
         } catch (err) {
           if (err instanceof BadAnswer) throw err;

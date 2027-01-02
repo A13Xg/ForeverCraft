@@ -13,6 +13,7 @@ const FILES = {
   clashes: "review/clashes.json",
   none: "review/no-result.json",
   suggestions: "review/suggestions.json",
+  denied: "review/auto-denied.json",
 };
 
 // JSON the way Prettier formats it: a list of strings goes on one line when it fits.

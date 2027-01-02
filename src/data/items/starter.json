@@ -5,8 +5,9 @@
     "emoji": "🌍",
     "tags": ["element", "source"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The ground beneath your feet, and everything worth digging up.",
+    "origin": "authored"
   },
   {
     "id": "fire",
@@ -14,8 +15,9 @@
     "emoji": "🔥",
     "tags": ["element", "source"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Hot, bright, and always hungry.",
+    "origin": "authored"
   },
   {
     "id": "water",
@@ -23,8 +25,9 @@
     "emoji": "💧",
     "tags": ["element", "source"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Wet, essential, and impossible to hold on to.",
+    "origin": "authored"
   },
   {
     "id": "air",
@@ -32,8 +35,9 @@
     "emoji": "💨",
     "tags": ["element", "source"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Invisible, until it messes up your hair.",
+    "origin": "authored"
   },
   {
     "id": "dust",
@@ -41,8 +45,9 @@
     "emoji": "🌫️",
     "tags": ["material"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tiny specks that settle wherever you just cleaned.",
+    "origin": "authored"
   },
   {
     "id": "steam",
@@ -50,8 +55,9 @@
     "emoji": "♨️",
     "tags": ["gas"],
     "aliases": ["Vapour", "Vapor"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Water that got too excited to stay put.",
+    "origin": "authored"
   },
   {
     "id": "mud",
@@ -59,8 +65,9 @@
     "emoji": "🟫",
     "tags": ["material"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Half ground, half puddle, entirely on your shoes.",
+    "origin": "authored"
   },
   {
     "id": "lava",
@@ -68,8 +75,9 @@
     "emoji": "🌋",
     "tags": ["material", "hot"],
     "aliases": ["Magma"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Molten rock with a very short temper.",
+    "origin": "authored"
   },
   {
     "id": "rain",
@@ -77,8 +85,9 @@
     "emoji": "🌧️",
     "tags": ["weather"],
     "aliases": ["Shower"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The sky's way of watering the plants.",
+    "origin": "authored"
   },
   {
     "id": "stone",
@@ -86,8 +95,9 @@
     "emoji": "🪨",
     "tags": ["material"],
     "aliases": ["Rock"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Hard, patient, and not in any hurry.",
+    "origin": "authored"
   },
   {
     "id": "cloud",
@@ -95,8 +105,9 @@
     "emoji": "☁️",
     "tags": ["weather"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A floating pillow full of future rain.",
+    "origin": "authored"
   },
   {
     "id": "brick",
@@ -104,8 +115,9 @@
     "emoji": "🧱",
     "tags": ["material", "building"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A tidy block that dreams of becoming a wall.",
+    "origin": "authored"
   },
   {
     "id": "plant",
@@ -113,8 +125,9 @@
     "emoji": "🌱",
     "tags": ["life"],
     "aliases": ["Sprout"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Green, quiet, and living on sunlight.",
+    "origin": "authored"
   },
   {
     "id": "sand",
@@ -122,8 +135,9 @@
     "emoji": "🏖️",
     "tags": ["material"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Billions of tiny rocks, and some of them are in your socks.",
+    "origin": "authored"
   },
   {
     "id": "glass",
@@ -131,8 +145,9 @@
     "emoji": "🪟",
     "tags": ["material", "building"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Solid, clear, and easy to walk into.",
+    "origin": "authored"
   },
   {
     "id": "flower",
@@ -140,8 +155,9 @@
     "emoji": "🌸",
     "tags": ["life"],
     "aliases": ["Blossom"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A plant showing off.",
+    "origin": "authored"
   },
   {
     "id": "house",
@@ -149,8 +165,9 @@
     "emoji": "🏠",
     "tags": ["building"],
     "aliases": ["Home"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Four walls, a roof, and somewhere to lose your keys.",
+    "origin": "authored"
   },
   {
     "id": "energy",
@@ -158,8 +175,9 @@
     "emoji": "🔆",
     "tags": ["force"],
     "aliases": ["Power"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The get-up-and-go behind everything that moves.",
+    "origin": "authored"
   },
   {
     "id": "wind",
@@ -167,8 +185,9 @@
     "emoji": "🌬️",
     "tags": ["weather"],
     "aliases": ["Breeze"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Air with places to be.",
+    "origin": "authored"
   },
   {
     "id": "lake",
@@ -176,8 +195,9 @@
     "emoji": "🏞️",
     "tags": ["water", "place"],
     "aliases": ["Pond"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A big, calm bowl of water.",
+    "origin": "authored"
   },
   {
     "id": "land",
@@ -185,8 +205,9 @@
     "emoji": "🌄",
     "tags": ["place"],
     "aliases": ["Ground", "Soil"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The dry part of the map.",
+    "origin": "authored"
   },
   {
     "id": "sea",
@@ -194,8 +215,9 @@
     "emoji": "🌊",
     "tags": ["water", "place"],
     "aliases": ["Ocean"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Salty, deep, and full of secrets.",
+    "origin": "authored"
   },
   {
     "id": "mountain",
@@ -203,8 +225,9 @@
     "emoji": "🏔️",
     "tags": ["place"],
     "aliases": ["Peak"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A very large reason to stop for a snack.",
+    "origin": "authored"
   },
   {
     "id": "volcano",
@@ -212,8 +235,9 @@
     "emoji": "🌋",
     "tags": ["place", "hot"],
     "aliases": ["Eruption"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A mountain with a fiery personality.",
+    "origin": "authored"
   },
   {
     "id": "island",
@@ -221,8 +245,9 @@
     "emoji": "🏝️",
     "tags": ["place"],
     "aliases": ["Isle"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Land that wanted some time alone.",
+    "origin": "authored"
   },
   {
     "id": "beach",
@@ -230,8 +255,9 @@
     "emoji": "🏖️",
     "tags": ["place"],
     "aliases": ["Shore", "Coast"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Where the sea comes to meet the sand.",
+    "origin": "authored"
   },
   {
     "id": "desert",
@@ -239,8 +265,9 @@
     "emoji": "🏜️",
     "tags": ["place", "hot"],
     "aliases": ["Dunes"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Miles of sand and not a drop to drink.",
+    "origin": "authored"
   },
   {
     "id": "sky",
@@ -248,8 +275,9 @@
     "emoji": "🌤️",
     "tags": ["place"],
     "aliases": ["Heavens"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The biggest ceiling there is.",
+    "origin": "authored"
   },
   {
     "id": "sun",
@@ -257,8 +285,9 @@
     "emoji": "☀️",
     "tags": ["space", "hot"],
     "aliases": ["Sunshine"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Our nearest star, and the reason for sunscreen.",
+    "origin": "authored"
   },
   {
     "id": "star",
@@ -266,8 +295,9 @@
     "emoji": "⭐",
     "tags": ["space"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A faraway ball of glowing gas, and good for wishes.",
+    "origin": "authored"
   },
   {
     "id": "planet",
@@ -275,8 +305,9 @@
     "emoji": "🪐",
     "tags": ["space"],
     "aliases": ["World"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A giant ball going around a star.",
+    "origin": "authored"
   },
   {
     "id": "comet",
@@ -284,8 +315,9 @@
     "emoji": "☄️",
     "tags": ["space"],
     "aliases": ["Meteor"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A dirty snowball with a spectacular tail.",
+    "origin": "authored"
   },
   {
     "id": "galaxy",
@@ -293,8 +325,9 @@
     "emoji": "🌌",
     "tags": ["space"],
     "aliases": ["Milky Way", "Universe"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Billions of stars, all spinning together.",
+    "origin": "authored"
   },
   {
     "id": "lightning",
@@ -302,8 +335,9 @@
     "emoji": "⚡",
     "tags": ["weather", "force"],
     "aliases": ["Thunder"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A giant spark in a great hurry.",
+    "origin": "authored"
   },
   {
     "id": "storm",
@@ -311,8 +345,9 @@
     "emoji": "⛈️",
     "tags": ["weather"],
     "aliases": ["Thunderstorm"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Weather in a very bad mood.",
+    "origin": "authored"
   },
   {
     "id": "tornado",
@@ -320,8 +355,9 @@
     "emoji": "🌪️",
     "tags": ["weather"],
     "aliases": ["Twister", "Cyclone"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A spinning column of wind that tidies nothing.",
+    "origin": "authored"
   },
   {
     "id": "rainbow",
@@ -329,8 +365,9 @@
     "emoji": "🌈",
     "tags": ["weather"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Seven colors that appear after the rain.",
+    "origin": "authored"
   },
   {
     "id": "snow",
@@ -338,8 +375,9 @@
     "emoji": "❄️",
     "tags": ["weather", "cold"],
     "aliases": ["Snowflake"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Cold, white, and perfect for throwing.",
+    "origin": "authored"
   },
   {
     "id": "ice",
@@ -347,8 +385,9 @@
     "emoji": "🧊",
     "tags": ["cold"],
     "aliases": ["Frost"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Water that decided to stand still.",
+    "origin": "authored"
   },
   {
     "id": "hot-spring",
@@ -356,8 +395,9 @@
     "emoji": "♨️",
     "tags": ["water", "hot", "place"],
     "aliases": ["Geyser", "Onsen"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A natural bath, warmed from below.",
+    "origin": "authored"
   },
   {
     "id": "salt",
@@ -365,8 +405,9 @@
     "emoji": "🧂",
     "tags": ["food", "material"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A little makes dinner better; a lot makes it a mistake.",
+    "origin": "authored"
   },
   {
     "id": "explosion",
@@ -374,8 +415,9 @@
     "emoji": "💥",
     "tags": ["force"],
     "aliases": ["Boom", "Blast"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Very loud, very fast, and very hard to undo.",
+    "origin": "authored"
   },
   {
     "id": "tree",
@@ -383,8 +425,9 @@
     "emoji": "🌳",
     "tags": ["plant"],
     "aliases": ["Oak"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tall, leafy, and a favorite of birds.",
+    "origin": "authored"
   },
   {
     "id": "forest",
@@ -392,8 +435,9 @@
     "emoji": "🌲",
     "tags": ["plant", "place"],
     "aliases": ["Woods"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "So many trees that it is hard to see the wood.",
+    "origin": "authored"
   },
   {
     "id": "cactus",
@@ -401,8 +445,9 @@
     "emoji": "🌵",
     "tags": ["plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A plant that does not want a hug.",
+    "origin": "authored"
   },
   {
     "id": "mushroom",
@@ -410,8 +455,9 @@
     "emoji": "🍄",
     "tags": ["plant", "food"],
     "aliases": ["Fungus"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Not quite a plant, and sometimes a tiny umbrella.",
+    "origin": "authored"
   },
   {
     "id": "palm",
@@ -419,8 +465,9 @@
     "emoji": "🌴",
     "tags": ["plant"],
     "aliases": ["Palm Tree"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The tree that is always on vacation.",
+    "origin": "authored"
   },
   {
     "id": "coconut",
@@ -428,8 +475,9 @@
     "emoji": "🥥",
     "tags": ["food", "plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A tough nut with a drink inside.",
+    "origin": "authored"
   },
   {
     "id": "sunflower",
@@ -437,8 +485,9 @@
     "emoji": "🌻",
     "tags": ["plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A tall flower that follows the sun.",
+    "origin": "authored"
   },
   {
     "id": "garden",
@@ -446,8 +495,9 @@
     "emoji": "🪴",
     "tags": ["plant", "place"],
     "aliases": ["Yard"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A patch of nature with a to-do list.",
+    "origin": "authored"
   },
   {
     "id": "apple",
@@ -455,8 +505,9 @@
     "emoji": "🍎",
     "tags": ["food", "plant"],
     "aliases": ["Fruit"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Crunchy, and said to keep doctors away.",
+    "origin": "authored"
   },
   {
     "id": "tea",
@@ -464,8 +515,9 @@
     "emoji": "🍵",
     "tags": ["food", "drink"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Hot leaf water that solves most problems.",
+    "origin": "authored"
   },
   {
     "id": "life",
@@ -473,8 +525,9 @@
     "emoji": "🧬",
     "tags": ["life"],
     "aliases": ["DNA"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The spark that makes things grow, move, and wonder.",
+    "origin": "authored"
   },
   {
     "id": "egg",
@@ -482,8 +535,9 @@
     "emoji": "🥚",
     "tags": ["food", "life"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Breakfast, or a bird that has not started yet.",
+    "origin": "authored"
   },
   {
     "id": "animal",
@@ -491,8 +545,9 @@
     "emoji": "🐾",
     "tags": ["animal"],
     "aliases": ["Beast", "Creature"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A living thing that eats, moves, and naps.",
+    "origin": "authored"
   },
   {
     "id": "human",
@@ -500,8 +555,9 @@
     "emoji": "🧑",
     "tags": ["person"],
     "aliases": ["Person", "People"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Walks on two legs and always looks for its phone.",
+    "origin": "authored"
   },
   {
     "id": "fish",
@@ -509,8 +565,9 @@
     "emoji": "🐟",
     "tags": ["animal", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Swims all day and never gets wrinkly.",
+    "origin": "authored"
   },
   {
     "id": "bird",
@@ -518,8 +575,9 @@
     "emoji": "🐦",
     "tags": ["animal", "sky"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sings at dawn, whether you like it or not.",
+    "origin": "authored"
   },
   {
     "id": "lizard",
@@ -527,8 +585,9 @@
     "emoji": "🦎",
     "tags": ["animal"],
     "aliases": ["Reptile"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A small reptile that loves a warm rock.",
+    "origin": "authored"
   },
   {
     "id": "bee",
@@ -536,8 +595,9 @@
     "emoji": "🐝",
     "tags": ["animal"],
     "aliases": ["Insect"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A busy flyer that makes honey and means business.",
+    "origin": "authored"
   },
   {
     "id": "butterfly",
@@ -545,8 +605,9 @@
     "emoji": "🦋",
     "tags": ["animal"],
     "aliases": ["Insect"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A caterpillar after a very good makeover.",
+    "origin": "authored"
   },
   {
     "id": "honey",
@@ -554,8 +615,9 @@
     "emoji": "🍯",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Golden, sticky, and made by thousands of tiny workers.",
+    "origin": "authored"
   },
   {
     "id": "wolf",
@@ -563,8 +625,9 @@
     "emoji": "🐺",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A wild dog with an excellent howl.",
+    "origin": "authored"
   },
   {
     "id": "dog",
@@ -572,8 +635,9 @@
     "emoji": "🐕",
     "tags": ["animal", "pet"],
     "aliases": ["Puppy"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Your best friend, especially near dinner.",
+    "origin": "authored"
   },
   {
     "id": "cat",
@@ -581,8 +645,9 @@
     "emoji": "🐈",
     "tags": ["animal", "pet"],
     "aliases": ["Kitten"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Owns the house and lets you live there.",
+    "origin": "authored"
   },
   {
     "id": "horse",
@@ -590,8 +655,9 @@
     "emoji": "🐎",
     "tags": ["animal"],
     "aliases": ["Pony"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Fast, strong, and fond of carrots.",
+    "origin": "authored"
   },
   {
     "id": "unicorn",
@@ -599,8 +665,9 @@
     "emoji": "🦄",
     "tags": ["animal", "magic"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A horse with a horn and plenty of magic.",
+    "origin": "authored"
   },
   {
     "id": "lion",
@@ -608,8 +675,9 @@
     "emoji": "🦁",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "King of the beasts, and champion of naps.",
+    "origin": "authored"
   },
   {
     "id": "camel",
@@ -617,8 +685,9 @@
     "emoji": "🐪",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Carries its own supplies over the sand.",
+    "origin": "authored"
   },
   {
     "id": "monkey",
@@ -626,8 +695,9 @@
     "emoji": "🐒",
     "tags": ["animal"],
     "aliases": ["Ape"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Climbs, swings, and borrows your lunch.",
+    "origin": "authored"
   },
   {
     "id": "bear",
@@ -635,8 +705,9 @@
     "emoji": "🐻",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Big, furry, and asleep all winter.",
+    "origin": "authored"
   },
   {
     "id": "crab",
@@ -644,8 +715,9 @@
     "emoji": "🦀",
     "tags": ["animal", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Walks sideways and pinches first.",
+    "origin": "authored"
   },
   {
     "id": "whale",
@@ -653,8 +725,9 @@
     "emoji": "🐋",
     "tags": ["animal", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The biggest animal of all, with a song to match.",
+    "origin": "authored"
   },
   {
     "id": "shark",
@@ -662,8 +735,9 @@
     "emoji": "🦈",
     "tags": ["animal", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "All teeth and no dentist.",
+    "origin": "authored"
   },
   {
     "id": "crocodile",
@@ -671,8 +745,9 @@
     "emoji": "🐊",
     "tags": ["animal", "water"],
     "aliases": ["Alligator"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Looks like a log until it is too late.",
+    "origin": "authored"
   },
   {
     "id": "duck",
@@ -680,8 +755,9 @@
     "emoji": "🦆",
     "tags": ["animal", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Calm on top, paddling like mad below.",
+    "origin": "authored"
   },
   {
     "id": "penguin",
@@ -689,8 +765,9 @@
     "emoji": "🐧",
     "tags": ["animal", "cold"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A bird that is always dressed for dinner.",
+    "origin": "authored"
   },
   {
     "id": "owl",
@@ -698,8 +775,9 @@
     "emoji": "🦉",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Wise, wide-eyed, and awake all night.",
+    "origin": "authored"
   },
   {
     "id": "eagle",
@@ -707,8 +785,9 @@
     "emoji": "🦅",
     "tags": ["animal"],
     "aliases": ["Hawk"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sees your sandwich from a mile up.",
+    "origin": "authored"
   },
   {
     "id": "dinosaur",
@@ -716,8 +795,9 @@
     "emoji": "🦖",
     "tags": ["animal"],
     "aliases": ["T-Rex"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Ruled the Earth, then became a museum favorite.",
+    "origin": "authored"
   },
   {
     "id": "dragon",
@@ -725,8 +805,9 @@
     "emoji": "🐉",
     "tags": ["animal", "magic"],
     "aliases": ["Wyrm"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Breathes fire and hoards shiny things.",
+    "origin": "authored"
   },
   {
     "id": "farmer",
@@ -734,8 +815,9 @@
     "emoji": "🧑‍🌾",
     "tags": ["person", "job"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Up before the rooster, every single day.",
+    "origin": "authored"
   },
   {
     "id": "wheat",
@@ -743,8 +825,9 @@
     "emoji": "🌾",
     "tags": ["food", "plant"],
     "aliases": ["Grain"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Golden grass with a bright future in baking.",
+    "origin": "authored"
   },
   {
     "id": "bread",
@@ -752,8 +835,9 @@
     "emoji": "🍞",
     "tags": ["food"],
     "aliases": ["Toast", "Loaf"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Crusty outside, soft inside, loved everywhere.",
+    "origin": "authored"
   },
   {
     "id": "chicken",
@@ -761,8 +845,9 @@
     "emoji": "🐔",
     "tags": ["animal", "farm"],
     "aliases": ["Hen"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "May or may not have come before the egg.",
+    "origin": "authored"
   },
   {
     "id": "cow",
@@ -770,8 +855,9 @@
     "emoji": "🐄",
     "tags": ["animal", "farm"],
     "aliases": ["Cattle"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Turns grass into milk, one chew at a time.",
+    "origin": "authored"
   },
   {
     "id": "pig",
@@ -779,8 +865,9 @@
     "emoji": "🐖",
     "tags": ["animal", "farm"],
     "aliases": ["Hog"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Smart, curious, and a great fan of mud.",
+    "origin": "authored"
   },
   {
     "id": "milk",
@@ -788,8 +875,9 @@
     "emoji": "🥛",
     "tags": ["food", "drink"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "White, fresh, and best friends with cookies.",
+    "origin": "authored"
   },
   {
     "id": "cheese",
@@ -797,8 +885,9 @@
     "emoji": "🧀",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Milk that took its time and got interesting.",
+    "origin": "authored"
   },
   {
     "id": "bacon",
@@ -806,8 +895,9 @@
     "emoji": "🥓",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The smell that gets everybody out of bed.",
+    "origin": "authored"
   },
   {
     "id": "fried-egg",
@@ -815,8 +905,9 @@
     "emoji": "🍳",
     "tags": ["food"],
     "aliases": ["Breakfast", "Omelette"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sunny side up, like a good morning.",
+    "origin": "authored"
   },
   {
     "id": "cake",
@@ -824,8 +915,9 @@
     "emoji": "🎂",
     "tags": ["food"],
     "aliases": ["Birthday"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The best reason for any celebration.",
+    "origin": "authored"
   },
   {
     "id": "pie",
@@ -833,8 +925,9 @@
     "emoji": "🥧",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A crust full of something wonderful.",
+    "origin": "authored"
   },
   {
     "id": "sandwich",
@@ -842,8 +935,9 @@
     "emoji": "🥪",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Anything can be lunch between two slices.",
+    "origin": "authored"
   },
   {
     "id": "pizza",
@@ -851,8 +945,9 @@
     "emoji": "🍕",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Round, cut in triangles, and delivered in a square box.",
+    "origin": "authored"
   },
   {
     "id": "ice-cream",
@@ -860,8 +955,9 @@
     "emoji": "🍦",
     "tags": ["food", "cold"],
     "aliases": ["Gelato"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Frozen, sweet, and always melting too soon.",
+    "origin": "authored"
   },
   {
     "id": "sushi",
@@ -869,8 +965,9 @@
     "emoji": "🍣",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small, neat bites of rice and fish.",
+    "origin": "authored"
   },
   {
     "id": "metal",
@@ -878,8 +975,9 @@
     "emoji": "⚙️",
     "tags": ["material"],
     "aliases": ["Iron", "Steel"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Strong, shiny, and ready to be made into something.",
+    "origin": "authored"
   },
   {
     "id": "wood",
@@ -887,8 +985,9 @@
     "emoji": "🪵",
     "tags": ["material"],
     "aliases": ["Log", "Timber"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "What trees are made of, and many tables too.",
+    "origin": "authored"
   },
   {
     "id": "coal",
@@ -896,8 +995,9 @@
     "emoji": "⚫",
     "tags": ["material"],
     "aliases": ["Charcoal"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Black rock that burns for hours.",
+    "origin": "authored"
   },
   {
     "id": "gold",
@@ -905,8 +1005,9 @@
     "emoji": "🪙",
     "tags": ["material"],
     "aliases": ["Coin"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Shiny, heavy, and very popular with pirates.",
+    "origin": "authored"
   },
   {
     "id": "diamond",
@@ -914,8 +1015,9 @@
     "emoji": "💎",
     "tags": ["material"],
     "aliases": ["Gem", "Jewel"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Pressed hard for ages, and now it sparkles.",
+    "origin": "authored"
   },
   {
     "id": "paper",
@@ -923,8 +1025,9 @@
     "emoji": "📄",
     "tags": ["material"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Thin, flat, and full of possibilities.",
+    "origin": "authored"
   },
   {
     "id": "tool",
@@ -932,8 +1035,9 @@
     "emoji": "🔨",
     "tags": ["tool"],
     "aliases": ["Hammer"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It makes hard jobs easier, if you can find it.",
+    "origin": "authored"
   },
   {
     "id": "axe",
@@ -941,8 +1045,9 @@
     "emoji": "🪓",
     "tags": ["tool"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Bad news for trees.",
+    "origin": "authored"
   },
   {
     "id": "sword",
@@ -950,8 +1055,9 @@
     "emoji": "⚔️",
     "tags": ["tool"],
     "aliases": ["Weapon", "Blade"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sharp, pointy, and not for running with.",
+    "origin": "authored"
   },
   {
     "id": "wheel",
@@ -959,8 +1065,9 @@
     "emoji": "🛞",
     "tags": ["tool", "vehicle"],
     "aliases": ["Tire"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Round, simple, and still going strong.",
+    "origin": "authored"
   },
   {
     "id": "umbrella",
@@ -968,8 +1075,9 @@
     "emoji": "☂️",
     "tags": ["tool"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Keeps you dry until the wind turns it inside out.",
+    "origin": "authored"
   },
   {
     "id": "pottery",
@@ -977,8 +1085,9 @@
     "emoji": "🏺",
     "tags": ["tool", "art"],
     "aliases": ["Vase", "Pot"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Clay that went through the heat and kept its shape.",
+    "origin": "authored"
   },
   {
     "id": "mirror",
@@ -986,8 +1095,9 @@
     "emoji": "🪞",
     "tags": ["tool"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It always agrees with you.",
+    "origin": "authored"
   },
   {
     "id": "glasses",
@@ -995,8 +1105,9 @@
     "emoji": "👓",
     "tags": ["tool"],
     "aliases": ["Spectacles"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "They make the world sharper, and are often on your head.",
+    "origin": "authored"
   },
   {
     "id": "hourglass",
@@ -1004,8 +1115,9 @@
     "emoji": "⏳",
     "tags": ["tool", "time"],
     "aliases": ["Clock"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tells the time, one grain at a time.",
+    "origin": "authored"
   },
   {
     "id": "telescope",
@@ -1013,8 +1125,9 @@
     "emoji": "🔭",
     "tags": ["tool", "space"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Brings the stars a little closer.",
+    "origin": "authored"
   },
   {
     "id": "electricity",
@@ -1022,8 +1135,9 @@
     "emoji": "🔌",
     "tags": ["force", "technology"],
     "aliases": ["Power"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Invisible power that you only notice when it is gone.",
+    "origin": "authored"
   },
   {
     "id": "light-bulb",
@@ -1031,8 +1145,9 @@
     "emoji": "💡",
     "tags": ["technology"],
     "aliases": ["Lamp", "Idea"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A bright idea that you can screw in.",
+    "origin": "authored"
   },
   {
     "id": "computer",
@@ -1040,8 +1155,9 @@
     "emoji": "💻",
     "tags": ["technology"],
     "aliases": ["Laptop", "PC"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Does millions of sums, then asks to restart.",
+    "origin": "authored"
   },
   {
     "id": "internet",
@@ -1049,8 +1165,9 @@
     "emoji": "🌐",
     "tags": ["technology"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "All human knowledge, and even more cat pictures.",
+    "origin": "authored"
   },
   {
     "id": "game",
@@ -1058,8 +1175,9 @@
     "emoji": "🎮",
     "tags": ["technology", "fun"],
     "aliases": ["Video Game"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Fun with rules, and with arguments about them.",
+    "origin": "authored"
   },
   {
     "id": "robot",
@@ -1067,8 +1185,9 @@
     "emoji": "🤖",
     "tags": ["technology"],
     "aliases": ["Android"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Follows orders exactly, which is often the problem.",
+    "origin": "authored"
   },
   {
     "id": "village",
@@ -1076,8 +1195,9 @@
     "emoji": "🏘️",
     "tags": ["building", "place"],
     "aliases": ["Town"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A few houses where everybody knows everybody.",
+    "origin": "authored"
   },
   {
     "id": "city",
@@ -1085,8 +1205,9 @@
     "emoji": "🏙️",
     "tags": ["building", "place"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Millions of people, all looking for a parking spot.",
+    "origin": "authored"
   },
   {
     "id": "skyscraper",
@@ -1094,8 +1215,9 @@
     "emoji": "🏢",
     "tags": ["building"],
     "aliases": ["Tower", "Office"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A building that tickles the clouds.",
+    "origin": "authored"
   },
   {
     "id": "castle",
@@ -1103,8 +1225,9 @@
     "emoji": "🏰",
     "tags": ["building"],
     "aliases": ["Fortress"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A very big house with a very big wall.",
+    "origin": "authored"
   },
   {
     "id": "camp",
@@ -1112,8 +1235,9 @@
     "emoji": "🏕️",
     "tags": ["place"],
     "aliases": ["Campsite"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sleeping outside, on purpose.",
+    "origin": "authored"
   },
   {
     "id": "library",
@@ -1121,8 +1245,9 @@
     "emoji": "📚",
     "tags": ["building"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Thousands of worlds, and one rule: shh.",
+    "origin": "authored"
   },
   {
     "id": "boat",
@@ -1130,8 +1255,9 @@
     "emoji": "⛵",
     "tags": ["vehicle", "water"],
     "aliases": ["Sailboat"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It floats, and that is the whole idea.",
+    "origin": "authored"
   },
   {
     "id": "ship",
@@ -1139,8 +1265,9 @@
     "emoji": "🚢",
     "tags": ["vehicle", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A boat with ambition.",
+    "origin": "authored"
   },
   {
     "id": "bicycle",
@@ -1148,8 +1275,9 @@
     "emoji": "🚲",
     "tags": ["vehicle"],
     "aliases": ["Bike"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two wheels, two pedals, and no fuel but you.",
+    "origin": "authored"
   },
   {
     "id": "car",
@@ -1157,8 +1285,9 @@
     "emoji": "🚗",
     "tags": ["vehicle"],
     "aliases": ["Automobile"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Four wheels and an endless question: are we there yet?",
+    "origin": "authored"
   },
   {
     "id": "train",
@@ -1166,8 +1295,9 @@
     "emoji": "🚂",
     "tags": ["vehicle"],
     "aliases": ["Locomotive"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Long, loud, and stuck to its tracks.",
+    "origin": "authored"
   },
   {
     "id": "tractor",
@@ -1175,8 +1305,9 @@
     "emoji": "🚜",
     "tags": ["vehicle", "farm"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Slow, strong, and always in front of you.",
+    "origin": "authored"
   },
   {
     "id": "fire-truck",
@@ -1184,8 +1315,9 @@
     "emoji": "🚒",
     "tags": ["vehicle"],
     "aliases": ["Fire Engine"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Big, red, and in a hurry to help.",
+    "origin": "authored"
   },
   {
     "id": "airplane",
@@ -1193,8 +1325,9 @@
     "emoji": "✈️",
     "tags": ["vehicle", "sky"],
     "aliases": ["Plane", "Jet"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A metal bird with tiny meals.",
+    "origin": "authored"
   },
   {
     "id": "helicopter",
@@ -1202,8 +1335,9 @@
     "emoji": "🚁",
     "tags": ["vehicle", "sky"],
     "aliases": ["Chopper"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Flies straight up and ruins every hairstyle.",
+    "origin": "authored"
   },
   {
     "id": "rocket",
@@ -1211,8 +1345,9 @@
     "emoji": "🚀",
     "tags": ["vehicle", "space"],
     "aliases": ["Spaceship"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The fastest way to leave the planet.",
+    "origin": "authored"
   },
   {
     "id": "astronaut",
@@ -1220,8 +1355,9 @@
     "emoji": "🧑‍🚀",
     "tags": ["person", "space", "job"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Commutes to work at thousands of miles an hour.",
+    "origin": "authored"
   },
   {
     "id": "alien",
@@ -1229,8 +1365,9 @@
     "emoji": "👽",
     "tags": ["person", "space"],
     "aliases": ["Extraterrestrial"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A visitor from very far away.",
+    "origin": "authored"
   },
   {
     "id": "ufo",
@@ -1238,8 +1375,9 @@
     "emoji": "🛸",
     "tags": ["vehicle", "space"],
     "aliases": ["Flying Saucer"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Something in the sky that nobody can explain.",
+    "origin": "authored"
   },
   {
     "id": "love",
@@ -1247,8 +1385,9 @@
     "emoji": "❤️",
     "tags": ["feeling"],
     "aliases": ["Heart"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Makes hearts race and poets write.",
+    "origin": "authored"
   },
   {
     "id": "rose",
@@ -1256,8 +1395,9 @@
     "emoji": "🌹",
     "tags": ["plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Lovely to look at, but mind the thorns.",
+    "origin": "authored"
   },
   {
     "id": "ring",
@@ -1265,8 +1405,9 @@
     "emoji": "💍",
     "tags": ["tool"],
     "aliases": ["Jewelry"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A small circle with a big meaning.",
+    "origin": "authored"
   },
   {
     "id": "wedding",
@@ -1274,8 +1415,9 @@
     "emoji": "💒",
     "tags": ["event"],
     "aliases": ["Marriage"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two people, one promise, and a lot of cake.",
+    "origin": "authored"
   },
   {
     "id": "crown",
@@ -1283,8 +1425,9 @@
     "emoji": "👑",
     "tags": ["tool"],
     "aliases": ["Tiara"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A heavy hat for an important head.",
+    "origin": "authored"
   },
   {
     "id": "king",
@@ -1292,8 +1435,9 @@
     "emoji": "🤴",
     "tags": ["person"],
     "aliases": ["Prince", "Royal"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Has a throne, a crown, and a long list of duties.",
+    "origin": "authored"
   },
   {
     "id": "knight",
@@ -1301,8 +1445,9 @@
     "emoji": "🛡️",
     "tags": ["person", "job"],
     "aliases": ["Warrior", "Shield"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Brave, noble, and very noisy on the stairs.",
+    "origin": "authored"
   },
   {
     "id": "pirate",
@@ -1310,8 +1455,9 @@
     "emoji": "🏴‍☠️",
     "tags": ["person"],
     "aliases": ["Buccaneer"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sails the seas, looking for gold and trouble.",
+    "origin": "authored"
   },
   {
     "id": "treasure",
@@ -1319,8 +1465,9 @@
     "emoji": "💰",
     "tags": ["material"],
     "aliases": ["Loot"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "X marks the spot.",
+    "origin": "authored"
   },
   {
     "id": "wizard",
@@ -1328,8 +1475,9 @@
     "emoji": "🧙",
     "tags": ["person", "magic"],
     "aliases": ["Mage", "Witch"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Long beard, pointy hat, and real magic.",
+    "origin": "authored"
   },
   {
     "id": "magic-wand",
@@ -1337,8 +1485,9 @@
     "emoji": "🪄",
     "tags": ["tool", "magic"],
     "aliases": ["Spell"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A stick that does not follow the rules.",
+    "origin": "authored"
   },
   {
     "id": "mermaid",
@@ -1346,8 +1495,9 @@
     "emoji": "🧜",
     "tags": ["person", "magic", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Half human, half fish, and a wonderful singer.",
+    "origin": "authored"
   },
   {
     "id": "fairy",
@@ -1355,8 +1505,9 @@
     "emoji": "🧚",
     "tags": ["person", "magic"],
     "aliases": ["Pixie"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tiny wings and big wishes.",
+    "origin": "authored"
   },
   {
     "id": "skeleton",
@@ -1364,8 +1515,9 @@
     "emoji": "💀",
     "tags": ["spooky"],
     "aliases": ["Skull", "Bones"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Everybody has one, but this one dances.",
+    "origin": "authored"
   },
   {
     "id": "ghost",
@@ -1373,8 +1525,9 @@
     "emoji": "👻",
     "tags": ["spooky"],
     "aliases": ["Spirit"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Boo! It only wants some company.",
+    "origin": "authored"
   },
   {
     "id": "zombie",
@@ -1382,8 +1535,9 @@
     "emoji": "🧟",
     "tags": ["spooky"],
     "aliases": ["Undead"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Slow, hungry, and bad at conversation.",
+    "origin": "authored"
   },
   {
     "id": "book",
@@ -1391,8 +1545,9 @@
     "emoji": "📖",
     "tags": ["tool"],
     "aliases": ["Story"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A whole adventure that fits in your hand.",
+    "origin": "authored"
   },
   {
     "id": "scientist",
@@ -1400,8 +1555,9 @@
     "emoji": "🧑‍🔬",
     "tags": ["person", "job"],
     "aliases": ["Researcher"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Asks why, and then tests the answer.",
+    "origin": "authored"
   },
   {
     "id": "art",
@@ -1409,8 +1565,9 @@
     "emoji": "🎨",
     "tags": ["art", "fun"],
     "aliases": ["Painting", "Paint"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It can be anything, and that is the fun of it.",
+    "origin": "authored"
   },
   {
     "id": "music",
@@ -1418,8 +1575,9 @@
     "emoji": "🎵",
     "tags": ["art", "fun"],
     "aliases": ["Song"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sounds that make your feet move.",
+    "origin": "authored"
   },
   {
     "id": "guitar",
@@ -1427,8 +1585,9 @@
     "emoji": "🎸",
     "tags": ["art", "fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Six strings and a thousand songs.",
+    "origin": "authored"
   },
   {
     "id": "rock-and-roll",
@@ -1436,8 +1595,9 @@
     "emoji": "🤘",
     "tags": ["art", "fun"],
     "aliases": ["Rock Music"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Loud, fast, and your parents danced to it.",
+    "origin": "authored"
   },
   {
     "id": "kite",
@@ -1445,8 +1605,9 @@
     "emoji": "🪁",
     "tags": ["fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A flyer on a string that loves a windy day.",
+    "origin": "authored"
   },
   {
     "id": "fireworks",
@@ -1454,8 +1615,9 @@
     "emoji": "🎆",
     "tags": ["fun", "event"],
     "aliases": ["Celebration"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Loud flowers of light in the night sky.",
+    "origin": "authored"
   },
   {
     "id": "candle",
@@ -1463,8 +1625,9 @@
     "emoji": "🕯️",
     "tags": ["tool", "hot"],
     "aliases": ["Wax"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A tiny flame for birthdays and power cuts.",
+    "origin": "authored"
   },
   {
     "id": "teddy-bear",
@@ -1472,8 +1635,9 @@
     "emoji": "🧸",
     "tags": ["fun"],
     "aliases": ["Toy", "Plush"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The softest bear, and the best listener.",
+    "origin": "authored"
   },
   {
     "id": "snowman",
@@ -1481,8 +1645,9 @@
     "emoji": "⛄",
     "tags": ["cold", "fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A frozen friend with a carrot for a nose.",
+    "origin": "authored"
   },
   {
     "id": "surfer",
@@ -1490,8 +1655,9 @@
     "emoji": "🏄",
     "tags": ["person", "water", "fun"],
     "aliases": ["Surfing"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Waits all day for one perfect wave.",
+    "origin": "authored"
   },
   {
     "id": "christmas-tree",
@@ -1499,8 +1665,9 @@
     "emoji": "🎄",
     "tags": ["plant", "event"],
     "aliases": ["Xmas"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A tree dressed up in lights and ornaments.",
+    "origin": "authored"
   },
   {
     "id": "window",
@@ -1508,8 +1675,9 @@
     "emoji": "🪟",
     "tags": ["building"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A hole in the wall with a view.",
+    "origin": "authored"
   },
   {
     "id": "time",
@@ -1517,8 +1685,9 @@
     "emoji": "⏰",
     "tags": ["time"],
     "aliases": ["Clock", "Alarm"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It flies when you are having fun.",
+    "origin": "authored"
   },
   {
     "id": "black-hole",
@@ -1526,8 +1695,9 @@
     "emoji": "🕳️",
     "tags": ["space"],
     "aliases": ["Void"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It swallows everything, and light too.",
+    "origin": "authored"
   },
   {
     "id": "shooting-star",
@@ -1535,8 +1705,9 @@
     "emoji": "🌠",
     "tags": ["space"],
     "aliases": ["Wish"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Quick, make a wish!",
+    "origin": "authored"
   },
   {
     "id": "satellite",
@@ -1544,8 +1715,9 @@
     "emoji": "🛰️",
     "tags": ["space", "technology"],
     "aliases": ["Orbit"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Goes around the planet and helps you find your way.",
+    "origin": "authored"
   },
   {
     "id": "tsunami",
@@ -1553,8 +1725,9 @@
     "emoji": "🌊",
     "tags": ["water", "weather"],
     "aliases": ["Tidal Wave"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A giant wave that means business.",
+    "origin": "authored"
   },
   {
     "id": "blizzard",
@@ -1562,8 +1735,9 @@
     "emoji": "🌨️",
     "tags": ["weather", "cold"],
     "aliases": ["Snowstorm"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "So much snow that you cannot see your own mittens.",
+    "origin": "authored"
   },
   {
     "id": "iceberg",
@@ -1571,8 +1745,9 @@
     "emoji": "🧊",
     "tags": ["cold", "water"],
     "aliases": ["Glacier"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Most of it is hiding below the water.",
+    "origin": "authored"
   },
   {
     "id": "waterfall",
@@ -1580,8 +1755,9 @@
     "emoji": "🏞️",
     "tags": ["water", "place"],
     "aliases": ["Cascade"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A river that took a big leap.",
+    "origin": "authored"
   },
   {
     "id": "swamp",
@@ -1589,8 +1765,9 @@
     "emoji": "🥬",
     "tags": ["place", "plant"],
     "aliases": ["Marsh", "Bog"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Wet, murky, and full of croaking.",
+    "origin": "authored"
   },
   {
     "id": "jungle",
@@ -1598,8 +1775,9 @@
     "emoji": "🌴",
     "tags": ["place", "plant"],
     "aliases": ["Rainforest"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Green, steamy, and noisy all night long.",
+    "origin": "authored"
   },
   {
     "id": "bamboo",
@@ -1607,8 +1785,9 @@
     "emoji": "🎋",
     "tags": ["plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Grows fast and disappears into pandas.",
+    "origin": "authored"
   },
   {
     "id": "grass",
@@ -1616,8 +1795,9 @@
     "emoji": "🌿",
     "tags": ["plant"],
     "aliases": ["Lawn", "Herb"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Soft, green, and always in need of a trim.",
+    "origin": "authored"
   },
   {
     "id": "vine",
@@ -1625,8 +1805,9 @@
     "emoji": "🍇",
     "tags": ["plant", "food"],
     "aliases": ["Grapes"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A climbing plant, and a handy way to swing.",
+    "origin": "authored"
   },
   {
     "id": "wine",
@@ -1634,8 +1815,9 @@
     "emoji": "🍷",
     "tags": ["food", "drink"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Grape juice that became a grown-up.",
+    "origin": "authored"
   },
   {
     "id": "beer",
@@ -1643,8 +1825,9 @@
     "emoji": "🍺",
     "tags": ["food", "drink"],
     "aliases": ["Ale"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A foamy drink for grown-ups.",
+    "origin": "authored"
   },
   {
     "id": "coffee",
@@ -1652,8 +1835,9 @@
     "emoji": "☕",
     "tags": ["food", "drink"],
     "aliases": ["Espresso"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The reason that grown-ups can talk in the morning.",
+    "origin": "authored"
   },
   {
     "id": "juice",
@@ -1661,8 +1845,9 @@
     "emoji": "🧃",
     "tags": ["food", "drink"],
     "aliases": ["Apple Juice"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Fruit without the chewing.",
+    "origin": "authored"
   },
   {
     "id": "lemon",
@@ -1670,8 +1855,9 @@
     "emoji": "🍋",
     "tags": ["food", "plant"],
     "aliases": ["Citrus"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "So sour that it makes your face fold.",
+    "origin": "authored"
   },
   {
     "id": "lemonade",
@@ -1679,8 +1865,9 @@
     "emoji": "🍹",
     "tags": ["food", "drink"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "What to make when life gives you lemons.",
+    "origin": "authored"
   },
   {
     "id": "banana",
@@ -1688,8 +1875,9 @@
     "emoji": "🍌",
     "tags": ["food", "plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Comes in its own wrapper, and the peel is a classic prank.",
+    "origin": "authored"
   },
   {
     "id": "strawberry",
@@ -1697,8 +1885,9 @@
     "emoji": "🍓",
     "tags": ["food", "plant"],
     "aliases": ["Berry"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Wears its seeds on the outside.",
+    "origin": "authored"
   },
   {
     "id": "pumpkin",
@@ -1706,8 +1895,9 @@
     "emoji": "🎃",
     "tags": ["food", "plant", "spooky"],
     "aliases": ["Halloween", "Jack-o'-lantern"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Soup in autumn, scary face in October.",
+    "origin": "authored"
   },
   {
     "id": "corn",
@@ -1715,8 +1905,9 @@
     "emoji": "🌽",
     "tags": ["food", "plant"],
     "aliases": ["Maize"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A vegetable with a lot of ears.",
+    "origin": "authored"
   },
   {
     "id": "popcorn",
@@ -1724,8 +1915,9 @@
     "emoji": "🍿",
     "tags": ["food", "fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The sound and smell of a good movie.",
+    "origin": "authored"
   },
   {
     "id": "potato",
@@ -1733,8 +1925,9 @@
     "emoji": "🥔",
     "tags": ["food", "plant"],
     "aliases": ["Spud"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Boil it, mash it, or turn it into fries.",
+    "origin": "authored"
   },
   {
     "id": "fries",
@@ -1742,8 +1935,9 @@
     "emoji": "🍟",
     "tags": ["food"],
     "aliases": ["Chips"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Golden, salty, and tastiest from someone else's plate.",
+    "origin": "authored"
   },
   {
     "id": "carrot",
@@ -1751,8 +1945,9 @@
     "emoji": "🥕",
     "tags": ["food", "plant"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Orange, crunchy, and the pride of every snowman.",
+    "origin": "authored"
   },
   {
     "id": "salad",
@@ -1760,8 +1955,9 @@
     "emoji": "🥗",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A bowl full of good intentions.",
+    "origin": "authored"
   },
   {
     "id": "soup",
@@ -1769,8 +1965,9 @@
     "emoji": "🍲",
     "tags": ["food"],
     "aliases": ["Stew"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A warm hug in a bowl.",
+    "origin": "authored"
   },
   {
     "id": "noodles",
@@ -1778,8 +1975,9 @@
     "emoji": "🍜",
     "tags": ["food"],
     "aliases": ["Ramen", "Pasta"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Long, slippery, and best slurped.",
+    "origin": "authored"
   },
   {
     "id": "rice",
@@ -1787,8 +1985,9 @@
     "emoji": "🍚",
     "tags": ["food"],
     "aliases": ["Grain"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small grains that feed half the world.",
+    "origin": "authored"
   },
   {
     "id": "curry",
@@ -1796,8 +1995,9 @@
     "emoji": "🍛",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Warm, spicy, and bright yellow on your shirt.",
+    "origin": "authored"
   },
   {
     "id": "burger",
@@ -1805,8 +2005,9 @@
     "emoji": "🍔",
     "tags": ["food"],
     "aliases": ["Hamburger"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A stack that never fits in your mouth.",
+    "origin": "authored"
   },
   {
     "id": "hot-dog",
@@ -1814,8 +2015,9 @@
     "emoji": "🌭",
     "tags": ["food"],
     "aliases": ["Sausage"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "No dogs were involved.",
+    "origin": "authored"
   },
   {
     "id": "taco",
@@ -1823,8 +2025,9 @@
     "emoji": "🌮",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A crunchy shell that breaks at the first bite.",
+    "origin": "authored"
   },
   {
     "id": "chocolate",
@@ -1832,8 +2035,9 @@
     "emoji": "🍫",
     "tags": ["food"],
     "aliases": ["Candy"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sweet, brown, and gone before you know it.",
+    "origin": "authored"
   },
   {
     "id": "cookie",
@@ -1841,8 +2045,9 @@
     "emoji": "🍪",
     "tags": ["food"],
     "aliases": ["Biscuit"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Round, sweet, and never just one.",
+    "origin": "authored"
   },
   {
     "id": "donut",
@@ -1850,8 +2055,9 @@
     "emoji": "🍩",
     "tags": ["food"],
     "aliases": ["Doughnut"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A cake with a hole, and nobody minds.",
+    "origin": "authored"
   },
   {
     "id": "pancakes",
@@ -1859,8 +2065,9 @@
     "emoji": "🥞",
     "tags": ["food"],
     "aliases": ["Waffle"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A flat, fluffy tower waiting for syrup.",
+    "origin": "authored"
   },
   {
     "id": "butter",
@@ -1868,8 +2075,9 @@
     "emoji": "🧈",
     "tags": ["food"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Makes everything better, and toast most of all.",
+    "origin": "authored"
   },
   {
     "id": "snake",
@@ -1877,8 +2085,9 @@
     "emoji": "🐍",
     "tags": ["animal"],
     "aliases": ["Serpent"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "No legs, no problem.",
+    "origin": "authored"
   },
   {
     "id": "turtle",
@@ -1886,8 +2095,9 @@
     "emoji": "🐢",
     "tags": ["animal", "water"],
     "aliases": ["Tortoise"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Slow, steady, and always at home.",
+    "origin": "authored"
   },
   {
     "id": "octopus",
@@ -1895,8 +2105,9 @@
     "emoji": "🐙",
     "tags": ["animal", "water"],
     "aliases": ["Squid"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Eight arms, three hearts, and a very clever brain.",
+    "origin": "authored"
   },
   {
     "id": "dolphin",
@@ -1904,8 +2115,9 @@
     "emoji": "🐬",
     "tags": ["animal", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A playful swimmer with a permanent smile.",
+    "origin": "authored"
   },
   {
     "id": "seal",
@@ -1913,8 +2125,9 @@
     "emoji": "🦭",
     "tags": ["animal", "water", "cold"],
     "aliases": ["Sea Lion"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Claps for itself, and for fish.",
+    "origin": "authored"
   },
   {
     "id": "shell",
@@ -1922,8 +2135,9 @@
     "emoji": "🐚",
     "tags": ["water"],
     "aliases": ["Seashell"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A small house that the sea left behind.",
+    "origin": "authored"
   },
   {
     "id": "pearl",
@@ -1931,8 +2145,9 @@
     "emoji": "🦪",
     "tags": ["water", "material"],
     "aliases": ["Oyster"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A grain of sand that became a jewel.",
+    "origin": "authored"
   },
   {
     "id": "coral",
@@ -1940,8 +2155,9 @@
     "emoji": "🪸",
     "tags": ["water", "plant"],
     "aliases": ["Reef"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Looks like a garden, but it is alive with tiny animals.",
+    "origin": "authored"
   },
   {
     "id": "snail",
@@ -1949,8 +2165,9 @@
     "emoji": "🐌",
     "tags": ["animal"],
     "aliases": ["Slug"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Carries its house and is never late for home.",
+    "origin": "authored"
   },
   {
     "id": "ant",
@@ -1958,8 +2175,9 @@
     "emoji": "🐜",
     "tags": ["animal"],
     "aliases": ["Insect"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tiny, strong, and never on a day off.",
+    "origin": "authored"
   },
   {
     "id": "spider",
@@ -1967,8 +2185,9 @@
     "emoji": "🕷️",
     "tags": ["animal", "spooky"],
     "aliases": ["Arachnid"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Eight legs and a talent for knitting.",
+    "origin": "authored"
   },
   {
     "id": "web",
@@ -1976,8 +2195,9 @@
     "emoji": "🕸️",
     "tags": ["spooky"],
     "aliases": ["Cobweb"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A sticky trap, and a work of art in the morning dew.",
+    "origin": "authored"
   },
   {
     "id": "scorpion",
@@ -1985,8 +2205,9 @@
     "emoji": "🦂",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small claws, big sting.",
+    "origin": "authored"
   },
   {
     "id": "bat",
@@ -1994,8 +2215,9 @@
     "emoji": "🦇",
     "tags": ["animal", "spooky"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sleeps upside down and sees with its ears.",
+    "origin": "authored"
   },
   {
     "id": "rabbit",
@@ -2003,8 +2225,9 @@
     "emoji": "🐇",
     "tags": ["animal", "pet"],
     "aliases": ["Bunny"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Long ears, quick feet, and a soft nose.",
+    "origin": "authored"
   },
   {
     "id": "mouse",
@@ -2012,8 +2235,9 @@
     "emoji": "🐁",
     "tags": ["animal"],
     "aliases": ["Rat"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small, quiet, and after your cheese.",
+    "origin": "authored"
   },
   {
     "id": "sheep",
@@ -2021,8 +2245,9 @@
     "emoji": "🐑",
     "tags": ["animal", "farm"],
     "aliases": ["Lamb"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A walking sweater that helps you sleep.",
+    "origin": "authored"
   },
   {
     "id": "goat",
@@ -2030,8 +2255,9 @@
     "emoji": "🐐",
     "tags": ["animal", "farm"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Eats everything, and the label too.",
+    "origin": "authored"
   },
   {
     "id": "fox",
@@ -2039,8 +2265,9 @@
     "emoji": "🦊",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Clever, red, and up to something.",
+    "origin": "authored"
   },
   {
     "id": "panda",
@@ -2048,8 +2275,9 @@
     "emoji": "🐼",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Black, white, and always chewing.",
+    "origin": "authored"
   },
   {
     "id": "polar-bear",
@@ -2057,8 +2285,9 @@
     "emoji": "🐻‍❄️",
     "tags": ["animal", "cold"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The biggest bear, dressed for the cold.",
+    "origin": "authored"
   },
   {
     "id": "elephant",
@@ -2066,8 +2295,9 @@
     "emoji": "🐘",
     "tags": ["animal"],
     "aliases": ["Mammoth"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It never forgets, and never fits in the car.",
+    "origin": "authored"
   },
   {
     "id": "giraffe",
@@ -2075,8 +2305,9 @@
     "emoji": "🦒",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Has the best view at any party.",
+    "origin": "authored"
   },
   {
     "id": "tiger",
@@ -2084,8 +2315,9 @@
     "emoji": "🐅",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Stripes, whiskers, and a silent step.",
+    "origin": "authored"
   },
   {
     "id": "parrot",
@@ -2093,8 +2325,9 @@
     "emoji": "🦜",
     "tags": ["animal"],
     "aliases": ["Macaw"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Repeats everything, and your secrets too.",
+    "origin": "authored"
   },
   {
     "id": "peacock",
@@ -2102,8 +2335,9 @@
     "emoji": "🦚",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A bird that never leaves home underdressed.",
+    "origin": "authored"
   },
   {
     "id": "flamingo",
@@ -2111,8 +2345,9 @@
     "emoji": "🦩",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Pink, elegant, and standing on one leg.",
+    "origin": "authored"
   },
   {
     "id": "swan",
@@ -2120,8 +2355,9 @@
     "emoji": "🦢",
     "tags": ["animal"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Graceful on the water, grumpy on the shore.",
+    "origin": "authored"
   },
   {
     "id": "cave",
@@ -2129,8 +2365,9 @@
     "emoji": "🕳️",
     "tags": ["place"],
     "aliases": ["Cavern"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Dark, cool, and older than any house.",
+    "origin": "authored"
   },
   {
     "id": "baby",
@@ -2138,8 +2375,9 @@
     "emoji": "👶",
     "tags": ["person"],
     "aliases": ["Infant"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small, loud, and in charge of everybody.",
+    "origin": "authored"
   },
   {
     "id": "family",
@@ -2147,8 +2385,9 @@
     "emoji": "👪",
     "tags": ["person"],
     "aliases": ["Parents"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The people who know you best and like you anyway.",
+    "origin": "authored"
   },
   {
     "id": "farm",
@@ -2156,8 +2395,9 @@
     "emoji": "🚜",
     "tags": ["place", "farm"],
     "aliases": ["Barn"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Where breakfast comes from.",
+    "origin": "authored"
   },
   {
     "id": "mill",
@@ -2165,8 +2405,9 @@
     "emoji": "🌬️",
     "tags": ["building"],
     "aliases": ["Windmill"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Grinds grain, powered by wind or water.",
+    "origin": "authored"
   },
   {
     "id": "school",
@@ -2174,8 +2415,9 @@
     "emoji": "🏫",
     "tags": ["building"],
     "aliases": ["Classroom"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Where you learn to count, mostly the minutes until recess.",
+    "origin": "authored"
   },
   {
     "id": "hospital",
@@ -2183,8 +2425,9 @@
     "emoji": "🏥",
     "tags": ["building"],
     "aliases": ["Clinic"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Where people go to feel better.",
+    "origin": "authored"
   },
   {
     "id": "doctor",
@@ -2192,8 +2435,9 @@
     "emoji": "🧑‍⚕️",
     "tags": ["person", "job"],
     "aliases": ["Medic", "Nurse"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Listens to your heart and writes what nobody can read.",
+    "origin": "authored"
   },
   {
     "id": "medicine",
@@ -2201,8 +2445,9 @@
     "emoji": "💊",
     "tags": ["technology"],
     "aliases": ["Pill", "Drug"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tastes terrible, works wonders.",
+    "origin": "authored"
   },
   {
     "id": "chef",
@@ -2210,8 +2455,9 @@
     "emoji": "🧑‍🍳",
     "tags": ["person", "job"],
     "aliases": ["Cook"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Tastes everything twice, just to be sure.",
+    "origin": "authored"
   },
   {
     "id": "restaurant",
@@ -2219,8 +2465,9 @@
     "emoji": "🍽️",
     "tags": ["building", "place"],
     "aliases": ["Diner"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Good food, and somebody else does the dishes.",
+    "origin": "authored"
   },
   {
     "id": "artist",
@@ -2228,8 +2475,9 @@
     "emoji": "🧑‍🎨",
     "tags": ["person", "job"],
     "aliases": ["Painter"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sees a blank page and gets to work.",
+    "origin": "authored"
   },
   {
     "id": "musician",
@@ -2237,8 +2485,9 @@
     "emoji": "🧑‍🎤",
     "tags": ["person", "job"],
     "aliases": ["Singer"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Plays for hours and calls it work.",
+    "origin": "authored"
   },
   {
     "id": "concert",
@@ -2246,8 +2495,9 @@
     "emoji": "🎤",
     "tags": ["event", "fun"],
     "aliases": ["Gig", "Microphone"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Thousands of people, all singing off key.",
+    "origin": "authored"
   },
   {
     "id": "firefighter",
@@ -2255,8 +2505,9 @@
     "emoji": "🧑‍🚒",
     "tags": ["person", "job"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Runs toward what everybody else runs from.",
+    "origin": "authored"
   },
   {
     "id": "superhero",
@@ -2264,8 +2515,9 @@
     "emoji": "🦸",
     "tags": ["person", "magic"],
     "aliases": ["Hero"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Saves the day, in rather tight clothes.",
+    "origin": "authored"
   },
   {
     "id": "vampire",
@@ -2273,8 +2525,9 @@
     "emoji": "🧛",
     "tags": ["person", "spooky"],
     "aliases": ["Dracula"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sleeps all day and cannot stand garlic.",
+    "origin": "authored"
   },
   {
     "id": "elf",
@@ -2282,8 +2535,9 @@
     "emoji": "🧝",
     "tags": ["person", "magic"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Pointy ears, quick hands, and a love of bells.",
+    "origin": "authored"
   },
   {
     "id": "genie",
@@ -2291,8 +2545,9 @@
     "emoji": "🧞",
     "tags": ["person", "magic"],
     "aliases": ["Djinn"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Three wishes, so choose your words with care.",
+    "origin": "authored"
   },
   {
     "id": "troll",
@@ -2300,8 +2555,9 @@
     "emoji": "🧌",
     "tags": ["person", "magic"],
     "aliases": ["Ogre"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Lives under a bridge and is not fond of visitors.",
+    "origin": "authored"
   },
   {
     "id": "santa",
@@ -2309,8 +2565,9 @@
     "emoji": "🎅",
     "tags": ["person", "event"],
     "aliases": ["Christmas"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Visits every chimney in one night, for cookies.",
+    "origin": "authored"
   },
   {
     "id": "gift",
@@ -2318,8 +2575,9 @@
     "emoji": "🎁",
     "tags": ["event", "fun"],
     "aliases": ["Present"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The best part is the moment before you open it.",
+    "origin": "authored"
   },
   {
     "id": "party",
@@ -2327,8 +2585,9 @@
     "emoji": "🎉",
     "tags": ["event", "fun"],
     "aliases": ["Celebration"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Music, snacks, and someone dancing on the table.",
+    "origin": "authored"
   },
   {
     "id": "balloon",
@@ -2336,8 +2595,9 @@
     "emoji": "🎈",
     "tags": ["fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Floats happily, until it meets a pin.",
+    "origin": "authored"
   },
   {
     "id": "hot-air-balloon",
@@ -2345,8 +2605,9 @@
     "emoji": "🎈",
     "tags": ["vehicle", "sky"],
     "aliases": ["Balloon Ride"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A basket, a flame, and a slow trip through the sky.",
+    "origin": "authored"
   },
   {
     "id": "bridge",
@@ -2354,8 +2615,9 @@
     "emoji": "🌉",
     "tags": ["building"],
     "aliases": ["Crossing"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The easy way to the other side.",
+    "origin": "authored"
   },
   {
     "id": "tent",
@@ -2363,8 +2625,9 @@
     "emoji": "⛺",
     "tags": ["building"],
     "aliases": ["Shelter"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A house that you can fold, in theory.",
+    "origin": "authored"
   },
   {
     "id": "campfire",
@@ -2372,8 +2635,9 @@
     "emoji": "🔥",
     "tags": ["hot", "place"],
     "aliases": ["Bonfire"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Warm, crackling, and full of stories.",
+    "origin": "authored"
   },
   {
     "id": "marshmallow",
@@ -2381,8 +2645,9 @@
     "emoji": "🍡",
     "tags": ["food"],
     "aliases": ["S'more"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Soft and sweet, and better slightly burned.",
+    "origin": "authored"
   },
   {
     "id": "lighthouse",
@@ -2390,8 +2655,9 @@
     "emoji": "🗼",
     "tags": ["building"],
     "aliases": ["Beacon"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A night light for ships.",
+    "origin": "authored"
   },
   {
     "id": "church",
@@ -2399,8 +2665,9 @@
     "emoji": "⛪",
     "tags": ["building"],
     "aliases": ["Chapel"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A quiet place with a tall tower and a bell.",
+    "origin": "authored"
   },
   {
     "id": "statue",
@@ -2408,8 +2675,9 @@
     "emoji": "🗽",
     "tags": ["art", "building"],
     "aliases": ["Sculpture"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The world champion of standing still.",
+    "origin": "authored"
   },
   {
     "id": "pyramid",
@@ -2417,8 +2685,9 @@
     "emoji": "🔺",
     "tags": ["building"],
     "aliases": ["Tomb"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A pointy tomb, and a very old puzzle.",
+    "origin": "authored"
   },
   {
     "id": "museum",
@@ -2426,8 +2695,9 @@
     "emoji": "🏛️",
     "tags": ["building"],
     "aliases": ["Gallery"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Where old things go to be admired.",
+    "origin": "authored"
   },
   {
     "id": "factory",
@@ -2435,8 +2705,9 @@
     "emoji": "🏭",
     "tags": ["building"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Makes the same thing a million times.",
+    "origin": "authored"
   },
   {
     "id": "bank",
@@ -2444,8 +2715,9 @@
     "emoji": "🏦",
     "tags": ["building"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A safe place for your money, with long lines.",
+    "origin": "authored"
   },
   {
     "id": "hotel",
@@ -2453,8 +2725,9 @@
     "emoji": "🏨",
     "tags": ["building"],
     "aliases": ["Motel"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A bed away from home, with tiny soaps.",
+    "origin": "authored"
   },
   {
     "id": "sleep",
@@ -2462,8 +2735,9 @@
     "emoji": "😴",
     "tags": ["feeling"],
     "aliases": ["Dream", "Nap"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Free, healthy, and always interrupted by the alarm.",
+    "origin": "authored"
   },
   {
     "id": "chair",
@@ -2471,8 +2745,9 @@
     "emoji": "🪑",
     "tags": ["furniture"],
     "aliases": ["Seat"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It is there for you when you need a break.",
+    "origin": "authored"
   },
   {
     "id": "door",
@@ -2480,8 +2755,9 @@
     "emoji": "🚪",
     "tags": ["building"],
     "aliases": ["Entrance"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Opens, closes, and sometimes says pull when you push.",
+    "origin": "authored"
   },
   {
     "id": "key",
@@ -2489,8 +2765,9 @@
     "emoji": "🔑",
     "tags": ["tool"],
     "aliases": ["Unlock"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small, important, and never where you left it.",
+    "origin": "authored"
   },
   {
     "id": "lock",
@@ -2498,8 +2775,9 @@
     "emoji": "🔒",
     "tags": ["tool"],
     "aliases": ["Padlock"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Nobody gets in without the key.",
+    "origin": "authored"
   },
   {
     "id": "bomb",
@@ -2507,8 +2785,9 @@
     "emoji": "💣",
     "tags": ["tool"],
     "aliases": ["Dynamite"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Round, ticking, and best left alone.",
+    "origin": "authored"
   },
   {
     "id": "bow",
@@ -2516,8 +2795,9 @@
     "emoji": "🏹",
     "tags": ["tool"],
     "aliases": ["Archer", "Arrow"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A curved stick and a string with good aim.",
+    "origin": "authored"
   },
   {
     "id": "anchor",
@@ -2525,8 +2805,9 @@
     "emoji": "⚓",
     "tags": ["tool", "water"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A heavy reason for a ship to stay.",
+    "origin": "authored"
   },
   {
     "id": "submarine",
@@ -2534,8 +2815,9 @@
     "emoji": "🤿",
     "tags": ["vehicle", "water"],
     "aliases": ["Diver", "Scuba"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A ship that sinks on purpose.",
+    "origin": "authored"
   },
   {
     "id": "truck",
@@ -2543,8 +2825,9 @@
     "emoji": "🚚",
     "tags": ["vehicle"],
     "aliases": ["Lorry"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Carries almost everything you own, sooner or later.",
+    "origin": "authored"
   },
   {
     "id": "bus",
@@ -2552,8 +2835,9 @@
     "emoji": "🚌",
     "tags": ["vehicle"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "You wait for an hour, and then three come at once.",
+    "origin": "authored"
   },
   {
     "id": "motorcycle",
@@ -2561,8 +2845,9 @@
     "emoji": "🏍️",
     "tags": ["vehicle"],
     "aliases": ["Motorbike"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two wheels and a lot of noise.",
+    "origin": "authored"
   },
   {
     "id": "ambulance",
@@ -2570,8 +2855,9 @@
     "emoji": "🚑",
     "tags": ["vehicle"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Make way, because somebody needs help!",
+    "origin": "authored"
   },
   {
     "id": "police-car",
@@ -2579,8 +2865,9 @@
     "emoji": "🚓",
     "tags": ["vehicle"],
     "aliases": ["Police"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Flashing lights that make everybody slow down.",
+    "origin": "authored"
   },
   {
     "id": "race-car",
@@ -2588,8 +2875,9 @@
     "emoji": "🏎️",
     "tags": ["vehicle", "fun"],
     "aliases": ["Formula 1"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Goes around in circles, as fast as it can.",
+    "origin": "authored"
   },
   {
     "id": "skateboard",
@@ -2597,8 +2885,9 @@
     "emoji": "🛹",
     "tags": ["vehicle", "fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Four small wheels and many scraped knees.",
+    "origin": "authored"
   },
   {
     "id": "traffic-light",
@@ -2606,8 +2895,9 @@
     "emoji": "🚦",
     "tags": ["technology"],
     "aliases": ["Stoplight"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Red, yellow, green, and always red for you.",
+    "origin": "authored"
   },
   {
     "id": "battery",
@@ -2615,8 +2905,9 @@
     "emoji": "🔋",
     "tags": ["technology"],
     "aliases": ["Charge"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Stored power that runs out at the worst moment.",
+    "origin": "authored"
   },
   {
     "id": "phone",
@@ -2624,8 +2915,9 @@
     "emoji": "📱",
     "tags": ["technology"],
     "aliases": ["Smartphone"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Small screen, big distraction.",
+    "origin": "authored"
   },
   {
     "id": "camera",
@@ -2633,8 +2925,9 @@
     "emoji": "📷",
     "tags": ["technology"],
     "aliases": ["Photo"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Freezes a moment forever. Say cheese!",
+    "origin": "authored"
   },
   {
     "id": "film",
@@ -2642,8 +2935,9 @@
     "emoji": "🎬",
     "tags": ["art", "fun"],
     "aliases": ["Movie"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two hours in another world, with popcorn.",
+    "origin": "authored"
   },
   {
     "id": "television",
@@ -2651,8 +2945,9 @@
     "emoji": "📺",
     "tags": ["technology", "fun"],
     "aliases": ["TV"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A window to everywhere, right from the couch.",
+    "origin": "authored"
   },
   {
     "id": "headphones",
@@ -2660,8 +2955,9 @@
     "emoji": "🎧",
     "tags": ["technology", "fun"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Your own private concert.",
+    "origin": "authored"
   },
   {
     "id": "magnet",
@@ -2669,8 +2965,9 @@
     "emoji": "🧲",
     "tags": ["tool", "technology"],
     "aliases": [],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Very attractive, if you are made of iron.",
+    "origin": "authored"
   },
   {
     "id": "microscope",
@@ -2678,8 +2975,9 @@
     "emoji": "🔬",
     "tags": ["tool"],
     "aliases": ["Lab"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Makes the invisible world enormous.",
+    "origin": "authored"
   },
   {
     "id": "bacteria",
@@ -2687,8 +2985,9 @@
     "emoji": "🦠",
     "tags": ["life"],
     "aliases": ["Virus", "Germ"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Too small to see, and absolutely everywhere.",
+    "origin": "authored"
   },
   {
     "id": "money",
@@ -2696,8 +2995,9 @@
     "emoji": "💵",
     "tags": ["material"],
     "aliases": ["Cash", "Dollar"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It does not grow on trees, sadly.",
+    "origin": "authored"
   },
   {
     "id": "newspaper",
@@ -2705,8 +3005,9 @@
     "emoji": "📰",
     "tags": ["tool"],
     "aliases": ["News"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Yesterday's news, printed and folded.",
+    "origin": "authored"
   },
   {
     "id": "letter",
@@ -2714,8 +3015,9 @@
     "emoji": "✉️",
     "tags": ["tool"],
     "aliases": ["Mail", "Email"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A message worth waiting for.",
+    "origin": "authored"
   },
   {
     "id": "pencil",
@@ -2723,8 +3025,9 @@
     "emoji": "✏️",
     "tags": ["tool"],
     "aliases": ["Pen", "Write"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Writes, draws, and forgives mistakes.",
+    "origin": "authored"
   },
   {
     "id": "map",
@@ -2732,8 +3035,9 @@
     "emoji": "🗺️",
     "tags": ["tool"],
     "aliases": ["Atlas"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Shows you exactly where you are lost.",
+    "origin": "authored"
   },
   {
     "id": "compass",
@@ -2741,8 +3045,9 @@
     "emoji": "🧭",
     "tags": ["tool"],
     "aliases": ["Navigation"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Always knows where north is.",
+    "origin": "authored"
   },
   {
     "id": "chess",
@@ -2750,8 +3055,9 @@
     "emoji": "♟️",
     "tags": ["fun"],
     "aliases": ["Strategy"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A quiet war on sixty-four squares.",
+    "origin": "authored"
   },
   {
     "id": "dice",
@@ -2759,8 +3065,9 @@
     "emoji": "🎲",
     "tags": ["fun"],
     "aliases": ["Board Game"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Six sides, and never the one you want.",
+    "origin": "authored"
   },
   {
     "id": "puzzle",
@@ -2768,8 +3075,9 @@
     "emoji": "🧩",
     "tags": ["fun"],
     "aliases": ["Jigsaw"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A thousand pieces, and one is under the couch.",
+    "origin": "authored"
   },
   {
     "id": "soccer",
@@ -2777,8 +3085,9 @@
     "emoji": "⚽",
     "tags": ["fun"],
     "aliases": ["Football", "Ball"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Twenty-two players, one ball, and a lot of shouting.",
+    "origin": "authored"
   },
   {
     "id": "basketball",
@@ -2786,8 +3095,9 @@
     "emoji": "🏀",
     "tags": ["fun"],
     "aliases": ["Ball"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Bounce, jump, and hope that it goes in.",
+    "origin": "authored"
   },
   {
     "id": "trophy",
@@ -2795,8 +3105,9 @@
     "emoji": "🏆",
     "tags": ["fun", "event"],
     "aliases": ["Prize", "Winner"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Proof that you won, and something to dust.",
+    "origin": "authored"
   },
   {
     "id": "medal",
@@ -2804,8 +3115,9 @@
     "emoji": "🥇",
     "tags": ["fun"],
     "aliases": ["Gold Medal"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Gold, silver, or bronze, and all of them shine.",
+    "origin": "authored"
   },
   {
     "id": "ski",
@@ -2813,8 +3125,9 @@
     "emoji": "🎿",
     "tags": ["fun", "cold"],
     "aliases": ["Skiing"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two long boards and a steep hill.",
+    "origin": "authored"
   },
   {
     "id": "ice-skate",
@@ -2822,8 +3135,9 @@
     "emoji": "⛸️",
     "tags": ["fun", "cold"],
     "aliases": ["Skating"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A boot with a blade, for dancing on frozen water.",
+    "origin": "authored"
   },
   {
     "id": "hat",
@@ -2831,8 +3145,9 @@
     "emoji": "🎩",
     "tags": ["clothing"],
     "aliases": ["Top Hat"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Keeps your head warm and your hair flat.",
+    "origin": "authored"
   },
   {
     "id": "shirt",
@@ -2840,8 +3155,9 @@
     "emoji": "👕",
     "tags": ["clothing"],
     "aliases": ["Clothes", "T-Shirt"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two sleeves and a row of buttons.",
+    "origin": "authored"
   },
   {
     "id": "scarf",
@@ -2849,8 +3165,9 @@
     "emoji": "🧣",
     "tags": ["clothing", "cold"],
     "aliases": ["Wool"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A long, woolly hug for your neck.",
+    "origin": "authored"
   },
   {
     "id": "boots",
@@ -2858,8 +3175,9 @@
     "emoji": "👢",
     "tags": ["clothing"],
     "aliases": ["Shoes"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Made for walking, and for jumping in puddles.",
+    "origin": "authored"
   },
   {
     "id": "dress",
@@ -2867,8 +3185,9 @@
     "emoji": "👗",
     "tags": ["clothing"],
     "aliases": ["Gown"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "One piece, and ready to twirl.",
+    "origin": "authored"
   },
   {
     "id": "bikini",
@@ -2876,8 +3195,9 @@
     "emoji": "👙",
     "tags": ["clothing"],
     "aliases": ["Swimsuit"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Not much fabric, but plenty of beach.",
+    "origin": "authored"
   },
   {
     "id": "bubbles",
@@ -2885,8 +3205,9 @@
     "emoji": "🫧",
     "tags": ["fun"],
     "aliases": ["Foam"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Round, shiny, and gone with a pop.",
+    "origin": "authored"
   },
   {
     "id": "soap",
@@ -2894,8 +3215,9 @@
     "emoji": "🧼",
     "tags": ["tool"],
     "aliases": ["Clean"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Slippery, clean, and always escaping.",
+    "origin": "authored"
   },
   {
     "id": "bath",
@@ -2903,8 +3225,9 @@
     "emoji": "🛁",
     "tags": ["water"],
     "aliases": ["Bathtub"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Warm water, bubbles, and wrinkly fingers.",
+    "origin": "authored"
   },
   {
     "id": "toilet",
@@ -2912,8 +3235,9 @@
     "emoji": "🚽",
     "tags": ["building"],
     "aliases": ["Restroom"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The only throne that everybody uses.",
+    "origin": "authored"
   },
   {
     "id": "broom",
@@ -2921,8 +3245,9 @@
     "emoji": "🧹",
     "tags": ["tool", "magic"],
     "aliases": ["Sweep"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Sweeps the floor, or flies over it.",
+    "origin": "authored"
   },
   {
     "id": "cauldron",
@@ -2930,8 +3255,9 @@
     "emoji": "🫕",
     "tags": ["tool", "magic"],
     "aliases": ["Fondue", "Pot"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A big black pot for soup or for spells.",
+    "origin": "authored"
   },
   {
     "id": "potion",
@@ -2939,8 +3265,9 @@
     "emoji": "🧪",
     "tags": ["magic"],
     "aliases": ["Elixir", "Chemistry"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Drink it and find out what it does.",
+    "origin": "authored"
   },
   {
     "id": "crystal-ball",
@@ -2948,8 +3275,9 @@
     "emoji": "🔮",
     "tags": ["magic"],
     "aliases": ["Fortune"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Shows the future, if a bit foggy.",
+    "origin": "authored"
   },
   {
     "id": "poison",
@@ -2957,8 +3285,9 @@
     "emoji": "☠️",
     "tags": ["spooky"],
     "aliases": ["Toxic"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Look for the skull on the label, and do not drink it.",
+    "origin": "authored"
   },
   {
     "id": "grave",
@@ -2966,8 +3295,9 @@
     "emoji": "🪦",
     "tags": ["spooky"],
     "aliases": ["Tombstone"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A quiet place to rest and be remembered.",
+    "origin": "authored"
   },
   {
     "id": "coffin",
@@ -2975,8 +3305,9 @@
     "emoji": "⚰️",
     "tags": ["spooky"],
     "aliases": ["Casket"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A vampire's favorite bed.",
+    "origin": "authored"
   },
   {
     "id": "brain",
@@ -2984,8 +3315,9 @@
     "emoji": "🧠",
     "tags": ["life"],
     "aliases": ["Mind", "Smart"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Runs everything, and still forgets names.",
+    "origin": "authored"
   },
   {
     "id": "broken-heart",
@@ -2993,8 +3325,9 @@
     "emoji": "💔",
     "tags": ["feeling"],
     "aliases": ["Heartbreak"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "It hurts, but it mends.",
+    "origin": "authored"
   },
   {
     "id": "peace",
@@ -3002,8 +3335,9 @@
     "emoji": "🕊️",
     "tags": ["feeling"],
     "aliases": ["Dove"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The quiet that follows when everybody gets along.",
+    "origin": "authored"
   },
   {
     "id": "fear",
@@ -3011,8 +3345,9 @@
     "emoji": "😱",
     "tags": ["feeling", "spooky"],
     "aliases": ["Scream"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The feeling that there is something under the bed.",
+    "origin": "authored"
   },
   {
     "id": "laughter",
@@ -3020,8 +3355,9 @@
     "emoji": "😂",
     "tags": ["feeling", "fun"],
     "aliases": ["Joke", "LOL"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "The best medicine, and it is catching.",
+    "origin": "authored"
   },
   {
     "id": "cotton-candy",
@@ -3029,8 +3365,9 @@
     "emoji": "🍭",
     "tags": ["food", "fun"],
     "aliases": ["Lollipop", "Candy"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "A pink cloud on a stick.",
+    "origin": "authored"
   },
   {
     "id": "roller-coaster",
@@ -3038,8 +3375,9 @@
     "emoji": "🎢",
     "tags": ["fun"],
     "aliases": ["Theme Park"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Two minutes of screaming, one hour in line.",
+    "origin": "authored"
   },
   {
     "id": "circus",
@@ -3047,8 +3385,9 @@
     "emoji": "🎪",
     "tags": ["fun", "event"],
     "aliases": ["Big Top"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Acrobats, clowns, and a very big tent.",
+    "origin": "authored"
   },
   {
     "id": "clown",
@@ -3056,8 +3395,9 @@
     "emoji": "🤡",
     "tags": ["person", "fun"],
     "aliases": ["Joker"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Red nose, giant shoes, and a tiny car.",
+    "origin": "authored"
   },
   {
     "id": "runner",
@@ -3065,8 +3405,9 @@
     "emoji": "🏃",
     "tags": ["person", "fun"],
     "aliases": ["Running", "Race"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Always in a hurry, and never late.",
+    "origin": "authored"
   },
   {
     "id": "yoga",
@@ -3074,8 +3415,9 @@
     "emoji": "🧘",
     "tags": ["person"],
     "aliases": ["Meditation", "Zen"],
-    "origin": "authored",
-    "introduced": "0.0.00"
+    "introduced": "0.0.00",
+    "description": "Stretching, breathing, and trying not to fall over.",
+    "origin": "authored"
   },
   {
     "id": "fishing-rod",
@@ -3083,6 +3425,7 @@
     "emoji": "🎣",
     "tags": ["tool", "water"],
     "aliases": [],
+    "description": "A stick, a string, and a lot of patience.",
     "origin": "authored"
   },
   {
@@ -3091,6 +3434,7 @@
     "emoji": "🪺",
     "tags": ["animal", "place"],
     "aliases": [],
+    "description": "A cozy bowl of twigs, built for eggs.",
     "origin": "authored"
   },
   {
@@ -3099,6 +3443,7 @@
     "emoji": "🥤",
     "tags": ["food", "drink"],
     "aliases": [],
+    "description": "A drink that is really a dessert.",
     "origin": "authored"
   },
   {
@@ -3107,6 +3452,7 @@
     "emoji": "🛖",
     "tags": ["building", "fun"],
     "aliases": [],
+    "description": "The best room in any house, and it has branches.",
     "origin": "authored"
   },
   {
@@ -3115,6 +3461,7 @@
     "emoji": "🛬",
     "tags": ["building", "place"],
     "aliases": [],
+    "description": "Long lines, tiny bottles, and big adventures.",
     "origin": "authored"
   },
   {
@@ -3123,6 +3470,7 @@
     "emoji": "🦁",
     "tags": ["place", "animal"],
     "aliases": [],
+    "description": "Animals from everywhere, all in one place.",
     "origin": "authored"
   },
   {
@@ -3131,6 +3479,7 @@
     "emoji": "🥐",
     "tags": ["building", "food"],
     "aliases": [],
+    "description": "You can smell it before you can see it.",
     "origin": "authored"
   },
   {
@@ -3139,6 +3488,7 @@
     "emoji": "🏰",
     "tags": ["fun", "building"],
     "aliases": [],
+    "description": "A grand palace, until the tide comes in.",
     "origin": "authored"
   },
   {
@@ -3147,6 +3497,7 @@
     "emoji": "🦆",
     "tags": ["fun", "technology"],
     "aliases": [],
+    "description": "Ruler of the bathtub, and a very good listener.",
     "origin": "authored"
   },
   {
@@ -3155,6 +3506,7 @@
     "emoji": "📝",
     "tags": ["tool"],
     "aliases": [],
+    "description": "The dog usually eats it.",
     "origin": "authored"
   },
   {
@@ -3163,6 +3515,7 @@
     "emoji": "😩",
     "tags": ["time", "feeling"],
     "aliases": [],
+    "description": "It comes around every week, and nobody knows why.",
     "origin": "authored"
   },
   {
@@ -3171,6 +3524,7 @@
     "emoji": "🐛",
     "tags": ["technology", "animal"],
     "aliases": [],
+    "description": "Tiny and annoying, in gardens and in software.",
     "origin": "authored"
   },
   {
@@ -3179,6 +3533,7 @@
     "emoji": "🤳",
     "tags": ["person", "job", "fun"],
     "aliases": [],
+    "description": "Famous for being famous, with perfect lighting.",
     "origin": "authored"
   },
   {
@@ -3187,6 +3542,7 @@
     "emoji": "👁️",
     "tags": ["fun", "spooky"],
     "aliases": [],
+    "description": "That is just what they want you to think.",
     "origin": "authored"
   },
   {
@@ -3195,6 +3551,7 @@
     "emoji": "🐄",
     "tags": ["space", "fun"],
     "aliases": [],
+    "description": "Moo! Something in the sky wants a closer look.",
     "origin": "authored"
   },
   {
@@ -3203,6 +3560,7 @@
     "emoji": "🤑",
     "tags": ["fun"],
     "aliases": [],
+    "description": "Buy, sell, repeat.",
     "origin": "authored"
   },
   {
@@ -3211,6 +3569,7 @@
     "emoji": "🏎️",
     "tags": ["feeling", "fun"],
     "aliases": [],
+    "description": "It often arrives in a very fast car.",
     "origin": "authored"
   },
   {
@@ -3219,14 +3578,16 @@
     "emoji": "🌫️",
     "tags": ["weather", "place"],
     "aliases": ["Fog"],
+    "description": "A cloud that is too tired to fly.",
     "origin": "generated"
   },
   {
     "id": "greenhouse",
     "name": "Greenhouse",
-    "emoji": "🌡️",
+    "emoji": "🪴",
     "tags": ["building", "plant", "hot"],
     "aliases": ["Glasshouse"],
+    "description": "A glass house where summer never ends.",
     "origin": "generated"
   },
   {
@@ -3235,6 +3596,7 @@
     "emoji": "💡",
     "tags": ["building", "fun"],
     "aliases": ["Front Door Light", "Front Porch Light"],
+    "description": "Left on for somebody who is coming home late.",
     "origin": "generated"
   },
   {
@@ -3243,6 +3605,7 @@
     "emoji": "🐟",
     "tags": ["animal", "water", "fun"],
     "aliases": ["Fish School", "Shoal"],
+    "description": "Hundreds of swimmers, and not one bit of homework.",
     "origin": "generated"
   }
 ]

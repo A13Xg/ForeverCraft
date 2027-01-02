@@ -18,6 +18,7 @@ This file gives each term one meaning, so the docs, code, and reviews use the sa
 - **Clash:** a pair with a recipe and at least one other idea for its result. Settled by picking one.
 - **Suggestion:** a word a reviewer types for what a pair should make instead. Answered in the next batch.
 - **Batch:** a file of new items and recipes, added to the review with `npm run add`.
+- **Auto-approved, auto-denied:** decided by the review helper, not by a person (ADR 0015). The decision stands unless a person overrules it.
 - **No-result pair:** a pair someone looked at and found nothing for, so the sweep skips it. Not a record of denials.
 - **Authored:** created by hand, or in a reviewed batch, and stored in git under `src/data/`.
 - **Generated:** created at runtime by the judge and stored in the registry.
